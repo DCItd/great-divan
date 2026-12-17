@@ -795,7 +795,7 @@ function playMove(from,to){
   if(!MODE){const d=day();d.moves++;if(q==='g')d.good++;
     if(q==='r'&&bestBefore&&bestBefore.uci.slice(0,4)!==from+to&&ST.puzzles.length<200){ST.puzzles.push({fen:before,best:bestBefore.uci,played:olast.san,src:'map'})}
     save()}
-  if(MODE&&MODE.type==='drill'){MODE.i++;if(MODE.i>=MODE.line.length){drillDone();}else setLM(MODE,`Review: ${MODE.name} — move ${MODE.i+1} of ${MODE.line.length}. Play the next move for either side.`)}
+  if(MODE&&MODE.type==='drill'){MODE.i++;if(MODE.i>=MODE.line.length){drillDone();}else{setLM(MODE,MODE.learnOnly?`Learn: ${MODE.name} — move ${MODE.i+1} of ${MODE.line.length}. Follow the wiggling piece.`:`Review: ${MODE.name} — move ${MODE.i+1} of ${MODE.line.length}. Play the next move for either side.`);if(MODE.learnOnly)drawMap()}}
   if(MODE&&MODE.type==='puzzle'){puzzleDone()}
   analysePos();return true}
 function wrongBuzz(wantSan,sq){tone(150,.3,'sawtooth',.12);try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(e){}
