@@ -68,8 +68,8 @@ function moveWords(m){if(m.flags.includes('k'))return 'Castles kingside';if(m.fl
  return NAME[m.piece][0].toUpperCase()+NAME[m.piece].slice(1)+(cap?' takes on ':' to ')+m.to+(m.promotion?' and becomes a '+NAME[m.promotion]:'')+(m.san.includes('#')?', checkmate':m.san.includes('+')?', check':'')}
 
 // ---- reader: recorded narration for any block marked data-say, with a small player
-const Reader={au:null,have:{},man:{},list:[],i:-1,on:false,single:null,
- async init(){this.au=new Audio();this.au.preload='auto';try{const j=await (await fetch('audio/have.json?v='+BUILD)).json();this.have=j.have||{};this.man=j.hash||{}}catch(e){}
+const Reader={au:null,have:{},full:{},man:{},list:[],i:-1,on:false,single:null,
+ async init(){this.au=new Audio();this.au.preload='auto';try{const j=await (await fetch('audio/have.json?v='+BUILD)).json();this.have=j.have||{};this.full=j.full||{};this.man=j.hash||{}}catch(e){}
   this.au.addEventListener('ended',()=>this.ended());this.au.addEventListener('error',()=>this.ended());
   $('#pPlay').onclick=()=>this.toggle();$('#pNext').onclick=()=>this.skip(1);$('#pPrev').onclick=()=>this.skip(-1);$('#pStop').onclick=()=>this.stop();
   $('#btnRead').onclick=()=>{if(this.on)this.stop();else this.from(null)};
@@ -92,7 +92,7 @@ const Reader={au:null,have:{},man:{},list:[],i:-1,on:false,single:null,
 
 // ---- chess engine (Stockfish 18 in a worker): one search at a time, with priorities
 const Engine={w:null,ready:false,dead:false,cur:null,q:[],
- boot(){if(this.w||this.dead)return;try{this.w=new Worker('sf/stockfish-18-lite-single.js');this.w.onmessage=e=>this.on(String(e.data));this.w.onerror=()=>{this.dead=true;this.flush()};this.w.postMessage('uci');this.w.postMessage('isready')}catch(e){this.dead=true}},
+ boot(){if(this.w||this.dead)return;try{this.w=new Worker('sf/stockfish-18-lite-single.js');this.w.onmessage=e=>this.on(String(e.data));this.w.onerror=()=>{this.dead=true;this.flush();toast('The chess engine could not start on this device. Lessons still work; move ratings do not.',6000)};this.w.postMessage('uci');this.w.postMessage('isready')}catch(e){this.dead=true}},
  flush(){this.q.forEach(j=>j.res(null));this.q=[];if(this.cur){this.cur.res(null);this.cur=null}},
  on(l){if(l==='readyok'&&!this.ready){this.ready=true;this.pump();return}const j=this.cur;if(!j)return;
   if(l.startsWith('info')&&l.includes(' pv ')&&!l.includes('bound')){const mp=+(l.match(/ multipv (\d+)/)||[0,1])[1],cp=l.match(/ score cp (-?\d+)/),mt=l.match(/ score mate (-?\d+)/),d=+(l.match(/ depth (\d+)/)||[0,0])[1],pv=l.split(' pv ')[1].trim().split(/\s+/);j.lines[mp-1]={uci:pv[0],pv,depth:d,cp:cp?+cp[1]:null,mate:mt?+mt[1]:null}}

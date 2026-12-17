@@ -22,11 +22,17 @@ says={}
 for f in ('say_ui.json','say_lessons.json'):
     p=R+'/content/'+f
     if os.path.exists(p): says.update(json.load(open(p)))
-st=json.load(open(R+'/tts/state.json')) if os.path.exists(R+'/tts/state.json') else {}
+st={}
+for f in sorted(glob.glob(R+'/tts/state*.json')):
+    try: st.update({k:v for k,v in json.load(open(f)).items() if not str(v).startswith('ERR')})
+    except Exception as e: print('state?',f,e)
 have={}
 for v in ('heart','michael','emma','george'):
     have[v]={k:1 for k,t in says.items() if st.get(f'{v}/{k}')==h(t) and os.path.exists(f'{SITE}/audio/{v}/{k}.mp3')}
-json.dump({'have':have,'hash':{k:h(t)[:6] for k,t in says.items()}},open(SITE+'/audio/have.json','w'),separators=(',',':'))
+full={v:len(k)==len(says) for v,k in have.items()}
+for v in have:
+    if not full[v]: have[v]={}
+json.dump({'have':have,'full':full,'hash':{k:h(t)[:6] for k,t in says.items()}},open(SITE+'/audio/have.json','w'),separators=(',',':'))
 pieces=[f'img/p/{c}{t}.svg' for c in 'wb' for t in 'KQRBNP']
 core=['./','css/app.css?v='+BUILD,'js/app.js?v='+BUILD,'js/chess.js','data/lessons.json?v='+BUILD,'audio/vocab.json?v='+BUILD,'audio/have.json?v='+BUILD,'icon-192.png','manifest.webmanifest','fonts/bangers.woff2','fonts/sourcesans3.woff2','fonts/lexend.woff2']+pieces
 open(SITE+'/sw.js','w').write("""// offline support: the page itself is always fetched fresh when there is a connection
@@ -42,4 +48,4 @@ for f in ('icon-192.png','icon-512.png'):
     if not os.path.exists(SITE+'/'+f) and os.path.exists('/home/claude/great-divan/'+f): shutil.copy('/home/claude/great-divan/'+f,SITE+'/'+f)
 open(SITE+'/.nojekyll','w').write('')
 r=subprocess.run(['node','--check',SITE+'/js/app.js'],capture_output=True,text=True)
-print('build',BUILD,'| js',len(js),'| html',len(html),'| clips',{v:len(k) for v,k in have.items()},'| syntax','ok' if r.returncode==0 else r.stderr[:1500])
+print('build',BUILD,'| js',len(js),'| html',len(html),'| full voices',[v for v in full if full[v]],'| syntax','ok' if r.returncode==0 else r.stderr[:1500])
