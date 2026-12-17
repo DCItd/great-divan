@@ -1,8 +1,8 @@
 (function(){'use strict';
-const TXT={"ui-hero": "London, 1843. The Grand Cigar Divan, on the Strand. One player, both colours, and a table that has been waiting for you.", "ui-book-o": "Book one. Cannon Fever. One hundred and one openings in eleven chapters, from the four-move checkmates to the great defences. Each line is a short story. Watch it, then play it from memory.", "ui-book-m": "Book two. The Forge. Fifty middlegame plans and knock-out patterns. Learn the shape of the pawns, and the plan comes with it. This is where good endings are made.", "ui-book-e": "Book three. The King's Walk. Forty-seven endgames that you play out against the engine, from the basic checkmates to Lucena and Philidor.", "ui-cast": "When a lesson begins the table rumbles, the board turns, and the pieces wake up. Each one tells you why it moves.", "ui-c-p": "The Foot Soldier. One step at a time. Reach the far side and he becomes anything he likes.", "ui-c-n": "The Cavalier. He jumps in an L, and he is the only one who leaps over the others.", "ui-c-b": "The Gunner. He fires along the diagonals and never leaves his colour.", "ui-c-r": "The Tower. Straight lines only. He loves an open file and the seventh rank.", "ui-c-q": "The Queen. Every direction, any distance. Bring her out late.", "ui-c-k": "The King. One square at a time. Hide him early, then march him out in the ending.", "ui-sec-open": "Cannon Fever. The table is set. Pick up where the story left off, open the library, or roam the opening map.", "ui-sec-mid": "The Forge. Here the pawns set the plan. Watch each plan appear on the board, then play its first move.", "ui-sec-end": "The King's Walk. Few pieces, exact moves. You play, the engine defends, and the king finally walks.", "ui-sec-play": "The Table. Play the computer at eight levels, or a friend on this screen.", "ui-map": "The opening map. Move either side. Tap a piece to see every move it has, and the chance of winning with each one. Green is best, yellow is playable, red loses ground.", "ui-help": "How it works. Tap a piece, then tap where it goes, or drag it there. Green arrows are the best moves, yellow are playable, and red lose ground. The number on each arrow is the chance of winning. Swipe a drawer down to hide it. Double tap any text to hear it read aloud.", "ui-sign": "Simpson's Divan Tavern, on the Strand in London. This is the real Divan, where the great players met. The brass sign is still on the wall.", "ui-plaque": "The board in this app is drawn from the original one, in use at Simpson's in the Strand since 1826. Staunton, Morphy, Steinitz, Zukertort, Blackburne, Tarrasch, Chigorin and Doctor Lasker all played on it."};
+const TXT={"ui-hero": "London, 1843. The Grand Cigar Divan, on the Strand. One player, both colours, and a table that has been waiting for you.", "ui-book-o": "Book one. Cannon Fever. One hundred and one openings in eleven chapters, from the four-move checkmates to the great defences. Each line is a short story. Watch it, then play it from memory.", "ui-book-m": "Book two. The Forge. Fifty middlegame plans and knock-out patterns. Learn the shape of the pawns, and the plan comes with it. This is where good endings are made.", "ui-book-e": "Book three. The King's Walk. Forty-seven endgames that you play out against the engine, from the basic checkmates to Lucena and Philidor.", "ui-cast": "When a lesson begins the table rumbles, the board turns, and the pieces wake up. Each one tells you why it moves.", "ui-c-p": "The Foot Soldier. One step at a time. Reach the far side and he becomes anything he likes.", "ui-c-n": "The Cavalier. He jumps in an L, and he is the only one who leaps over the others.", "ui-c-b": "The Gunner. He fires along the diagonals and never leaves his colour.", "ui-c-r": "The Tower. Straight lines only. He loves an open file and the seventh rank.", "ui-c-q": "The Queen. Every direction, any distance. Bring her out late.", "ui-c-k": "The King. One square at a time. Hide him early, then march him out in the ending.", "ui-sec-open": "Cannon Fever. The table is set. Pick up where the story left off, open the library, or roam the opening map.", "ui-sec-mid": "The Forge. Here the pawns set the plan. Watch each plan appear on the board, then play its first move.", "ui-sec-end": "The King's Walk. Few pieces, exact moves. You play, the engine defends, and the king finally walks.", "ui-sec-play": "The Table. Play the computer at eight levels, or a friend on this screen.", "ui-map": "The opening map. Move either side. Tap a piece to see every move it has, and the chance of winning with each one. Green is best, yellow is playable, red loses ground.", "ui-help": "How it works. Tap a piece, then tap where it goes, or drag it there. Green arrows are the best moves, yellow are playable, and red lose ground. The number on each arrow is the chance of winning. Swipe a drawer down to hide it. Double tap any text to hear it read aloud.", "ui-sign": "Simpson's Divan Tavern, on the Strand in London. This is the real Divan, where the great players met. The brass sign is still on the wall.", "ui-plaque": "The board in this app is drawn from the original one, in use at Simpson's in the Strand since 1826. Staunton, Morphy, Steinitz, Zukertort, Blackburne, Tarrasch, Chigorin and Doctor Lasker all played on it.", "ui-web": "My web. Your own lines, kept on this device. Save the moves on the board, come back to them, change them, share them or delete them."};
 const SIL='data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
 // ===== core: helpers, settings, sound, voice, reader, engine =====
-const BUILD='20261217-084821';
+const BUILD='20261217-161157';
 const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ic=n=>`<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
@@ -180,7 +180,7 @@ const Board={wrap:null,el:null,sq:{},flip:false,game:null,sel:null,targets:[],la
  ctr(s){const [x,y]=this.xy(s);return [x*100+50,y*100+50]},
  arrows(list){let h='';for(const a of list||[]){const [x1,y1]=this.ctr(a.from),[x2,y2]=this.ctr(a.to),dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy)||1,ux=dx/len,uy=dy/len,w=a.w||(a.kind==='g'?17:12),hl=w*2.2,hw=w*1.5,col=KCOL[a.kind]||a.kind;
    const sx=x1+ux*26,sy=y1+uy*26,tx=x2-ux*4,ty=y2-uy*4,ex=tx-ux*hl,ey=ty-uy*hl;
-   h+=`<g class="a" opacity="${a.o||.9}"><line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="#000" stroke-width="${w+6}" stroke-linecap="round"/><polygon points="${tx},${ty} ${ex-uy*hw},${ey+ux*hw} ${ex+uy*hw},${ey-ux*hw}" fill="${col}" stroke="#000" stroke-width="3.5" stroke-linejoin="round"/><line x1="${sx}" y1="${sy}" x2="${ex+ux*2}" y2="${ey+uy*2}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
+   const dash=a.kind==='r'?` stroke-dasharray="${w*1.5} ${w*1.4}"`:'';h+=`<g class="a" opacity="${a.o||.9}"><line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="#000" stroke-width="${w+6}" stroke-linecap="round"${dash}/><polygon points="${tx},${ty} ${ex-uy*hw},${ey+ux*hw} ${ex+uy*hw},${ey-ux*hw}" fill="${col}" stroke="#000" stroke-width="3.5" stroke-linejoin="round"/><line x1="${sx}" y1="${sy}" x2="${ex+ux*2}" y2="${ey+uy*2}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"${dash}/>`;
    if(a.label!=null){const lx=Math.max(34,Math.min(766,x2+ux*30)),ly=Math.max(21,Math.min(779,y2+uy*30));h+=`<g transform="translate(${lx},${ly})"><rect x="-33" y="-20" width="66" height="40" rx="11" fill="${col}" stroke="#000" stroke-width="3.5"/><text y="10.5" text-anchor="middle" font-size="29" font-weight="800" font-family="system-ui,-apple-system,sans-serif" fill="#000">${esc(a.label)}</text></g>`}
    h+='</g>'}
   $('#arrows').innerHTML=h},
@@ -260,14 +260,14 @@ const lastMove=()=>{const h=G.history({verbose:true});return h.length?h[h.length
 const sideName=c=>c==='w'?'White':'Black';
 function setHead(t,s){$('#bttl').textContent=t;$('#bsub').textContent=s||''}
 function coach(title,msg,o){o=o||{};$('#coach').classList.remove('open');$('#ctitle').textContent=title;$('#cmsg').textContent=msg||'';const p=$('#port');p.className='port '+(o.color||'w');p.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#c-${o.piece||'k'}"/></svg>`}
-function setActs(list){const el=$('#acts');el.innerHTML=list.map((a,i)=>`<button type="button" data-i="${i}"${a.pri?' class="pri"':''}${a.on!=null?` aria-pressed="${!!a.on}"`:''}>${ic(a.icon)}<span>${esc(a.label)}</span></button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b){ac();list[+b.dataset.i].fn()}}}
+function setActs(list){const el=$('#acts');el.classList.toggle('six',list.length>5);el.innerHTML=list.map((a,i)=>`<button type="button" data-i="${i}"${a.pri?' class="pri"':''}${a.on!=null?` aria-pressed="${!!a.on}"`:''}${a.aria?` aria-label="${esc(a.aria)}"`:''}>${a.emo?`<span class="emo" aria-hidden="true">${a.emo}</span>`:ic(a.icon)}<span>${esc(a.label)}</span></button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b){ac();list[+b.dataset.i].fn()}}}
 function evalBar(w){const e=$('#evb');e.style.visibility=w==null?'hidden':'';if(w==null)return;$('#evb i').style.width=Math.max(3,Math.min(97,w))+'%';$('#evb').setAttribute('aria-label',`Balance: White ${Math.round(w)} percent`)}
 function bursts(m){if(m.san.includes('#'))Board.burst('MATE!',m.to,'red');else if(m.san.includes('+'))Board.burst('CHECK!',m.to,'red');else if(m.flags.includes('c')||m.flags.includes('e'))Board.burst(['POW!','BAM!','CRACK!','WHAM!'][(m.to.charCodeAt(0)+m.to.charCodeAt(1))%4],m.to)}
 const BAL={'x-safe':'Safe at last!','x-double':'Double check!','x-discover':'Surprise! Check!','x-newqueen':'I am a queen now!','x-blocks':'I block the check!','x-fork':'Fork! Two at once!','x-back':'I take back!','x-sac':'A sacrifice!','x-wins':'Got the $!','x-pins':'Pinned! Do not move!','x-kicks':'Shoo, $!','x-attacks':'I am after the $!','x-escapes':'Out of danger!','x-centre':'The centre is mine!','x-side':'I hit the centre from the side!','x-passed':'Nobody can stop me!','x-opens':'Come out, $!','x-window':'Fresh air for the king!','x-supports':'I hold the centre!','x-space':'More room for us!','x-long':'The long diagonal is mine!','x-aims':'I see $!','x-queen-out':'Here I come!','x-develop':'Ready for battle!','x-seventh':'On the seventh rank!','x-openfile':'This file is mine!','x-kingup':'The king marches!','x-defends':'I have got you, $!'};
 function balloon(ex,m){if(m.san.includes('#'))return 'Checkmate!';const k=ex.keys[0];if(!BAL[k])return m.san.includes('+')?'Check!':'';const a=ex.keys.find(x=>x.startsWith('pc-')||x.startsWith('sq-'));return BAL[k].replace('$',a?(a.startsWith('pc-')?NAME[a[3].toLowerCase()]:a.slice(3)):'you')}
 // caption, character and voice for one move; resolves to the seconds of speech
 function told(fen,m,prev,o){o=o||{};const ex=explain(fen,m,prev),h=G.history().length;if(!$('#bsub').hidden&&M!==Modes.explore)$('#bsub').textContent=Math.ceil(h/2)+(m.color==='w'?'. ':'… ')+m.san;coach(PT[m.piece],moveWords(m)+'.'+(ex.text?' '+ex.text:''),{piece:m.piece,color:m.color});if(Board.alive)bursts(m);Board.say(o.talk&&S.story?m.to:null,o.talk?balloon(ex,m):'');return Voice.say(o.brief?moveKeys(m):[...moveKeys(m),'_',...ex.keys],o.queue)}
-function go(name,args){RUN++;['map','piece','end','play','tree','review'].forEach(g=>Engine.cancel(g));Voice.stop();Reader.stop();Story.drop();Board.clear();Board.locked=false;if(M&&M.leave)M.leave();M=Modes[name];Board.h=M.h||{};UI.screen('board',name==='hub'?args.k:M.tab);Board.setAlive(S.story&&name!=='setup');M.enter(args||{},RUN)}
+function go(name,args){RUN++;Engine.boot();Voice.warm();['map','piece','end','play','tree','review'].forEach(g=>Engine.cancel(g));Voice.stop();Reader.stop();Story.drop();Board.clear();Board.locked=false;if(M&&M.leave)M.leave();M=Modes[name];Board.h=M.h||{};UI.screen('board',name==='hub'?args.k:M.tab);Board.setAlive(S.story&&name!=='setup');M.enter(args||{},RUN)}
 const ORD={o:()=>DATA.openings.chapters.flatMap(c=>c.items),p:()=>DATA.plans.groups.flatMap(c=>c.items),e:()=>DATA.endings.groups.flatMap(c=>c.items)};
 function nextId(k,after){const list=ORD[k]();if(after){const i=list.indexOf(after);for(let j=1;j<=list.length;j++){const id=list[(i+j)%list.length];if(!ST.done[k][id])return id}return list[(i+1)%list.length]}return list.find(id=>!ST.done[k][id])||list[0]}
 const dueList=()=>Object.keys(ST.deck).filter(id=>ST.deck[id].due<=today()&&DATA.openings.items[id]).sort((a,b)=>ST.deck[a].due<ST.deck[b].due?-1:1);
@@ -278,6 +278,7 @@ function wiggleHint(w,strong){if(!w)return;Board.wiggle(w.from);if(strong)Board.
 const Story={fin:null,seen:{},
  drop(){if(this.fin){const f=this.fin;this.fin=null;f(null)}},
  async open(o,t){Board.locked=true;
+  if(o.auto)use('story');
   if(o.fx&&S.story&&!calm()){Board.setAlive(false);SFX.rumble();hap([70,40,70,40,140]);await Board.fx('rumble',620);if(t!==RUN)return null;
    SFX.whoosh();later(()=>{if(t===RUN){Board.setAlive(true);SFX.pop()}},500);await Board.fx('twist',960);if(t!==RUN)return null}
   else Board.setAlive(S.story);
@@ -315,7 +316,7 @@ Modes.explore={tab:'open',top:null,cache:{},
  h:{canPick:(s,p)=>p.color===G.turn(),move:mv=>Modes.explore.move(mv),select:s=>Modes.explore.select(s),hover:s=>Modes.explore.hover(s)},
  enter(a,t){G=new Chess();if(a.fen)G.load(a.fen);if(a.moves)for(const s of a.moves){if(!G.move(s))break}this.free=!!a.fen;Board.game=G;Board.setFlip(!!a.flip);Board.last=lastMove();Board.render();this.name='';
   setHead(this.free?'Analysis board':'Opening map','');this.acts();coach(this.free?'Analysis board':'The opening map',TXT['ui-map'].replace(/^[^.]+\.\s*/,''),{piece:'b'});this.pos()},
- acts(){setActs([{icon:'undo',label:'Back',fn:()=>this.back()},{icon:'bulb',label:'Best',fn:()=>this.hint()},{icon:'tree',label:'Branches',pri:true,fn:()=>UI.map()},{icon:'camera',label:'Photo',fn:()=>Vision.snap()},{icon:'more',label:'More',fn:()=>UI.more()}])},
+ acts(){setActs([{icon:'undo',label:'Back',fn:()=>this.back()},{icon:'bulb',label:'Best',fn:()=>this.hint()},{icon:'tree',label:'Branches',pri:true,fn:()=>UI.map()},{emo:'🕸️',label:'My web',aria:'My web: save, reopen, change, share or delete your own lines',fn:()=>UI.web()},{icon:'camera',label:'Photo',fn:()=>Vision.snap()},{icon:'more',label:'More',fn:()=>UI.more()}])},
  async pos(){const t=RUN,fen=G.fen();Board.arrows([]);this.top=null;this.tried=new Set();Engine.cancel('piece');Engine.cancel('tree');
   if(!this.free)loadNames().then(N=>{if(t!==RUN||fen!==G.fen())return;const h=G.history();let n='';for(let i=h.length;i>0;i--){if(N[h.slice(0,i).join(' ')]){n=N[h.slice(0,i).join(' ')];break}}this.name=n;setHead('Opening map',n)});
   if(G.game_over()){coach('Game over',G.in_checkmate()?'Checkmate.':'A draw.',{piece:'k'});UI.mapFill();return}
@@ -339,12 +340,12 @@ Modes.explore={tab:'open',top:null,cache:{},
 // ---- an opening lesson: story, watch, then play it from memory ----
 Modes.lesson={tab:'open',
  h:{canPick:(s,p)=>p.color===Modes.lesson.it.s&&p.color===G.turn(),move:mv=>Modes.lesson.move(mv)},
- async enter(a,t){const it=this.it=DATA.openings.items[a.id];this.id=a.id;const ch=DATA.openings.chapters.find(c=>c.id===it.f);this.phase='intro';this.hinted=-1;
-  G=new Chess();Board.game=G;Board.setFlip(it.s==='b');Board.last=null;Board.render();Board.locked=true;evalBar(null);setHead(it.t,ch.title);this.acts();coach(it.t,it.idea,{piece:'k',color:it.s});LS.set('last-o',a.id);
-  let pick='try';if(!a.review&&!a.quiet){pick=await Story.open({kicker:ch.title,title:it.t,plot:it.plot,say:'o-'+a.id,scene:it.f,btns:[['watch','Watch'],['try','My turn']],fx:true,auto:true},t);if(pick==null)return}
+ async enter(a,t){const cu=this.custom=a.custom||null,it=this.it=cu?{t:cu.name,f:'mine',s:cu.s||'w',m:cu.moves,idea:'Your own line from My 🕸️. Play it from memory.',plot:'You spun this thread yourself. Watch it once, then walk it from memory.'}:DATA.openings.items[a.id];this.id=cu?null:a.id;const ch=DATA.openings.chapters.find(c=>c.id===it.f)||{title:'My 🕸️'};this.phase='intro';this.hinted=-1;
+  G=new Chess();Board.game=G;Board.setFlip(it.s==='b');Board.last=null;Board.render();Board.locked=true;evalBar(null);setHead(it.t,ch.title);this.acts();coach(it.t,it.idea,{piece:'k',color:it.s});if(this.id)LS.set('last-o',a.id);
+  let pick='try';if(!a.review&&!a.quiet){pick=await Story.open({kicker:ch.title,title:it.t,plot:it.plot,say:this.id?'o-'+a.id:null,scene:it.f,btns:[['watch','Watch'],['try','My turn']],fx:true,auto:true},t);if(pick==null)return}
   if(pick==='watch'){await this.watch(t);if(t!==RUN)return}
   this.practice(t)},
- acts(done){setActs([{icon:'restart',label:'Replay',fn:()=>go('lesson',{id:this.id})},{icon:'bulb',label:'Hint',fn:()=>this.hint()},{icon:'lib',label:'Library',fn:()=>UI.library('o')},{icon:'next',label:'Next',pri:!!done,fn:()=>go('lesson',{id:nextId('o',this.id)})},{icon:'more',label:'More',fn:()=>UI.more()}])},
+ acts(done){const cu=this.custom;setActs([{icon:'restart',label:'Replay',fn:()=>go('lesson',cu?{custom:cu}:{id:this.id})},{icon:'bulb',label:'Hint',fn:()=>this.hint()},cu?{emo:'🕸️',label:'My web',pri:!!done,fn:()=>UI.web()}:{icon:'lib',label:'Library',fn:()=>UI.library('o')},cu?{icon:'map',label:'Map',fn:()=>Web.open(cu)}:{icon:'next',label:'Next',pri:!!done,fn:()=>go('lesson',{id:nextId('o',this.id)})},{icon:'more',label:'More',fn:()=>UI.more()}])},
  async watch(t){const it=this.it;this.phase='watch';G.reset();Board.last=null;Board.render();coach('Watch first','The pieces show you the line.',{piece:'k',color:it.s});const d0=await Voice.say(['fb-watch']);await sleep(d0*1000+350);if(t!==RUN)return;let prev=null;
   for(let i=0;i<it.m.length;i++){const fen=G.fen(),m=G.move(it.m[i]);if(!m)break;Board.show(m,{ms:380});const d=await told(fen,m,prev,{talk:true});await sleep(Math.max(1150,d*1000+380));if(t!==RUN)return;prev=m}
   await sleep(500)},
@@ -357,7 +358,7 @@ Modes.lesson={tab:'open',
   if(w&&uci(m)===uci(w)){day().good++;saveST();this.i++;this.errs=0;Board.arrows([]);Board.show(m);told(fen,m,prev,{brief:true});this.auto(RUN)}
   else{G.undo();Board.render();SFX.bad();hap([30,40,30]);this.errs++;this.clean=false;saveST();coach('Not that one',this.errs>=2&&w?`Hint: it is a ${NAME[w.piece]} move.`:'Try again. Remember the story.',{piece:'k',color:it.s});Voice.say(['fb-try']);if(this.errs>=2)wiggleHint(w,this.errs>=3)}},
  hint(){if(this.phase!=='play'||Board.locked)return;const w=this.want();if(!w)return;this.clean=false;Voice.say(['fb-hint']);wiggleHint(w,this.hinted===this.i);this.hinted=this.i},
- finish(){Board.locked=true;this.phase='done';markDone('o',this.id,this.clean);const d=ST.deck[this.id],n=[1,3,7,30][d.n-1];hap([40,60,40,60,140]);later(()=>{SFX.win();Board.burst('LEARNED!',null,'green');Voice.say(['fb-learned'],true)},650);
+ finish(){Board.locked=true;this.phase='done';if(this.custom){const w=Web.get(this.custom.id);if(w){w.ok=(w.ok||0)+1;Web.store()}day().reviews++;saveST();hap([40,60,40,60,140]);later(()=>{SFX.win();Board.burst('LEARNED!',null,'green');Voice.say(['fb-learned'],true)},650);coach('Your line is learned',`${this.clean?'A clean run. ':''}Tap My web to practise another, or Map to change this one.`,{piece:'k',color:this.it.s});this.acts(true);return}markDone('o',this.id,this.clean);const d=ST.deck[this.id],n=[1,3,7,30][d.n-1];hap([40,60,40,60,140]);later(()=>{SFX.win();Board.burst('LEARNED!',null,'green');Voice.say(['fb-learned'],true)},650);
   coach('Line learned',`${this.clean?'A clean run. ':''}It comes back for review in ${n} day${n>1?'s':''}. Tap Next for the next story.`,{piece:'k',color:this.it.s});this.acts(true)}
 };
 
@@ -473,7 +474,7 @@ Modes.play={tab:'play',cfg:Object.assign({vs:'cpu',level:1,colour:'w',clock:0},L
 // ---- puzzles made from your own mistakes ----
 Modes.puzzle={tab:'play',
  h:{canPick:(s,p)=>p.color===G.turn(),move:mv=>Modes.puzzle.move(mv)},
- enter(a,t){const list=ST.puzzles;this.k=((a.k||0)%list.length+list.length)%list.length;const p=this.p=list[this.k];G=new Chess(p.fen);Board.game=G;Board.setFlip(G.turn()==='b');Board.last=null;Board.render();this.errs=0;this.solved=false;setHead('Your puzzles',`${this.k+1} of ${list.length}`);evalBar(null);
+ enter(a,t){use('puzzles');const list=ST.puzzles;this.k=((a.k||0)%list.length+list.length)%list.length;const p=this.p=list[this.k];G=new Chess(p.fen);Board.game=G;Board.setFlip(G.turn()==='b');Board.last=null;Board.render();this.errs=0;this.solved=false;setHead('Your puzzles',`${this.k+1} of ${list.length}`);evalBar(null);
   setActs([{icon:'prev',label:'Back',fn:()=>go('puzzle',{k:this.k-1})},{icon:'bulb',label:'Hint',fn:()=>{Voice.say(['fb-hint']);wiggleHint(mvU(p.best),this.errs>1);this.errs++}},{icon:'next',label:'Next',fn:()=>go('puzzle',{k:this.k+1})},{icon:'more',label:'More',fn:()=>UI.more()}]);
   coach('From your own game',`${sideName(G.turn())} to move. You played ${p.played} here. Find the better move.`,{piece:'k',color:G.turn()});Voice.say([G.turn()==='w'?'fb-wmove':'fb-bmove'])},
  async move(mv){const p=this.p,t=RUN,fen=G.fen(),m=G.move(mv);if(!m)return;Board.show(m);let ok=uci(m)===p.best;
@@ -503,7 +504,7 @@ Modes.setup={tab:'open',
 
 // ---- small tools that work on whatever is on the board ----
 function xray(){const g=A.grid(G),map={};for(const f of FILES)for(let r=1;r<=8;r++){const s=f+r,d=A.by(g,s,'w').length-A.by(g,s,'b').length;if(d>0)map[s]=`rgba(47,191,113,${Math.min(.62,.2+.14*d)})`;else if(d<0)map[s]=`rgba(226,72,61,${Math.min(.62,.2-.14*d)})`}Board.heat(map)}
-async function song(sans,fen){const t=RUN,g=new Chess();if(fen)g.load(fen);const sc=[0,2,4,5,7,9,11,12];for(const s of sans){const m=g.move(s);if(!m||t!==RUN)break;const f=196*Math.pow(2,(sc[FILES.indexOf(m.to[0])]+12*Math.floor((+m.to[1]-1)/3))/12);tone(f,.3,m.color==='w'?'triangle':'sine',.2);if(m.flags.includes('c'))tone(f/2,.3,'square',.07);const b=Board.sq[m.to];b.classList.add('sel');later(()=>b.classList.remove('sel'),240);await sleep(300)}}
+async function song(sans,fen){use('song');const t=RUN,g=new Chess();if(fen)g.load(fen);const sc=[0,2,4,5,7,9,11,12];for(const s of sans){const m=g.move(s);if(!m||t!==RUN)break;const f=196*Math.pow(2,(sc[FILES.indexOf(m.to[0])]+12*Math.floor((+m.to[1]-1)/3))/12);tone(f,.3,m.color==='w'?'triangle':'sine',.2);if(m.flags.includes('c'))tone(f/2,.3,'square',.07);const b=Board.sq[m.to];b.classList.add('sel');later(()=>b.classList.remove('sel'),240);await sleep(300)}}
 const SPOKEN={knight:'N',night:'N',nite:'N',horse:'N',bishop:'B',rook:'R',brook:'R',castle:'R',queen:'Q',king:'K',pawn:''},LET={a:'a',ay:'a',hey:'a',b:'b',be:'b',bee:'b',c:'c',see:'c',sea:'c',d:'d',dee:'d',e:'e',f:'f',ef:'f',g:'g',gee:'g',h:'h',aitch:'h',age:'h'},NUM={one:1,won:1,two:2,to:2,too:2,three:3,tree:3,four:4,for:4,five:5,six:6,seven:7,eight:8,ate:8};
 function parseSpoken(t){t=' '+t.toLowerCase().replace(/[^a-z0-9 ]/g,' ')+' ';const legal=G.moves({verbose:true}).filter(m=>Board.canPick(m.from));
  if(/castle|castles|castling/.test(t)&&!/[a-h] ?[1-8]/.test(t)){const long=/long|queen/.test(t);return legal.find(m=>m.flags.includes(long?'q':'k'))||null}
@@ -512,7 +513,7 @@ function parseSpoken(t){t=' '+t.toLowerCase().replace(/[^a-z0-9 ]/g,' ')+' ';con
  if(!sq&&files.length&&rank)sq=files[files.length-1]+rank;if(!sq)return null;const from=sq&&files.length>1?files[0]:null;
  let c=legal.filter(m=>m.to===sq&&(piece==null||m.piece===(piece||'P').toLowerCase())&&(!from||m.from[0]===from)&&(!m.promotion||m.promotion==='q'));if(piece==null&&c.length>1){const p=c.filter(m=>m.piece==='p');if(p.length)c=p}
  return c.length===1?c[0]:null}
-function listen(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Speaking a move is not available in this browser.');return}if(Board.locked){toast('Wait for your turn.');return}
+function listen(){use('mic');const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Speaking a move is not available in this browser.');return}if(Board.locked){toast('Wait for your turn.');return}
  let r;try{r=new SR()}catch(e){toast('Speaking a move is not available in this browser.');return}r.lang='en-US';r.maxAlternatives=5;
  r.onresult=e=>{const alts=[...e.results[0]].map(a=>a.transcript);for(const a of alts){const m=parseSpoken(a);if(m){if(Board.h.move)Board.h.move({from:m.from,to:m.to,promotion:m.promotion});return}}toast(`I heard "${alts[0]}". Try "knight f3" or "e4".`,4200)};
  r.onerror=()=>toast('I could not hear a move.');try{r.start();toast('Listening. Say a move, like "knight f3".',4000)}catch(e){toast('The microphone is busy.')}}
@@ -521,15 +522,25 @@ const Tilt={on:false,fn:null,
   if(typeof DeviceOrientationEvent==='undefined'){toast('This device has no motion sensor.');return false}
   try{if(DeviceOrientationEvent.requestPermission){const p=await DeviceOrientationEvent.requestPermission();if(p!=='granted'){toast('Motion was not allowed.');return false}}}catch(e){toast('Motion is not available here.');return false}
   let base=null;this.fn=e=>{if(e.beta==null)return;if(!base)base=[e.beta,e.gamma];const c=v=>Math.max(-11,Math.min(11,v*.55));w.style.transform=`perspective(800px) rotateX(${-c(e.beta-base[0])}deg) rotateY(${c(e.gamma-base[1])}deg)`};
-  window.addEventListener('deviceorientation',this.fn);this.on=true;toast('Tilt the phone and the board leans with it.');return true}};
+  window.addEventListener('deviceorientation',this.fn);this.on=true;use('tilt');toast('Tilt the phone and the board leans with it.');return true}};
 
 // ===== drawers, tabs, the story page, reports and the outside world =====
 const RATE={beginner:'1000,1200',club:'1400,1600',strong:'1800,2000'};
-const Lichess={cache:{},down:false,redir:location.origin+location.pathname,
+const START_FEN='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+const Lichess={cache:{},down:false,err:0,who:null,redir:location.origin+location.pathname,hosts:['https://explorer.lichess.org','https://explorer.lichess.ovh'],
  async connect(){const a=new Uint8Array(48);crypto.getRandomValues(a);const v=[...a].map(x=>'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'[x%62]).join('');LS.set('pkce',v);const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),ch=btoa(String.fromCharCode(...new Uint8Array(d))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
   location.href=`https://lichess.org/oauth?response_type=code&client_id=great-divan&redirect_uri=${encodeURIComponent(this.redir)}&code_challenge_method=S256&code_challenge=${ch}&state=gd`},
- async finish(){const q=new URLSearchParams(location.search);if(!q.get('code')||q.get('state')!=='gd')return;try{const r=await fetch('https://lichess.org/api/token',{method:'POST',body:new URLSearchParams({grant_type:'authorization_code',code:q.get('code'),code_verifier:LS.get('pkce',''),redirect_uri:this.redir,client_id:'great-divan'})}),j=await r.json();if(j.access_token){S.ltok=j.access_token;saveS();toast('Lichess is connected. Real-player numbers are on.',4000)}}catch(e){}history.replaceState(null,'',location.pathname)},
- async explorer(fen){if(!S.ltok||this.down)return null;const k=S.hlvl+fen;if(this.cache[k])return this.cache[k];try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),7000);const r=await fetch(`https://explorer.lichess.ovh/lichess?variant=standard&speeds=blitz,rapid,classical&ratings=${RATE[S.hlvl]||RATE.club}&moves=12&topGames=0&recentGames=0&fen=${encodeURIComponent(fen)}`,{signal:ctl.signal,headers:{Authorization:'Bearer '+S.ltok}});if(r.status===401){S.ltok=null;saveS();return null}if(!r.ok)throw 0;return this.cache[k]=await r.json()}catch(e){this.down=true;setTimeout(()=>{this.down=false},60000);return null}}
+ async finish(){const q=new URLSearchParams(location.search);if(!q.get('code')||q.get('state')!=='gd')return;try{const r=await fetch('https://lichess.org/api/token',{method:'POST',body:new URLSearchParams({grant_type:'authorization_code',code:q.get('code'),code_verifier:LS.get('pkce',''),redirect_uri:this.redir,client_id:'great-divan'})}),j=await r.json();if(j.access_token){S.ltok=j.access_token;saveS();this.down=false;this.status().then(s=>toast(s,8000))}else toast('Lichess did not finish the connection. Tap Connect again.',6000)}catch(e){toast('Lichess could not be reached. Tap Connect again.',6000)}history.replaceState(null,'',location.pathname)},
+ // the numbers moved to explorer.lichess.org in 2026; the old address is only tried if the new one cannot be reached
+ async get(path){let last=0;for(const h of this.hosts){try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),7000),r=await fetch(h+path,{signal:ctl.signal,headers:{Authorization:'Bearer '+S.ltok}});clearTimeout(tm);if(r.ok)return {ok:true,j:await r.json()};last=r.status;if(r.status!==404&&r.status<500)break}catch(e){}}return {ok:false,status:last}},
+ q(fen,moves){return `/lichess?variant=standard&speeds=blitz,rapid,classical&ratings=${RATE[S.hlvl]||RATE.club}&moves=${moves}&topGames=0&recentGames=0&fen=${encodeURIComponent(fen)}`},
+ async explorer(fen){if(!S.ltok||this.down)return null;const k=S.hlvl+fen;if(this.cache[k])return this.cache[k];const r=await this.get(this.q(fen,12));if(r.ok){this.err=0;return this.cache[k]=r.j}
+  this.err=r.status;if(r.status===401&&await this.account()===false){S.ltok=null;saveS()}this.down=true;setTimeout(()=>{this.down=false},45000);return null},
+ // the account name; false when Lichess says the saved connection is not valid; null when Lichess cannot be reached
+ async account(){try{const r=await fetch('https://lichess.org/api/account',{headers:{Authorization:'Bearer '+S.ltok}});if(r.status===401)return false;if(!r.ok)return null;const j=await r.json();return this.who=j.username||j.id||null}catch(e){return null}},
+ async status(){if(!S.ltok)return 'Lichess is not connected on this device, so real-player numbers are off.';const a=await this.account();if(a===false){S.ltok=null;saveS();return 'Lichess no longer accepts the saved connection. Connect again to get real-player numbers.'}
+  const r=await this.get(this.q(START_FEN,1));if(r.ok){this.err=0;this.down=false;const n=(r.j.white||0)+(r.j.draws||0)+(r.j.black||0);return `Lichess is connected${a?' as '+a:''}. Real-player numbers are working: ${n.toLocaleString()} games at the starting position.`}
+  this.err=r.status;return `Lichess is connected${a?' as '+a:''}, but the real-player service ${r.status?'answered '+r.status:'did not answer'}. Everything else works as usual.`}
 };
 const Sheet={opener:null,low:false,
  init(){const sh=$('#sheet'),g=$('#sgrab');$('#sclose').onclick=()=>this.close();$('#sbg').onclick=()=>this.close();document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sh.classList.contains('on')&&!Board.pOpen)this.close()});
@@ -551,7 +562,7 @@ const UI={tab:'story',rv:null,
  apply(){const b=document.body;b.classList.toggle('easy',!!S.easy);b.classList.toggle('big',!!S.big);b.classList.toggle('calm',!S.story);b.classList.toggle('hc',S.profile==='low');this.layout()},
  layout(){const m=$('main'),W=m.clientWidth,H=m.clientHeight,b=document.body;if(!W)return;const wide=W>=900&&H>=560,land=!wide&&W>H*1.25&&W>=520,compact=!wide&&!land&&H<500;b.classList.toggle('land',land);b.classList.toggle('compact',compact);
   let bs;if(wide)bs=Math.min(H-86,W-500,760);else if(land)bs=Math.min(H-18,W-290);else bs=Math.min(W-20,H-(compact?150:b.classList.contains('big')?236:218));bs=Math.max(compact||land?200:232,Math.floor(bs/8)*8);document.documentElement.style.setProperty('--bs',bs+'px')},
- screen(name,tab){this.tab=tab||'story';$('#scr-story').classList.toggle('on',name==='story');$('#scr-board').classList.toggle('on',name==='board');$$('.tabs button').forEach(b=>{if(b.dataset.tab===this.tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});Sheet.close();if(name==='story'){Hero.show()}else{Hero.hide();this.layout()}$('main').scrollTop=0},
+ screen(name,tab){this.tab=tab||'story';$('#scr-story').classList.toggle('on',name==='story');$('#scr-board').classList.toggle('on',name==='board');$$('.tabs button').forEach(b=>{if(b.dataset.tab===this.tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});Sheet.close();if(name==='story'){use('report');Hero.show()}else{Hero.hide();this.layout()}$('main').scrollTop=0},
  goTab(t){if(t==='story'){RUN++;Voice.stop();Reader.stop();Story.drop();if(M&&M.leave)M.leave();M=null;this.screen('story','story');this.report();return}
   if(t==='play'&&LS.get('game',null)&&!(M&&M===Modes.play)){go('play',{resume:true});return}
   if(M&&M.tab===t&&M!==Modes.hub&&this.tab===t)return;go('hub',{k:t})},
@@ -577,6 +588,7 @@ const UI={tab:'story',rv:null,
   h+=`<text x="${X(13)}" y="${H-6}" text-anchor="middle">today</text><text x="${X(20)}" y="${H-6}" text-anchor="end">+7 days</text>`;
   for(const p of pts)h+=`<rect x="${X(p[0])-4.5}" width="9" y="${Y(p[1])}" height="${Y(0)-Y(p[1])}" fill="#8f2b25" rx="2"><animate attributeName="height" from="0" to="${Y(0)-Y(p[1])}" dur=".7s" fill="freeze"/><animate attributeName="y" from="${Y(0)}" to="${Y(p[1])}" dur=".7s" fill="freeze"/></rect>`;
   let note='Play on three different days and a forecast appears here.';
+  if(pts.length>=3&&!this.fcUsed){this.fcUsed=1;use('forecast')}
   if(pts.length>=3){const n=pts.length,mx=pts.reduce((a,p)=>a+p[0],0)/n,my=pts.reduce((a,p)=>a+p[1],0)/n,sxx=pts.reduce((a,p)=>a+(p[0]-mx)**2,0)||1,b=pts.reduce((a,p)=>a+(p[0]-mx)*(p[1]-my),0)/sxx,a0=my-b*mx,sd=Math.sqrt(pts.reduce((s,p)=>s+(p[1]-(a0+b*p[0]))**2,0)/Math.max(1,n-2)),f=x=>Math.max(0,Math.min(100,a0+b*x)),band=x=>sd*Math.sqrt(1+1/n+(x-mx)**2/sxx);
    let up='',dn='';for(let x=13;x<=20;x++){up+=`${X(x)},${Y(Math.min(100,f(x)+band(x)))} `;dn=`${X(x)},${Y(Math.max(0,f(x)-band(x)))} `+dn}
    h+=`<polygon points="${up}${dn}" fill="#1f5c44" fill-opacity=".22"/><line x1="${X(pts[0][0])}" y1="${Y(f(pts[0][0]))}" x2="${X(13)}" y2="${Y(f(13))}" stroke="#140c08" stroke-width="2"/><line x1="${X(13)}" y1="${Y(f(13))}" x2="${X(20)}" y2="${Y(f(20))}" stroke="#1f5c44" stroke-width="2.5" stroke-dasharray="5 4"/><circle cx="${X(20)}" cy="${Y(f(20))}" r="4" fill="#1f5c44" stroke="#140c08"/>`;
@@ -612,20 +624,21 @@ const UI={tab:'story',rv:null,
    box.innerHTML=h;$$('[data-w]',box).forEach(i=>{i.style.width=i.dataset.w+'%'})}
   if(!h)box.innerHTML='<p class="note">No replies to show.</p>'},
  async humans(){const box=$('#hum'),fen=G.fen(),E=Modes.explore;if(!box)return;if(!S.ltok){box.innerHTML=`<p class="note">Want to see what real players choose here, and where they fall into traps?</p><button type="button" class="btn plain" data-a="lichess">Connect Lichess (free)</button>`;return}
-  const j=await Lichess.explorer(fen);if(!$('#hum')||fen!==G.fen())return;if(!j){box.innerHTML='<p class="note">Real-player numbers are not answering right now.</p>';return}
+  const lk=`<p class="note"><a href="https://lichess.org/analysis/standard/${encodeURI(fen.replace(/ /g,'_'))}#explorer" target="_blank" rel="noopener">Open this position on Lichess</a></p>`,j=await Lichess.explorer(fen);if(!$('#hum')||fen!==G.fen())return;if(!j){box.innerHTML=S.ltok?`<p class="note">Real-player numbers are not answering right now${Lichess.err?' (Lichess said '+Lichess.err+')':''}.</p>${lk}`:'<p class="note">Lichess dropped the connection.</p><button type="button" class="btn plain" data-a="lichess">Connect Lichess again</button>';return}use('odds');
   const tot=j.moves.reduce((a,m)=>a+m.white+m.draws+m.black,0);if(tot<50){box.innerHTML='<p class="note">Few real games reach this position.</p>';return}
   const side=G.turn(),ms=j.moves.filter(m=>(m.white+m.draws+m.black)/tot>=.03).slice(0,6);let h=`<h3>What ${S.hlvl} players choose</h3>`+ms.map(m=>{const g=m.white+m.draws+m.black,sh=Math.round(100*g/tot);return `<button type="button" class="mv" data-u="${m.uci}"><i style="background:${KCOL.h}" data-w="${sh}"></i><b>${esc(m.san)}</b><small>scores ${Math.round(100*((side==='w'?m.white:m.black)+m.draws/2)/g)}%</small><em>${sh}%</em></button>`}).join('');
-  box.innerHTML=h;$$('[data-w]',box).forEach(i=>{i.style.width=i.dataset.w+'%'});
+  h+=lk;box.innerHTML=h;$$('[data-w]',box).forEach(i=>{i.style.width=i.dataset.w+'%'});
   const r=await Engine.run(fen,{multipv:ms.length,ms:600,depth:12,searchmoves:ms.map(m=>m.uci),group:'tree',pri:0});if(!r||!$('#hum')||fen!==G.fen())return;
   for(const m of ms){const l=r.find(x=>x.uci===m.uci);if(!l)continue;const g=m.white+m.draws+m.black,hs=Math.round(100*((side==='w'?m.white:m.black)+m.draws/2)/g),es=wpct(l);
    if(hs-es>=7)h+=`<div class="trap"><b>${esc(m.san)}: a trap worth knowing.</b> The engine gives it ${es}%, but real players score ${hs}% with it. Opponents often go wrong.</div>`;else if(es-hs>=10)h+=`<div class="trap"><b>${esc(m.san)}: hard to handle.</b> The engine likes it (${es}%), but real players only score ${hs}%.</div>`}
   box.innerHTML=h;$$('[data-w]',box).forEach(i=>{i.style.width=i.dataset.w+'%'})},
 
  // ---- more: tools for the position on the board ----
- more(){const inBoard=!!M,ex=M===Modes.explore,h=`<ul class="list">${row('lib','Lesson library','lib')}${row('flip','Flip the board','flip')}${row('eye',XR?'X-ray: on':'X-ray: who controls each square','xray','Green squares are White\'s, red are Black\'s')}${row('note','Play it as a song','song','Each move is a note. Tunes stick.')}${row('mic','Speak a move','mic','Say "knight f3"')}${row('star',Tilt.on?'Tilt: on':'Tilt the board with the phone','tilt')}${ex?'':row('map','Explore from here','explore','Every move rated by the engine')}${M===Modes.play?'':row('clock','Play the computer from here','playhere')}${row('plus','Set up a position','setup')}${row('camera','Photo of a board','photo','Turn a picture into a position')}${row('book','Share this','share','A link or code for a student')}</ul>`;
+ more(){const inBoard=!!M,ex=M===Modes.explore,h=`<ul class="list">${row('star','My 🕸️','web','Save, reopen, change, share or delete your own lines')}${row('lib','Lesson library','lib')}${row('flip','Flip the board','flip')}${row('eye',XR?'X-ray: on':'X-ray: who controls each square','xray','Green squares are White\'s, red are Black\'s')}${row('note','Play it as a song','song','Each move is a note. Tunes stick.')}${row('mic','Speak a move','mic','Say "knight f3"')}${row('star',Tilt.on?'Tilt: on':'Tilt the board with the phone','tilt')}${ex?'':row('map','Explore from here','explore','Every move rated by the engine')}${M===Modes.play?'':row('clock','Play the computer from here','playhere')}${row('plus','Set up a position','setup')}${row('camera','Photo of a board','photo','Turn a picture into a position')}${row('book','Share this','share','A link or code for a student')}</ul>`;
   Sheet.open('More',h,b=>{b.onclick=async e=>{const x=e.target.closest('[data-a]');if(!x)return;ac();const a=x.dataset.a,fen=G.fen();Sheet.close();
+   if(a==='web'){UI.web();return}
    if(a==='lib'){this.library(M&&M.tab==='mid'?'p':M&&M.tab==='end'?'e':'o');return}
-   if(a==='flip')Board.setFlip(!Board.flip);else if(a==='xray'){XR=!XR;if(XR)xray();else Board.heat(null)}else if(a==='song'){const h=M&&M.it&&M.it.m?M.it.m:G.history();if(!h.length)toast('Make some moves first, then play them as a song.');else song(h,M&&M.it&&M.it.m?null:(G.header().FEN||null))}
+   if(a==='flip')Board.setFlip(!Board.flip);else if(a==='xray'){XR=!XR;if(XR){use('xray');xray()}else Board.heat(null)}else if(a==='song'){const h=M&&M.it&&M.it.m?M.it.m:G.history();if(!h.length)toast('Make some moves first, then play them as a song.');else song(h,M&&M.it&&M.it.m?null:(G.header().FEN||null))}
    else if(a==='mic')listen();else if(a==='tilt')Tilt.toggle();else if(a==='explore')go('explore',{fen});else if(a==='playhere'){if(new Chess(fen).game_over())toast('The game is already over here.');else{Modes.play.cfg.vs='cpu';go('play',{fen})}}
    else if(a==='setup')go('setup',{fen});else if(a==='photo')Vision.snap();else if(a==='share')this.teacher()}})},
 
@@ -637,17 +650,19 @@ const UI={tab:'story',rv:null,
   <h3>Learning profile</h3><div class="chips">${PR.map(p=>`<button type="button" class="chip" data-pr="${p[0]}" aria-pressed="${S.profile===p[0]}">${p[1]}</button>`).join('')}</div><p class="note">A profile sets the switches above in one tap. You can still change any of them.</p>
   <h3>Real players</h3><label for="hlvl">Compare with players at this level</label><select id="hlvl">${Object.keys(RATE).map(k=>`<option value="${k}"${S.hlvl===k?' selected':''}>${k[0].toUpperCase()+k.slice(1)} (${RATE[k].replace(',','–')})</option>`).join('')}</select>
   <div class="row" style="margin-top:8px"><button type="button" class="btn plain" data-a="lichess">${S.ltok?'Lichess connected · disconnect':'Connect Lichess (free)'}</button></div>
-  <h3>Tools</h3><ul class="list">${row('chart','Review a game','review','Paste a game, see where it turned')}${row('star','Puzzles from my mistakes','puzzles')}${row('camera','Photo of a board','photo')}${row('plus','Set up a position','setup')}${row('book','Teacher codes and homework','teacher')}${row('check','Install as an app','install','Works offline')}${row('bulb','How it works','help')}${row('restart','Replay the opening scene','intro')}${row('lib','Credits','credits')}</ul>`,b=>{
+  <p class="note" id="lstat"></p>
+  <h3>Tools</h3><ul class="list">${row('star','My 🕸️','web','Your own saved lines')}${row('lib','Add-ons','addons','All fifteen in one place, with how often you use them')}${row('chart','Review a game','review','Paste a game, see where it turned')}${row('star','Puzzles from my mistakes','puzzles')}${row('camera','Photo of a board','photo')}${row('plus','Set up a position','setup')}${row('book','Teacher codes and homework','teacher')}${row('check','Install as an app','install','Works offline')}${row('bulb','How it works','help')}${row('restart','Replay the opening scene','intro')}${row('lib','Credits','credits')}</ul>`,b=>{
    b.onclick=e=>{const x=e.target.closest('button');if(!x)return;ac();
     if(x.dataset.sw){const k=x.dataset.sw;S[k]=!S[k];saveS();x.setAttribute('aria-pressed',!!S[k]);this.apply();if(k==='sound'&&!S.sound){Voice.stop();Reader.stop()}if(k==='story')Board.setAlive(S.story&&!!M&&M!==Modes.setup);return}
-    if(x.dataset.pr!=null){const p=x.dataset.pr;S.profile=p;if(p==='focus')Object.assign(S,{story:true,speak:true,sound:true});if(p==='dys')Object.assign(S,{easy:true,big:true,speak:true,sound:true});if(p==='calm')Object.assign(S,{story:false,haptic:false});if(p==='low')Object.assign(S,{big:true,speak:true,sound:true});if(p==='')Object.assign(S,{easy:false,big:false,story:true});saveS();this.apply();Board.setAlive(S.story&&!!M&&M!==Modes.setup);this.menu();return}
+    if(x.dataset.pr!=null){const p=x.dataset.pr;use('profile');S.profile=p;if(p==='focus')Object.assign(S,{story:true,speak:true,sound:true});if(p==='dys')Object.assign(S,{easy:true,big:true,speak:true,sound:true});if(p==='calm')Object.assign(S,{story:false,haptic:false});if(p==='low')Object.assign(S,{big:true,speak:true,sound:true});if(p==='')Object.assign(S,{easy:false,big:false,story:true});saveS();this.apply();Board.setAlive(S.story&&!!M&&M!==Modes.setup);this.menu();return}
     const a=x.dataset.a;if(!a)return;
+    if(a==='web'){UI.web();return}if(a==='addons'){UI.addons();return}
     if(a==='read'){Sheet.close();setTimeout(()=>Reader.from(null),150)}else if(a==='voice'){S.voice=(S.voice+1)%VOX.length;saveS();x.textContent='Voice: '+VOX[S.voice][1];Voice.warm();Voice.say(['fb-well']);if(!Reader.full[VOX[S.voice][0]])toast(`${VOX[S.voice][1]} speaks the moves. The stories are read by Heart until ${VOX[S.voice][1]}'s recordings are finished.`,6000)}
     else if(a==='lichess'){if(S.ltok){S.ltok=null;saveS();this.menu()}else Lichess.connect()}
     else if(a==='review'){this.review(ST.last?ST.last.pgn:null,ST.last?ST.last.me:null)}else if(a==='puzzles'){Sheet.close();this.puzzles()}else if(a==='photo'){Sheet.close();Vision.snap()}else if(a==='setup'){Sheet.close();go('setup',{fen:M?G.fen():null})}
     else if(a==='teacher')this.teacher();else if(a==='install')this.install();else if(a==='help')Sheet.open('How it works',`<p data-say="ui-help">${esc(TXT['ui-help'].replace(/^How it works\. /,''))}</p><p class="note">Everything you learn is saved on this device only. Nothing is sent anywhere.</p>`);
     else if(a==='intro'){Sheet.close();this.goTab('story');Hero.play(true)}else if(a==='credits')this.credits()};
-   $('#hlvl',b).onchange=e=>{S.hlvl=e.target.value;saveS();Lichess.cache={}}})},
+   $('#hlvl',b).onchange=e=>{S.hlvl=e.target.value;saveS();Lichess.cache={}};if(S.ltok)Lichess.status().then(s=>{const el=$('#lstat',b);if(el)el.textContent=s})})},
  credits(){Sheet.open('Credits',`<p>The Great Divan is free and has no adverts or tracking.</p><ul><li>Engine: <b>Stockfish 18</b> (GPL v3), running on your device.</li><li>Rules: <b>chess.js</b> (BSD).</li><li>Pieces: the <b>cburnett</b> set by Colin M.L. Burnett (GPL v2+ / CC BY-SA 3.0).</li><li>Opening names: the <b>Lichess</b> openings list (CC0). Real-player numbers come from the Lichess database when you connect.</li><li>Voices: recorded with <b>Kokoro</b> (Apache 2.0).</li><li>Fonts: Bangers, Source Sans 3 and Lexend (Open Font License).</li><li>The board, the brass sign and the plaque are drawn from photographs taken at <b>Simpson's-in-the-Strand</b>, London, where the original board has been in use since 1826.</li></ul><p class="note">Build ${BUILD}</p>`)},
  install(){if(this.deferred){this.deferred.prompt();this.deferred=null;return}const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);Sheet.open('Install as an app',ios?'<p>On iPhone or iPad, in Safari: tap the <b>Share</b> button, then <b>Add to Home Screen</b>. It then opens full screen and works offline.</p>':'<p>In Chrome or Edge: open the browser menu and choose <b>Install app</b> or <b>Add to Home screen</b>. It then works offline.</p>')},
  newGame(){const c=Modes.play.cfg,chip=(g,v,l)=>`<button type="button" class="chip" data-g="${g}" data-v="${v}" aria-pressed="${String(c[g])===String(v)}">${l}</button>`;
@@ -662,7 +677,7 @@ const UI={tab:'story',rv:null,
  review(pgn,me){Sheet.open('Game review',`<p id="rvs" class="note">${pgn?'Reading the game…':'Paste a game below, or play one on the Play tab.'}</p><svg id="rvg" viewBox="0 0 300 100" preserveAspectRatio="none" role="img" aria-label="Who was winning, move by move"></svg><div id="rvm"></div><h3>Paste a game</h3><textarea id="rvp" placeholder="Paste the moves or a PGN here" aria-label="Game moves"></textarea><div class="row" style="margin-top:8px"><button type="button" class="btn" data-a="go">Review it</button></div>`,b=>{
    b.onclick=e=>{const x=e.target.closest('button');if(!x)return;ac();if(x.dataset.a==='go'){const v=$('#rvp',b).value.trim();if(v)this.runReview(v,null)}else if(x.dataset.i!=null&&this.rv){const r=this.rv,i=+x.dataset.i;Sheet.close();go('explore',{fen:r.start||undefined,moves:r.hist.slice(0,i+1).map(m=>m.san),flip:r.me==='b'});if(!r.start)Modes.explore.free=false}};
    if(pgn){if(this.rv&&this.rv.pgn===pgn&&this.rv.done)this.drawReview();else this.runReview(pgn,me)}})},
- async runReview(pgn,me){const g=new Chess();if(!g.load_pgn(pgn,{sloppy:true})||!g.history().length){$('#rvs').textContent='That game could not be read. Paste the moves like: 1. e4 e5 2. Nf3 Nc6';return}
+ async runReview(pgn,me){use('review');const g=new Chess();if(!g.load_pgn(pgn,{sloppy:true})||!g.history().length){$('#rvs').textContent='That game could not be read. Paste the moves like: 1. e4 e5 2. Nf3 Nc6';return}
   const hist=g.history({verbose:true}),start=g.header().FEN||null,r=new Chess();if(start)r.load(start);const fens=[r.fen()];for(const m of hist){r.move(m);fens.push(r.fen())}
   const rv=this.rv={pgn,me,hist,start,fens,W:[],best:[],marks:[],done:false},tok=this.rvt=(this.rvt||0)+1;
   for(let i=0;i<fens.length;i++){const c=new Chess(fens[i]);if(c.game_over()){rv.W.push(c.in_checkmate()?(c.turn()==='w'?0:100):50);rv.best.push(null)}
@@ -676,21 +691,100 @@ const UI={tab:'story',rv:null,
   if(rv.done){$('#rvs').textContent=rv.sum;$('#rvm').innerHTML=rv.hist.map((m,i)=>`<button type="button" data-i="${i}" class="${rv.marks[i]}">${i%2?'':(i/2+1)+'. '}${esc(m.san)}${rv.marks[i]==='blun'?'??':rv.marks[i]==='mist'?'?':rv.marks[i]==='inacc'?'?!':''}</button>`).join('')}},
 
  // ---- teacher codes and homework ----
- teacher(){const base=location.origin+location.pathname,kind=M===Modes.lesson?'o':M===Modes.plan?'p':M===Modes.ending?'e':null,cur=kind?kind+'.'+M.id:null,title=cur?M.it.t:null,link=cur?`${base}#${kind}=${M.id}`:(M?`${base}#fen=${encodeURIComponent(G.fen())}`:base),hw=LS.get('hwmake',[]),nm=x=>{const D={o:DATA.openings,p:DATA.plans,e:DATA.endings}[x[0]].items[x.slice(2)];return D?D.t:x};
+ teacher(){const base=location.origin+location.pathname,kind=M&&M.id?(M===Modes.lesson?'o':M===Modes.plan?'p':M===Modes.ending?'e':null):null,cur=kind?kind+'.'+M.id:null,title=cur?M.it.t:null,link=cur?`${base}#${kind}=${M.id}`:(M?`${base}#fen=${encodeURIComponent(G.fen())}`:base),hw=LS.get('hwmake',[]),nm=x=>{const D={o:DATA.openings,p:DATA.plans,e:DATA.endings}[x[0]].items[x.slice(2)];return D?D.t:x};
   Sheet.open('Teacher codes',`<h3>Share ${cur?esc(title):M?'this position':'the site'}</h3><input type="text" readonly id="tlink" value="${esc(link)}" aria-label="Link"><div class="row" style="margin-top:8px"><button type="button" class="btn" data-a="copy" data-v="${esc(link)}">Copy the link</button></div>
   <h3>Homework list</h3><p class="note">Add lessons one at a time, then send one link. Your student sees them at the top of the library.</p>${hw.length?`<ul class="list">${hw.map((x,i)=>`<li><button type="button" class="item" data-rm="${i}"><span><b>${esc(nm(x))}</b><small>Tap to remove</small></span></button></li>`).join('')}</ul>`:''}
   <div class="row">${cur&&!hw.includes(cur)?`<button type="button" class="btn plain" data-a="add">Add "${esc(title)}"</button>`:''}${hw.length?`<button type="button" class="btn" data-a="copy" data-v="${esc(base+'#hw='+hw.join(','))}">Copy homework link</button>`:''}</div>
   <h3>Have a code?</h3><input type="text" id="tcode" placeholder="Paste the link or code" aria-label="Code or link"><div class="row" style="margin-top:8px"><button type="button" class="btn plain" data-a="open">Open it</button></div>`,b=>{b.onclick=e=>{const x=e.target.closest('button');if(!x)return;ac();
    if(x.dataset.rm!=null){hw.splice(+x.dataset.rm,1);LS.set('hwmake',hw);this.teacher()}else if(x.dataset.a==='add'){hw.push(cur);LS.set('hwmake',hw);this.teacher()}
-   else if(x.dataset.a==='copy'){const v=x.dataset.v;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast('Copied.'),()=>{const i=$('#tlink');i.value=v;i.select();toast('Select and copy the link above.')})}
+   else if(x.dataset.a==='copy'){use('teacher');const v=x.dataset.v;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast('Copied.'),()=>{const i=$('#tlink');i.value=v;i.select();toast('Select and copy the link above.')})}
    else if(x.dataset.a==='open'){const v=$('#tcode',b).value.trim(),h=v.includes('#')?v.slice(v.indexOf('#')):'#'+v;if(!UI.hash(h))toast('That code was not recognised.')}}})},
  // open a link such as #o=fried-liver, #fen=…, #hw=o.italian,e.lucena
  hash(h){h=(h||'').replace(/^#/,'');if(!h)return false;const i=h.indexOf('='),k=i<0?h:h.slice(0,i),v=i<0?'':decodeURIComponent(h.slice(i+1));
   if(k==='o'&&DATA.openings.items[v]){Sheet.close();go('lesson',{id:v});return true}if(k==='p'&&DATA.plans.items[v]){Sheet.close();go('plan',{id:v});return true}if(k==='e'&&DATA.endings.items[v]){Sheet.close();go('ending',{id:v});return true}
   if(k==='fen'&&new Chess().validate_fen(v).valid){Sheet.close();go('explore',{fen:v});return true}
   if(k==='hw'){const ok=v.split(',').filter(x=>/^[ope]\.[a-z0-9-]+$/.test(x)&&{o:DATA.openings,p:DATA.plans,e:DATA.endings}[x[0]].items[x.slice(2)]);if(!ok.length)return false;LS.set('hw',ok);const f=ok[0];Sheet.close();go({o:'lesson',p:'plan',e:'ending'}[f[0]],{id:f.slice(2),quiet:true});toast(`Homework loaded: ${ok.length} lesson${ok.length>1?'s':''}. They are at the top of the library.`,5000);return true}
+  if(k==='web')return Web.fromHash(h.slice(i+1));if(k==='myweb'){go('explore');UI.web();return true}if(k==='addons'){UI.addons();return true}
   if(k==='connect-lichess'){if(!S.ltok)Lichess.connect();return true}if(['open','mid','end','play'].includes(k)){this.goTab(k);return true}return false}
 };
+
+// ===== My 🕸️: your own saved lines. And the add-ons list with usage counts kept on this device =====
+const use=k=>{const u=ST.use||(ST.use={}),e=u[k]||(u[k]={n:0});e.n++;e.d=today();LS.set('stats2',ST)};
+const fmtLine=(m,max)=>m.slice(0,max||999).map((s,i)=>(i%2?'':(i/2+1)+'.')+s).join(' ')+(m.length>(max||999)?' …':'');
+const Web={list:LS.get('web',[]),cur:null,
+ store(){LS.set('web',this.list)},
+ now(){return {moves:G.history(),fen0:(M&&M!==Modes.hub&&M!==Modes.setup&&G.header().FEN)||null}},
+ guess(){const E=Modes.explore;return (M===E&&E.name)||(M&&M.it&&M.it.t)||'My line '+(this.list.length+1)},
+ get(id){return this.list.find(x=>x.id===id)},
+ add(name){const n=this.now();if(!n.moves.length&&!n.fen0)return null;const e={id:Date.now().toString(36)+Math.floor(Math.random()*36).toString(36),name:(name||this.guess()).slice(0,40),moves:n.moves,fen0:n.fen0,s:Board.flip?'b':'w',made:today(),upd:today()};this.list.unshift(e);this.cur=e.id;this.store();use('web');return e},
+ update(id){const e=this.get(id),n=this.now();if(!e)return;e.moves=n.moves;e.fen0=n.fen0;e.s=Board.flip?'b':'w';e.upd=today();this.store()},
+ del(id){this.list=this.list.filter(x=>x.id!==id);if(this.cur===id)this.cur=null;this.store()},
+ open(e,upTo){Sheet.close();go('explore',{fen:e.fen0||undefined,moves:upTo!=null?e.moves.slice(0,upTo):e.moves,flip:e.s==='b'});if(e.id)this.cur=e.id},
+ link(e){return location.origin+location.pathname+'#web='+encodeURIComponent(e.name.replace(/~/g,'-'))+'~'+e.moves.map(encodeURIComponent).join('_')+(e.fen0?'~'+encodeURIComponent(e.fen0):'')},
+ share(e){const url=this.link(e),text=e.name+': '+fmtLine(e.moves);use('share');
+  if(navigator.share)navigator.share({title:e.name,text,url}).catch(()=>{});
+  else (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>toast('Link copied. Paste it into a message.'),()=>Sheet.open('Share this line',`<p class="note">Copy this link and send it:</p><input type="text" readonly value="${esc(url)}" aria-label="Link" onfocus="this.select()">`))},
+ // a shared link: show the line on the map and offer to keep it
+ fromHash(v){const p=v.split('~');if(p.length<2)return false;const name=decodeURIComponent(p[0]).slice(0,40),moves=p[1]?p[1].split('_').map(decodeURIComponent):[],fen0=p[2]?decodeURIComponent(p[2]):null,g=new Chess();
+  if(fen0&&(!g.validate_fen(fen0).valid||!g.load(fen0)))return false;for(const m of moves)if(!g.move(m))return false;if(!moves.length&&!fen0)return false;
+  this.cur=null;Sheet.close();go('explore',{fen:fen0||undefined,moves});UI.web(name);toast('A shared line. Tap "Save to My 🕸️" to keep it.',5000);return true},
+ // every saved line joined where they share moves, drawn as threads
+ svg(){const root={k:{}};let n=0;for(const e of this.list){if(e.fen0||!e.moves.length)continue;n++;let t=root;e.moves.forEach((m,i)=>{t=t.k[m]||(t.k[m]={k:{},san:m,ply:i+1,path:e.moves.slice(0,i+1)})});(t.ends||(t.ends=[])).push(e.name)}
+  if(!n)return '';let rows=0,maxd=0;const nodes=[],links=[],DX=46,DY=34,walk=(t,d)=>{const ks=Object.values(t.k);if(ks.length){ks.forEach(c=>walk(c,d+1));t.y=(ks[0].y+ks[ks.length-1].y)/2}else t.y=rows++;t.x=d;if(d>maxd)maxd=d;if(t.san)nodes.push(t);ks.forEach(c=>links.push([t,c]))};walk(root,0);
+  const X=d=>26+d*DX,Y=y=>20+y*DY,W=X(maxd)+190,H=Y(rows-1)+22;let h=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Your saved lines drawn as a web">`;
+  for(const [a,b] of links){const x1=X(a.x)+(a.san?19:8),x2=X(b.x)-19;h+=`<path d="M${x1} ${Y(a.y)}C${x1+12} ${Y(a.y)} ${x2-12} ${Y(b.y)} ${x2} ${Y(b.y)}" fill="none" stroke="#8d7a66" stroke-width="2"/>`}
+  h+=`<text x="${X(0)-12}" y="${Y(root.y)+7}" font-size="20" text-anchor="middle">🕸️</text>`;
+  for(const t of nodes){const w=t.ply%2===1;h+=`<g class="wn" data-p="${esc(t.path.map(encodeURIComponent).join('_'))}" tabindex="0" role="button" aria-label="Go to ${esc(fmtLine(t.path))}"><rect x="${X(t.x)-19}" y="${Y(t.y)-11}" width="38" height="22" rx="8" fill="${w?'#fffaf0':'#2b2622'}" stroke="#140c08" stroke-width="2"/><text x="${X(t.x)}" y="${Y(t.y)+4}" font-size="11" font-weight="700" text-anchor="middle" fill="${w?'#140c08':'#f4ead5'}" font-family="system-ui,sans-serif">${esc(t.san)}</text></g>`;
+   if(t.ends)h+=`<text x="${X(t.x)+25}" y="${Y(t.y)+(Object.keys(t.k).length?-14:4)}" font-size="11.500" font-weight="700" fill="#8f2b25" font-family="system-ui,sans-serif">${esc(t.ends.join(', ').slice(0,26))}</text>`}
+  return h+'</svg>'}
+};
+UI.web=function(prefill){const n=Web.now(),has=n.moves.length>0||!!n.fen0,cur=Web.cur&&Web.get(Web.cur);
+ let h=`<p class="note" data-say="ui-web">${esc(TXT["ui-web"].replace(/^My web\. /,""))}</p>`;
+ if(has)h+=`<div class="wsave"><label for="wname">Save the moves on the board</label><p class="note">${esc(fmtLine(n.moves,8))||'A set-up position'} · ${n.moves.length} move${n.moves.length===1?'':'s'}</p><input type="text" id="wname" maxlength="40" value="${esc(prefill||(cur?cur.name:Web.guess()))}" aria-label="Name for this line"><div class="row" style="margin-top:8px"><button type="button" class="btn" data-a="save">${cur?'Save as new':'Save to My 🕸️'}</button>${cur?`<button type="button" class="btn plain" data-a="update">Update “${esc(cur.name)}”</button>`:''}</div></div>`;
+ else h+=`<p class="trap">No moves on the board yet. Open the map, play some moves for both sides, then come back here to save them.</p><div class="row"><button type="button" class="btn" data-a="map">Open the map</button></div>`;
+ if(Web.list.length){const tr=Web.svg();if(tr)h+=`<h3>The web</h3><p class="note">Your lines, joined where they share moves. Tap any move to go there.</p><div class="webv">${tr}</div>`;
+  h+=`<h3>Saved lines (${Web.list.length})</h3><ul class="list">`+Web.list.map(e=>`<li class="wl" data-id="${e.id}"><div class="wl1"><b>${esc(e.name)}</b><small>${esc(fmtLine(e.moves,10))||'Set-up position'} · ${e.moves.length} move${e.moves.length===1?'':'s'} · ${e.upd}</small></div><div class="wl2"><button type="button" class="chip" data-a="open">Open</button>${e.fen0||e.moves.length<2?'':'<button type="button" class="chip" data-a="drill">Practise</button>'}<button type="button" class="chip" data-a="rename">Rename</button><button type="button" class="chip" data-a="share">Share</button><button type="button" class="chip" data-a="del">Delete</button></div></li>`).join('')+'</ul>'}
+ else h+=`<p class="note">Nothing saved yet.</p>`;
+ Sheet.open('My 🕸️',h,b=>{let arm=null;
+  b.onkeydown=e=>{if(e.key==='Enter'&&e.target.id==='wname'){e.preventDefault();$('[data-a="save"]',b).click()}else if(e.key==='Enter'&&e.target.classList.contains('wren')){e.preventDefault();e.target.nextElementSibling.click()}else if((e.key==='Enter'||e.key===' ')&&e.target.closest('.wn')){e.preventDefault();e.target.closest('.wn').dispatchEvent(new MouseEvent('click',{bubbles:true}))}};
+  b.onclick=ev=>{const wn=ev.target.closest('.wn');if(wn){ac();Web.cur=null;Sheet.close();go('explore',{moves:wn.dataset.p.split('_').map(decodeURIComponent)});return}
+   const x=ev.target.closest('button');if(!x)return;ac();const a=x.dataset.a,li=x.closest('.wl'),e=li&&Web.get(li.dataset.id);
+   if(a==='map'){Sheet.close();go('explore')}
+   else if(a==='save'){const s=Web.add($('#wname',b).value.trim());if(s){toast('Saved to My 🕸️.');UI.web()}}
+   else if(a==='update'&&cur){Web.update(cur.id);toast(`“${cur.name}” now holds the moves on the board.`);UI.web()}
+   else if(!e)return;
+   else if(a==='open'){Web.open(e);toast(`“${e.name}” is on the board. Back steps through it.`,3500)}
+   else if(a==='drill'){Sheet.close();go('lesson',{custom:e})}
+   else if(a==='share')Web.share(e);
+   else if(a==='rename'){$('.wl1',li).innerHTML=`<input type="text" class="wren" maxlength="40" value="${esc(e.name)}" aria-label="New name"><button type="button" class="chip" data-a="rename-ok">OK</button>`;const i=$('.wren',li);i.focus();i.select()}
+   else if(a==='rename-ok'){const v=$('.wren',li).value.trim();if(v){e.name=v.slice(0,40);e.upd=today();Web.store()}UI.web()}
+   else if(a==='del'){if(arm===e.id){Web.del(e.id);toast('Deleted.');UI.web()}else{arm=e.id;x.textContent='Tap again to delete';x.setAttribute('aria-pressed','true');setTimeout(()=>{if(arm===e.id){arm=null;if(x.isConnected){x.textContent='Delete';x.removeAttribute('aria-pressed')}}},3500)}}}})};
+
+// ---- the fifteen add-ons in one list: where each one lives, and how often this device has used it
+const ADDONS=[
+ ['odds','Real-player odds and traps','Openings › Free map › Branches','Needs Lichess connected',()=>{go('explore');UI.map()}],
+ ['report','Daily report bars','Story page, "Today at the table"','',()=>UI.goTab('story')],
+ ['forecast','Accuracy forecast','Story page, under the bars','Appears after three days of play',()=>UI.goTab('story')],
+ ['song','Opening songs','Any board › More › Play it as a song','',()=>UI.more()],
+ ['buzz','Touch feel','Automatic when you pick up a piece','Switch: Menu › Touch feedback',null],
+ ['mic','Speak a move','Any board › More › Speak a move','',()=>listen()],
+ ['tilt','Tilt the board','Any board › More › Tilt','',()=>UI.more()],
+ ['profile','Learning profiles','Menu › Learning profile','',()=>UI.menu()],
+ ['story','Story chapters','Every lesson, and each library drawer','',()=>UI.library('o')],
+ ['review','Game review','Play › Review, or Menu › Review a game','',()=>UI.review(ST.last?ST.last.pgn:null,ST.last?ST.last.me:null)],
+ ['puzzles','Puzzles from your mistakes','Play › Puzzles, or Menu','Filled by Game review',()=>UI.puzzles()],
+ ['xray','X-ray','Any board › More › X-ray','',()=>UI.more()],
+ ['photo','Set up or photograph a position','📸 in the top bar, and Photo on the map','',()=>Vision.snap()],
+ ['teacher','Teacher codes and homework','Any board › More › Share this, or Menu','',()=>UI.teacher()],
+ ['offline','Offline app','Menu › Install as an app','',()=>UI.install()]
+];
+UI.addons=function(){const u=ST.use||{},inst=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+ const li=ADDONS.map((a,i)=>{const c=u[a[0]],st=a[0]==='buzz'?(S.haptic?'On':'Off'):a[0]==='offline'?(inst?'Installed on this device':'Not installed on this device'):c?`Used ${c.n} time${c.n===1?'':'s'}, last ${c.d}`:'Not used yet on this device';
+  return `<li><button type="button" class="item" data-i="${i}"${a[4]?'':' disabled'}><span><b>${i+1}. ${esc(a[1])}</b><small>${esc(a[2])}${a[3]?' · '+esc(a[3]):''}</small><small class="ust">${esc(st)}</small></span></button></li>`}).join('');
+ const w=u.web,extra=`<li><button type="button" class="item" data-x="web"><span><b>My 🕸️</b><small>On the map toolbar, and any board › More</small><small class="ust">${Web.list.length} line${Web.list.length===1?'':'s'} saved${w?`, last ${w.d}`:''}</small></span></button></li>`;
+ Sheet.open('Add-ons',`<p class="note">All fifteen in one place. Tap one to go to it. The counts are kept on this device only; nothing is sent anywhere.</p><div id="lst" class="trap" hidden></div><ul class="list">${li}${extra}</ul>`,b=>{
+  b.onclick=e=>{const x=e.target.closest('button');if(!x)return;ac();if(x.dataset.x==='web'){UI.web();return}const a=ADDONS[+x.dataset.i];if(a&&a[4]){Sheet.close();a[4]()}};
+  Lichess.status().then(s=>{const el=$('#lst',b);if(el&&s){el.hidden=false;el.textContent=s}})})};
 
 // ===== the opening scene: the board spins down, the pieces fall, the table shakes =====
 const HP={wF:240,wN:330,yF:520,yN:880,cx:800};HP.yH=(HP.yF-HP.yN*HP.wF/HP.wN)/(1-HP.wF/HP.wN);
@@ -770,22 +864,22 @@ const Vision={im:null,pts:null,sc:1,whiteBottom:true,tpl:null,
   const g2=new Chess();g2.clear();const home='RNBQKBNR';let sure=0;
   for(const p of found){const file=this.whiteBottom?p.f:7-p.f,rank=this.whiteBottom?8-p.r:p.r+1,s=FILES[file]+rank;let t=p.type;if(t)sure++;else t=(rank===(p.col==='w'?1:8))?home[file]:'P';if(t==='P'&&(rank===1||rank===8))t='R';
    if(!g2.put({type:t.toLowerCase(),color:p.col},s))g2.put({type:'q',color:p.col},s)}
-  Sheet.close();go('setup',{fen:g2.fen().split(' ')[0]+' w - - 0 1'});toast(`I placed ${found.length} pieces${sure<found.length?', and guessed the kind for '+(found.length-sure):''}. Check each one, fix any that are wrong, then tap Done.`,7000)}
+  use('photo');Sheet.close();go('setup',{fen:g2.fen().split(' ')[0]+' w - - 0 1'});toast(`I placed ${found.length} pieces${sure<found.length?', and guessed the kind for '+(found.length-sure):''}. Check each one, fix any that are wrong, then tap Done.`,7000)}
 };
 
 // ===== start =====
 async function boot(){
  const b=document.body;b.classList.toggle('easy',!!S.easy);b.classList.toggle('big',!!S.big);b.classList.toggle('calm',!S.story);
  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();UI.deferred=e});
- let unlocked=false;const unlock=()=>{const c=ac();if(unlocked)return;if(c&&c.state==='running')unlocked=true;try{const a=Reader.au;if(a&&a.paused&&!Reader.on&&!Reader.single){a.src=SIL;const p=a.play();if(p&&p.then)p.then(()=>{if(a.src===SIL)a.pause()}).catch(()=>{})}}catch(e){}setTimeout(()=>Voice.warm(),60)};
+ let unlocked=false;const unlock=()=>{const c=ac();if(unlocked)return;if(c&&c.state==='running')unlocked=true;try{const a=Reader.au;if(a&&a.paused&&!Reader.on&&!Reader.single){a.src=SIL;const p=a.play();if(p&&p.then)p.then(()=>{if(a.src===SIL)a.pause()}).catch(()=>{})}}catch(e){}if(M)Voice.warm()};
  ['pointerdown','pointerup','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,unlock,{capture:true,passive:true}));
  try{await Promise.all([loadData(),Voice.init(),Reader.init()])}catch(e){$('#hcap').textContent='The lessons could not be loaded. Check the connection and reload.';return}
  Board.init();Hero.init();UI.init();await Lichess.finish();
  if(!UI.hash(location.hash))UI.screen('story','story');
  window.addEventListener('hashchange',()=>UI.hash(location.hash));
  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
- if(/[?&]test/.test(location.search))window.__gd={get G(){return G},get M(){return M},get ST(){return ST},get DATA(){return DATA},go,speed(v){SPD=v},mvU,uci,Board,Engine,UI,Modes,Voice,Reader,Story,Vision,explain,parseSpoken};
- setTimeout(()=>Engine.boot(),1500)}
+ if(/[?&]test/.test(location.search))window.__gd={get G(){return G},get M(){return M},get ST(){return ST},get DATA(){return DATA},go,speed(v){SPD=v},mvU,uci,Board,Engine,UI,Modes,Voice,Reader,Story,Vision,explain,parseSpoken,Web,Lichess,get S(){return S}};
+}
 boot();
 
 })();

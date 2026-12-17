@@ -297,3 +297,14 @@ body.hc .sq{background-image:none}
 .snap .clk{position:absolute;left:50%;top:20%;font:400 clamp(40px,14vw,84px)/1 Bangers,Impact,sans-serif;color:var(--y);-webkit-text-stroke:2px #000;text-shadow:4px 4px 0 #000;transform:translate(-50%,0) rotate(-10deg) scale(0);animation:sclk 1.25s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes sclk{0%,35%{transform:translate(-50%,0) rotate(-10deg) scale(0)}45%,84%{transform:translate(-50%,0) rotate(-10deg) scale(1);opacity:1}100%{transform:translate(-50%,-30%) rotate(-10deg) scale(1);opacity:0}}
 .top .tbtn{width:42px}
+.acts.six{gap:4px}.acts.six button{font-size:11px;padding:4px 0}
+.emo{font-size:20px;line-height:24px;height:24px;display:block}
+.wsave{border:2.5px solid var(--ink);border-radius:12px;background:#fff8e6;padding:6px 12px 12px;margin:0 0 6px}
+.wl{border:2px solid var(--ink);border-radius:10px;background:#fffaf0;padding:8px 10px;margin:0 0 8px}
+.wl1{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.wl1 b{display:block;font-size:.9em;width:100%}.wl1 small{display:block;font-size:.68em;opacity:.8;line-height:1.25}
+.wl2{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.wl2 .chip{min-height:38px}.wl2 .chip[aria-pressed=true]{background:var(--r);color:#fff}
+.wren{flex:1;min-width:0}
+.webv{overflow:auto;border:2.5px solid var(--ink);border-radius:10px;background:#f1e3c4;padding:6px;-webkit-overflow-scrolling:touch}.webv svg{display:block}
+.wn{cursor:pointer}.wn:focus-visible rect{stroke:var(--b);stroke-width:3.5}
+.item .ust{color:#8f2b25;font-weight:700;opacity:1}
+.item[disabled]{opacity:1;cursor:default}

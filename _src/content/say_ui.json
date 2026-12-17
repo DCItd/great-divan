@@ -17,5 +17,6 @@
 "ui-map": "The opening map. Move either side. Tap a piece to see every move it has, and the chance of winning with each one. Green is best, yellow is playable, red loses ground.",
 "ui-help": "How it works. Tap a piece, then tap where it goes, or drag it there. Green arrows are the best moves, yellow are playable, and red lose ground. The number on each arrow is the chance of winning. Swipe a drawer down to hide it. Double tap any text to hear it read aloud.",
 "ui-sign": "Simpson's Divan Tavern, on the Strand in London. This is the real Divan, where the great players met. The brass sign is still on the wall.",
-"ui-plaque": "The board in this app is drawn from the original one, in use at Simpson's in the Strand since 1826. Staunton, Morphy, Steinitz, Zukertort, Blackburne, Tarrasch, Chigorin and Doctor Lasker all played on it."
+"ui-plaque": "The board in this app is drawn from the original one, in use at Simpson's in the Strand since 1826. Staunton, Morphy, Steinitz, Zukertort, Blackburne, Tarrasch, Chigorin and Doctor Lasker all played on it.",
+"ui-web": "My web. Your own lines, kept on this device. Save the moves on the board, come back to them, change them, share them or delete them."
 }

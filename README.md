@@ -25,6 +25,10 @@ Plain HTML, CSS and JavaScript, no framework and no build step on the server. Ev
 | `_src/` | The source: page parts, lesson and artwork generators, build and test scripts |
 | `sw.js`, `manifest.webmanifest` | Offline support and "Add to Home Screen" |
 
+## My 🕸️
+
+On the map, **My web** saves the moves on the board under a name. Saved lines can be reopened, changed, practised, shared by link and deleted. They are stored on the device only. Menu › Add-ons lists all fifteen add-ons with on-device usage counts.
+
 ## Credits and licences
 
 - **Stockfish 18** — GPL v3 — <https://stockfishchess.org> (WebAssembly build from the `stockfish` npm package by Nathan Rugg).

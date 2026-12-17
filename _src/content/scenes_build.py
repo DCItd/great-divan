@@ -50,6 +50,11 @@ S['pawns']=('#1f5c44',floor()+f'<path d="M56 60H150" stroke="#f6ead0" stroke-wid
 S['rooks']=('#8f2b25',f'<rect x="0" y="70" width="240" height="26" fill="#3f98f5" stroke-width="2.500"/><path d="M10 82q10 -7 20 0t20 0M150 86q10 -7 20 0t20 0" fill="none" stroke="#f6ead0" stroke-width="2.500"/>'+f'<path d="M24 70V52H216V70H190A34 22 0 00122 70H118A34 22 0 0050 70Z" fill="#cdbb9e"/>'+pc('wK',40,12,40)+pc('wP',86,16,36)+pc('wR',150,12,40)+txt('THE BRIDGE',150,64,13,'#140c08'))
 S['queens-e']=('#25324d',floor()+pc('wQ',24,20,56)+pc('bP',150,34,40)+pc('bK',190,22,44)+f'<path d="M84 46H140" stroke="#f2b830" stroke-width="4"/><path d="M140 46l-12 -7v14Z" fill="#f2b830"/>'+txt('7th',150,28,17,'#f2b830'))
 S['minor']=('#1f5c44',floor()+sq(180,18,60,True)+pc('wB',26,24,52)+pc('wN',88,24,52)+pc('bK',188,26,44)+txt('WHICH CORNER?',20,92,15,'#f2b830'))
+import math as _m
+_web=''.join(f'<path d="M120 48L{120+_m.cos(i*_m.pi/5)*150:.0f} {48+_m.sin(i*_m.pi/5)*150:.0f}" stroke="#f6ead0" stroke-width="2" opacity=".8"/>' for i in range(10))
+for r in (22,44,68,96):
+    _web+='<path d="M'+' L'.join(f'{120+_m.cos(i*_m.pi/5)*r*(1.0 if i%2 else .93):.0f} {48+_m.sin(i*_m.pi/5)*r*(1.0 if i%2 else .93):.0f}' for i in range(11))+'" stroke="#f6ead0" stroke-width="2" opacity=".8"/>'
+S['mine']=('#25324d',_web+pc('wN',30,30,40)+pc('bB',172,8,36)+pc('wP',150,52,34)+f'<ellipse cx="120" cy="48" rx="9" ry="11" fill="{INK}"/><circle cx="120" cy="36" r="6" fill="{INK}"/><path d="M112 44l-12 -8M112 50l-14 0M112 56l-12 8M128 44l12 -8M128 50l14 0M128 56l12 8" stroke-width="2.500"/>'+txt('MY WEB',14,90,20,'#f2b830',-4))
 out=''
 for k,(bg,body) in S.items():
     out+=f'<symbol id="sc-{k}" viewBox="0 0 240 96"><rect width="240" height="96" fill="{bg}"/><rect width="240" height="96" fill="url(#sc-dot)" opacity=".18"/><g stroke="{INK}" stroke-width="3" stroke-linejoin="round" fill="none">{body}</g></symbol>\n'
