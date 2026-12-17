@@ -6,6 +6,8 @@ A graphic-novel chess academy that runs in the browser: <https://dcitd.github.io
 - **Every lesson is a short story**: the table rumbles, the board turns, the pieces wake up and explain each move, then you play it yourself.
 - **A real engine** (Stockfish 18, running on your own device) rates every move, defends the endgames and plays at eight levels.
 - **Built for different learners**: four recorded voices, spoken moves, easier-reading and bigger-text switches, learning profiles, full keyboard control.
+- **The board is the Simpson's board**: its squares, the brass "Simpson's Divan Tavern" sign and the champions' plaque are drawn from photographs taken at Simpson's-in-the-Strand, London, where the original board has been in use since 1826.
+- **Photo to position**: the camera button turns a picture of a diagram or a board into a position on the map.
 - **Private**: progress is stored on your device only. No accounts, adverts or tracking.
 
 ## How it is built
@@ -19,7 +21,8 @@ Plain HTML, CSS and JavaScript, no framework and no build step on the server. Ev
 | `data/names.json` | Opening names |
 | `audio/` | Recorded narration and the spoken-move sound sprite, four voices |
 | `sf/` | The Stockfish engine (WebAssembly) |
-| `img/p/` | The pieces |
+| `img/p/`, `img/wood-*.jpg` | The pieces and the wood of the board |
+| `_src/` | The source: page parts, lesson and artwork generators, build and test scripts |
 | `sw.js`, `manifest.webmanifest` | Offline support and "Add to Home Screen" |
 
 ## Credits and licences
