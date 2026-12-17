@@ -2,7 +2,7 @@
 const TXT={"ui-hero": "London, 1843. The Grand Cigar Divan, on the Strand. One player, both colours, and a table that has been waiting for you.", "ui-book-o": "Book one. Cannon Fever. One hundred and one openings in eleven chapters, from the four-move checkmates to the great defences. Each line is a short story. Watch it, then play it from memory.", "ui-book-m": "Book two. The Forge. Fifty middlegame plans and knock-out patterns. Learn the shape of the pawns, and the plan comes with it. This is where good endings are made.", "ui-book-e": "Book three. The King's Walk. Forty-seven endgames that you play out against the engine, from the basic checkmates to Lucena and Philidor.", "ui-cast": "When a lesson begins the table rumbles, the board turns, and the pieces wake up. Each one tells you why it moves.", "ui-c-p": "The Foot Soldier. One step at a time. Reach the far side and he becomes anything he likes.", "ui-c-n": "The Cavalier. He jumps in an L, and he is the only one who leaps over the others.", "ui-c-b": "The Gunner. He fires along the diagonals and never leaves his colour.", "ui-c-r": "The Tower. Straight lines only. He loves an open file and the seventh rank.", "ui-c-q": "The Queen. Every direction, any distance. Bring her out late.", "ui-c-k": "The King. One square at a time. Hide him early, then march him out in the ending.", "ui-sec-open": "Cannon Fever. The table is set. Pick up where the story left off, open the library, or roam the opening map.", "ui-sec-mid": "The Forge. Here the pawns set the plan. Watch each plan appear on the board, then play its first move.", "ui-sec-end": "The King's Walk. Few pieces, exact moves. You play, the engine defends, and the king finally walks.", "ui-sec-play": "The Table. Play the computer at eight levels, or a friend on this screen.", "ui-map": "The opening map. Move either side. Tap a piece to see every move it has, and the chance of winning with each one. Green is best, yellow is playable, red loses ground.", "ui-help": "How it works. Tap a piece, then tap where it goes, or drag it there. Green arrows are the best moves, yellow are playable, and red lose ground. The number on each arrow is the chance of winning. Swipe a drawer down to hide it. Double tap any text to hear it read aloud."};
 const SIL='data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
 // ===== core: helpers, settings, sound, voice, reader, engine =====
-const BUILD='20261217-062914';
+const BUILD='20261217-070644';
 const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ic=n=>`<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
@@ -19,9 +19,9 @@ const calm=()=>document.body.classList.contains('calm')||matchMedia('(prefers-re
 // ---- settings and progress (kept on this device only)
 const S=Object.assign({sound:true,speak:true,haptic:true,voice:0,easy:false,big:false,profile:'',level:1,hlvl:'club',story:true,ltok:null},LS.get('set',null)||{easy:LS.get('easy',0)==1,big:LS.get('big',0)==1,voice:+LS.get('voice',0)||0,profile:LS.get('profile','')||'',hlvl:LS.get('hlvl','club'),ltok:LS.get('ltok',null)});
 const saveS=()=>LS.set('set',S);
-let ST=Object.assign({days:{},deck:{},puzzles:[]},LS.get('stats',{}));
+let ST=Object.assign({days:{},deck:{},puzzles:[]},LS.get('stats2',{}));
 ST.done=Object.assign({o:{},p:{},e:{}},ST.done||{});
-const saveST=()=>{LS.set('stats',ST);if(typeof UI!=='undefined'&&UI.report)UI.report()};
+const saveST=()=>{LS.set('stats2',ST);if(typeof UI!=='undefined'&&UI.report)UI.report()};
 const day=()=>ST.days[today()]||(ST.days[today()]={moves:0,good:0,reviews:0});
 const announce=t=>{const e=$('#sr');e.textContent='';setTimeout(()=>{e.textContent=t},40)};
 let toastT=0;
@@ -281,7 +281,8 @@ const Story={fin:null,seen:{},
   if(o.fx&&S.story&&!calm()){Board.setAlive(false);SFX.rumble();hap([70,40,70,40,140]);await Board.fx('rumble',620);if(t!==RUN)return null;
    SFX.whoosh();later(()=>{if(t===RUN){Board.setAlive(true);SFX.pop()}},500);await Board.fx('twist',960);if(t!==RUN)return null}
   else Board.setAlive(S.story);
-  const card=Board.card(`<small>${esc(o.kicker)}</small><h3>${esc(o.title)}</h3><p${o.say?` data-say="${o.say}"`:''}>${esc(o.plot)}</p><div class="row">${o.btns.map((b,i)=>`<button type="button" class="btn${i?' plain':''}" data-k="${b[0]}">${esc(b[1])}</button>`).join('')}</div>`);
+  const card=Board.card(`${o.scene?`<svg class="scn" viewBox="0 0 240 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#sc-${o.scene}"/></svg>`:''}<small>${esc(o.kicker)}</small><h3${o.title.length>15?' class="long"':''}>${esc(o.title)}</h3><p${o.say?` data-say="${o.say}"`:''}>${esc(o.plot)}</p><div class="row">${o.btns.map((b,i)=>`<button type="button" class="btn${i?' plain':''}" data-k="${b[0]}">${esc(b[1])}</button>`).join('')}</div>`);
+  if(o.scene){card.classList.add('has-scn');if(card.scrollHeight>card.clientHeight+2){card.classList.remove('has-scn');card.firstChild.remove()}}
   SFX.thud();announce(o.title+'. '+o.plot);
   return new Promise(res=>{let done=false;const fin=k=>{if(done)return;done=true;this.fin=null;Reader.stop();Board.uncard();res(t===RUN?k:null)};this.fin=fin;
    card.onclick=e=>{const b=e.target.closest('button');if(b){ac();fin(b.dataset.k)}};
@@ -292,19 +293,19 @@ const Story={fin:null,seen:{},
 Modes.hub={
  async enter(a,t){const k=this.k=a.k;this.tab=k;G=new Chess();Board.game=G;Board.setFlip(false);Board.last=null;Board.render();evalBar(null);setActs(HUB[k].acts());
   const first=!Story.seen[k];Story.seen[k]=1;const H=HUB[k],info=H.info();setHead(H.title,'');coach(H.title,info.line,{piece:H.piece});
-  const pick=await Story.open({kicker:H.kicker,title:H.title,plot:TXT['ui-sec-'+k].replace(/^[^.]+\.\s*/,''),say:first?'ui-sec-'+k:null,btns:info.btns,fx:first},t);if(pick==null)return;H.pick(pick,info)}
+  const pick=await Story.open({kicker:H.kicker,title:H.title,plot:TXT['ui-sec-'+k].replace(/^[^.]+\.\s*/,''),say:first?'ui-sec-'+k:null,scene:H.scene,btns:info.btns,fx:first},t);if(pick==null)return;H.pick(pick,info)}
 };
 const HUB={
- open:{title:'Cannon Fever',kicker:'Book one · 101 openings',piece:'b',acts:()=>[{icon:'lib',label:'Library',pri:true,fn:()=>UI.library('o')},{icon:'map',label:'Free map',fn:()=>go('explore')},{icon:'more',label:'More',fn:()=>UI.more()}],
+ open:{title:'Cannon Fever',kicker:'Book one · 101 openings',piece:'b',scene:'italian',acts:()=>[{icon:'lib',label:'Library',pri:true,fn:()=>UI.library('o')},{icon:'map',label:'Free map',fn:()=>go('explore')},{icon:'more',label:'More',fn:()=>UI.more()}],
   info(){const due=dueList(),n=Object.keys(ST.done.o).length,id=due[0]||nextId('o'),it=DATA.openings.items[id];return {id,due:!!due.length,line:`${n} of 101 learned${due.length?`, ${due.length} due for review`:''}. Next: ${it.t}.`,btns:[['next',due.length?'Review: '+it.t:'Continue'],['lib','Library'],['map','Free map']]}},
   pick(p,i){if(p==='next')go('lesson',{id:i.id,review:i.due});else if(p==='map')go('explore');else{go('explore');UI.library('o')}}},
- mid:{title:'The Forge',kicker:'Book two · 50 plans and patterns',piece:'n',acts:()=>[{icon:'lib',label:'All plans',pri:true,fn:()=>UI.library('p')},{icon:'more',label:'More',fn:()=>UI.more()}],
+ mid:{title:'The Forge',kicker:'Book two · 50 plans and patterns',piece:'n',scene:'pieces',acts:()=>[{icon:'lib',label:'All plans',pri:true,fn:()=>UI.library('p')},{icon:'more',label:'More',fn:()=>UI.more()}],
   info(){const n=Object.keys(ST.done.p).length,id=nextId('p');return {id,line:`${n} of 50 done. Next: ${DATA.plans.items[id].t}.`,btns:[['next','Continue'],['lib','All plans']]}},
   pick(p,i){go('plan',{id:i.id,quiet:p!=='next'});if(p!=='next')UI.library('p')}},
- end:{title:"The King's Walk",kicker:'Book three · 47 endgames',piece:'k',acts:()=>[{icon:'lib',label:'All endings',pri:true,fn:()=>UI.library('e')},{icon:'more',label:'More',fn:()=>UI.more()}],
+ end:{title:"The King's Walk",kicker:'Book three · 47 endgames',piece:'k',scene:'pawns',acts:()=>[{icon:'lib',label:'All endings',pri:true,fn:()=>UI.library('e')},{icon:'more',label:'More',fn:()=>UI.more()}],
   info(){const n=Object.keys(ST.done.e).length,id=nextId('e');return {id,line:`${n} of 47 done. Next: ${DATA.endings.items[id].t}.`,btns:[['next','Continue'],['lib','All endings']]}},
   pick(p,i){go('ending',{id:i.id,quiet:p!=='next'});if(p!=='next')UI.library('e')}},
- play:{title:'The Table',kicker:'Play',piece:'q',acts:()=>[{icon:'plus',label:'New game',pri:true,fn:()=>UI.newGame()},{icon:'star',label:'Puzzles',fn:()=>UI.puzzles()},{icon:'more',label:'More',fn:()=>UI.more()}],
+ play:{title:'The Table',kicker:'Play',piece:'q',scene:'mates',acts:()=>[{icon:'plus',label:'New game',pri:true,fn:()=>UI.newGame()},{icon:'star',label:'Puzzles',fn:()=>UI.puzzles()},{icon:'more',label:'More',fn:()=>UI.more()}],
   info(){const sv=LS.get('game',null);return {line:sv?'You have a game in progress.':'Pick a level and a colour.',btns:sv?[['resume','Resume game'],['new','New game']]:[['new','New game'],['puz','Puzzles']]}},
   pick(p){if(p==='resume')go('play',{resume:true});else if(p==='puz')UI.puzzles();else UI.newGame()}}
 };
@@ -340,7 +341,7 @@ Modes.lesson={tab:'open',
  h:{canPick:(s,p)=>p.color===Modes.lesson.it.s&&p.color===G.turn(),move:mv=>Modes.lesson.move(mv)},
  async enter(a,t){const it=this.it=DATA.openings.items[a.id];this.id=a.id;const ch=DATA.openings.chapters.find(c=>c.id===it.f);this.phase='intro';this.hinted=-1;
   G=new Chess();Board.game=G;Board.setFlip(it.s==='b');Board.last=null;Board.render();Board.locked=true;evalBar(null);setHead(it.t,ch.title);this.acts();coach(it.t,it.idea,{piece:'k',color:it.s});LS.set('last-o',a.id);
-  let pick='try';if(!a.review&&!a.quiet){pick=await Story.open({kicker:ch.title,title:it.t,plot:it.plot,say:'o-'+a.id,btns:[['watch','Watch'],['try','My turn']],fx:true,auto:true},t);if(pick==null)return}
+  let pick='try';if(!a.review&&!a.quiet){pick=await Story.open({kicker:ch.title,title:it.t,plot:it.plot,say:'o-'+a.id,scene:it.f,btns:[['watch','Watch'],['try','My turn']],fx:true,auto:true},t);if(pick==null)return}
   if(pick==='watch'){await this.watch(t);if(t!==RUN)return}
   this.practice(t)},
  acts(done){setActs([{icon:'restart',label:'Replay',fn:()=>go('lesson',{id:this.id})},{icon:'bulb',label:'Hint',fn:()=>this.hint()},{icon:'lib',label:'Library',fn:()=>UI.library('o')},{icon:'next',label:'Next',pri:!!done,fn:()=>go('lesson',{id:nextId('o',this.id)})},{icon:'more',label:'More',fn:()=>UI.more()}])},
@@ -365,7 +366,7 @@ Modes.plan={tab:'mid',
  h:{canPick:(s,p)=>p.color===G.turn()&&p.color===Modes.plan.it.s,move:mv=>Modes.plan.move(mv)},
  async enter(a,t){const it=this.it=DATA.plans.items[a.id];this.id=a.id;const gr=DATA.plans.groups.find(g=>g.id===it.g),shot=!!it.line;this.i=0;this.errs=0;this.phase='intro';this.hinted=-1;
   G=new Chess(it.fen);Board.game=G;Board.setFlip(it.s==='b');Board.last=null;Board.render();Board.locked=true;evalBar(null);setHead(it.t,gr.title);this.acts();coach(it.t,it.idea,{piece:'k',color:it.s});
-  let pick='try';if(!a.quiet){pick=await Story.open({kicker:'The Forge · '+gr.title,title:it.t,plot:it.idea,say:'p-'+a.id,btns:shot?[['try','Find it']]:[['watch','Show the plan'],['try','My move']],fx:true,auto:true},t);if(pick==null)return}
+  let pick='try';if(!a.quiet){pick=await Story.open({kicker:'The Forge · '+gr.title,title:it.t,plot:it.idea,say:'p-'+a.id,scene:it.g,btns:shot?[['try','Find it']]:[['watch','Show the plan'],['try','My move']],fx:true,auto:true},t);if(pick==null)return}
   if(pick==='watch'&&!shot){await this.demo(t);if(t!==RUN)return}
   this.phase='play';Board.locked=false;coach('Your move',`${sideName(it.s)} to play. ${shot?'Find the knock-out.':'Make the move that starts the plan.'}`,{piece:'k',color:it.s});Voice.say([it.s==='w'?'fb-wmove':'fb-bmove'])},
  acts(done){const shot=this.it&&this.it.line;setActs([{icon:'restart',label:'Replay',fn:()=>go('plan',{id:this.id})},{icon:'bulb',label:'Hint',fn:()=>this.hint()},{icon:'lib',label:'Plans',fn:()=>UI.library('p')},{icon:'next',label:'Next',pri:!!done,fn:()=>go('plan',{id:nextId('p',this.id)})},{icon:'more',label:'More',fn:()=>UI.more()}])},
@@ -396,7 +397,7 @@ Modes.ending={tab:'end',
  h:{canPick:(s,p)=>p.color===G.turn()&&p.color===Modes.ending.it.s,move:mv=>Modes.ending.move(mv)},
  async enter(a,t){const it=this.it=DATA.endings.items[a.id];this.id=a.id;const gr=DATA.endings.groups.find(g=>g.id===it.g);this.phase='intro';
   G=new Chess(it.fen);Board.game=G;Board.setFlip(it.s==='b');Board.last=null;Board.render();Board.locked=true;evalBar(50);setHead(it.t,gr.title);this.acts();coach(it.t,it.idea,{piece:'k',color:it.s});
-  let pick='try';if(!a.quiet){pick=await Story.open({kicker:"The King's Walk · "+gr.title,title:it.t,plot:it.plot,say:'e-'+a.id,btns:[['watch','Watch'],['try','My turn']],fx:true,auto:true},t);if(pick==null)return}
+  let pick='try';if(!a.quiet){pick=await Story.open({kicker:"The King's Walk · "+gr.title,title:it.t,plot:it.plot,say:'e-'+a.id,scene:it.g==='queens'?'queens-e':it.g,btns:[['watch','Watch'],['try','My turn']],fx:true,auto:true},t);if(pick==null)return}
   if(pick==='watch'){await this.demo(t);if(t!==RUN)return}
   this.practice(t)},
  acts(done){setActs([{icon:'undo',label:'Undo',fn:()=>this.undo()},{icon:'bulb',label:'Hint',fn:()=>this.hint()},{icon:'lib',label:'Endings',fn:()=>UI.library('e')},done?{icon:'next',label:'Next',pri:true,fn:()=>go('ending',{id:nextId('e',this.id)})}:{icon:'restart',label:'Restart',fn:()=>go('ending',{id:this.id,quiet:true})},{icon:'more',label:'More',fn:()=>UI.more()}])},
@@ -589,7 +590,7 @@ const UI={tab:'story',rv:null,
   let h='';if(k==='o'){const ood=ORD.o()[Math.floor(Date.now()/864e5)%101];h+=`<input type="search" id="lq" placeholder="Search the 101 openings" aria-label="Search the openings"><div class="chips"><button type="button" class="chip" data-id="${ood}">Opening of the day: ${esc(D.items[ood].t)}</button>${due.length?`<button type="button" class="chip" data-id="${due[0]}" data-rev="1">${due.length} due for review</button>`:''}</div>`;
 }
   {const mine=LS.get('hw',[]).filter(x=>x[0]===k&&D.items[x.slice(2)]);if(mine.length)h+=`<details class="ch" open><summary><b>Homework</b><span>${mine.length}</span></summary><div><ul class="list">${mine.map(x=>item(x.slice(2))).join('')}</ul></div></details>`}
-  groups.forEach((g,gi)=>{const dn=g.items.filter(id=>ST.done[k][id]).length;h+=`<details class="ch"${g.items.includes(cur)?' open':''}><summary><b>${gi+1}. ${esc(g.title)}</b><span>${dn}/${g.items.length}</span></summary><div><p data-say="${sayp+g.id}">${esc(g.story)}</p><ul class="list">${g.items.map(item).join('')}</ul></div></details>`});
+  groups.forEach((g,gi)=>{const dn=g.items.filter(id=>ST.done[k][id]).length;h+=`<details class="ch"${g.items.includes(cur)?' open':''}><summary><b>${gi+1}. ${esc(g.title)}</b><span>${dn}/${g.items.length}</span></summary><div><svg class="scn" viewBox="0 0 240 96" aria-hidden="true"><use href="#sc-${k==='e'&&g.id==='queens'?'queens-e':g.id}"/></svg><p data-say="${sayp+g.id}">${esc(g.story)}</p><ul class="list">${g.items.map(item).join('')}</ul></div></details>`});
   Sheet.open({o:'101 openings',p:'50 plans and patterns',e:'47 endgames'}[k],h,b=>{
    b.onclick=e=>{const x=e.target.closest('[data-id]');if(!x)return;ac();Sheet.close();go(mode,{id:x.dataset.id,review:!!x.dataset.rev})};
    const q=$('#lq',b);if(q)q.oninput=()=>{const v=q.value.trim().toLowerCase();$$('details.ch',b).forEach(d=>{let any=false;$$('li',d).forEach(li=>{const ok=!v||li.dataset.t.includes(v);li.hidden=!ok;any=any||ok});d.hidden=!any;if(v)d.open=true})};
@@ -709,8 +710,8 @@ const Hero={cv:null,ctx:null,img:{},ready:false,raf:0,t0:0,played:false,vis:fals
   q(P(-4.62,4.62),P(4.62,4.62),P(4.62,-4.62,-.32),P(-4.62,-4.62,-.32),'#1c0f08','#000',5);q(P(-4.62,4.62),P(4.62,4.62),P(4.62,-4.62),P(-4.62,-4.62),'#5a3219','#000',4);q(P(-4.1,4.1),P(4.1,4.1),P(4.1,-4.1),P(-4.1,-4.1),'#140c08',null);
   for(let r=0;r<8;r++)for(let f=0;f<8;f++)q(P(f-4,r-3),P(f-3,r-3),P(f-3,r-4),P(f-4,r-4),(f+r)%2?'#f0d9b5':'#b58863',null);
   q(P(-4,4),P(4,4),P(4,-4),P(-4,-4),null,'#000',3)},
- piece(c,d,Z,sq){const p=hproj(d.X,d.Y,Z),g=hproj(d.X,d.Y,0),sz=p.u*1.22,im=this.img[d.k];c.fillStyle='rgba(0,0,0,'+Math.max(.08,.36-Z*.03)+')';c.beginPath();c.ellipse(g.x,g.y+g.u*.06,g.u*.36*(1+Z*.04),g.u*.15,0,0,7);c.fill();
-  if(im&&im.naturalWidth){const sy=sq||1;c.drawImage(im,p.x-sz/2,p.y-sz*.86*sy,sz,sz*sy)}},
+ piece(c,d,Z,sq,rot){const p=hproj(d.X,d.Y,Z),g=hproj(d.X,d.Y,0),sz=p.u*1.22,im=this.img[d.k];c.fillStyle='rgba(0,0,0,'+Math.max(.08,.36-Z*.03)+')';c.beginPath();c.ellipse(g.x,g.y+g.u*.06,g.u*.36*(1+Z*.04),g.u*.15,0,0,7);c.fill();
+  if(im&&im.naturalWidth){const sy=sq||1;if(rot){c.save();c.translate(p.x,p.y-sz*.4);c.rotate(rot);c.drawImage(im,-sz/2,-sz*.46,sz,sz);c.restore()}else c.drawImage(im,p.x-sz/2,p.y-sz*.86*sy,sz,sz*sy)}},
  frame(t){this.fit();const c=this.ctx,w=this.cv.width,h=this.cv.height;c.save();c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,w,h);c.restore();const land=1.7,ctr=hproj(0,0,0);
   if(t<land){const k=t/land,e=k*k,dy=-(1-e)*1150,rot=(1-k)*(1-k)*9.5,flip=Math.cos((1-k)*(1-k)*11),s=.42+.58*e;c.save();c.translate(ctr.x,ctr.y+dy);c.rotate(rot);c.scale(s,s*(Math.abs(flip)*.8+.2));c.translate(-ctr.x,-ctr.y);this.board(c);c.restore();
    c.strokeStyle='rgba(255,240,210,.5)';c.lineWidth=5;c.lineCap='round';for(let i=0;i<7;i++){const x=ctr.x-300+i*100,l=140+((i*53)%120);c.beginPath();c.moveTo(x,ctr.y+dy-240-l);c.lineTo(x,ctr.y+dy-240);c.stroke()}return}
@@ -720,7 +721,8 @@ const Hero={cv:null,ctx:null,img:{},ready:false,raf:0,t0:0,played:false,vis:fals
   for(const d of this.drops){const a=t-d.t;if(a<0)continue;const T=.5;let Z=0,sq=1;
    if(a<T){Z=d.h*(1-(a/T)*(a/T));const p=hproj(d.X,d.Y,Z);c.strokeStyle='rgba(255,240,210,.55)';c.lineWidth=p.u*.07;c.lineCap='round';for(const o of [-.3,0,.3]){c.beginPath();c.moveTo(p.x+o*p.u,p.y-p.u*1.2);c.lineTo(p.x+o*p.u,p.y-p.u*(2.4+Math.abs(o)*2));c.stroke()}}
    else{const b=a-T;this.once('p'+d.X+d.Y,()=>{if(this.snd){noise(.05,.35,1500,1.2,0,'bandpass');tone(130+d.Y*8,.07,'sine',.18)}});if(b<.3){const k=b/.3;Z=.55*4*k*(1-k);sq=1-.16*Math.max(0,1-k*6)}else if(b<.48){const k=(b-.3)/.18;Z=.16*4*k*(1-k)}}
-   this.piece(c,d,Z,sq)}}
+   if(a>=T&&a<T+.34){const k=(a-T)/.34,g=hproj(d.X,d.Y,0);c.fillStyle='rgba(246,234,208,'+(.55*(1-k))+')';for(let i=0;i<6;i++){const an=i*1.047+d.X;c.beginPath();c.ellipse(g.x+Math.cos(an)*g.u*(.3+k*.5),g.y+Math.sin(an)*g.u*(.12+k*.2),g.u*.09*(1+k),g.u*.06*(1+k),0,0,7);c.fill()}}
+   this.piece(c,d,Z,sq,a<T?(1-a/T)*(1-a/T)*(d.X>0?1.5:-1.5):0)}}
 };
 
 // ===== photo to position: you mark the four corners, it reads the squares, you check the result =====

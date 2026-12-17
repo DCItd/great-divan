@@ -259,3 +259,10 @@ body.hc{--lsq:#ffffff;--dsq:#5d8a3f}
 .balloon::after{content:"";position:absolute;left:var(--tx,50%);margin-left:-7px;bottom:-10px;border:7px solid transparent;border-top:9px solid var(--ink);border-bottom:0}
 .balloon.dn::after{bottom:auto;top:-10px;border-top:0;border-bottom:9px solid var(--ink)}
 @keyframes bpop{from{opacity:0;scale:.4}}
+.card .scn{flex:none;display:block;width:calc(100% + var(--bs)*.12);height:calc(var(--bs)*.25);margin:calc(var(--bs)*-.06) calc(var(--bs)*-.06) 0;border-bottom:3px solid var(--ink)}
+.card.has-scn>:first-child{margin-top:calc(var(--bs)*-.06)}
+details.ch .scn{display:block;width:100%;border:2.5px solid var(--ink);border-radius:8px;margin:0 0 8px;box-shadow:2px 2px 0 #000}
+.card.has-scn{gap:calc(var(--bs)/54);padding-bottom:3.5%}
+.card.has-scn h3{font-size:clamp(22px,calc(var(--bs)/9.6),50px)}.card h3.long{font-size:clamp(19px,calc(var(--bs)/12),40px)}
+.card.has-scn p{font-size:clamp(13px,calc(var(--bs)/22.5),20px);padding:.35em .55em;line-height:1.26}
+.card.has-scn .btn{min-height:40px}
