@@ -850,9 +850,16 @@ function forecast(){const svg=document.getElementById('fcgraph');const W=svg.cli
 const RATE={beginner:'1000,1200',club:'1400,1600',strong:'1800,2000'};
 let humanLvl=LS.get('hlvl','club');const hsel=document.getElementById('hlvl');hsel.value=humanLvl;hsel.onchange=()=>{humanLvl=hsel.value;LS.set('hlvl',humanLvl);xcache={};analysePos()};
 let xcache={},xdown=false;
-async function explorer(fen){const k=humanLvl+fen;if(xcache[k])return xcache[k];if(xdown)return null;
-  try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),6000);const r=await fetch(`https://explorer.lichess.ovh/lichess?variant=standard&speeds=blitz,rapid,classical&ratings=${RATE[humanLvl]}&moves=12&topGames=0&recentGames=0&fen=${encodeURIComponent(fen)}`,{signal:ctl.signal});if(!r.ok)throw 0;const j=await r.json();return xcache[k]=j}
-  catch(e){xdown=true;document.getElementById('trapBox').innerHTML='<p class="note">Real-player numbers come from the Lichess game database and load on the published GitHub site. They are not available here right now.</p>';return null}}
+const LREDIR=location.origin+location.pathname;
+async function lichessLogin(){const a=new Uint8Array(48);crypto.getRandomValues(a);const v=btoa(String.fromCharCode(...a)).replace(/[^A-Za-z0-9]/g,'').slice(0,64);LS.set('pkce',v);
+  const h=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));const ch=btoa(String.fromCharCode(...h)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  location.href=`https://lichess.org/oauth?response_type=code&client_id=great-divan&redirect_uri=${encodeURIComponent(LREDIR)}&code_challenge_method=S256&code_challenge=${ch}&state=gd`}
+{const q=new URLSearchParams(location.search);if(q.get('code')&&q.get('state')==='gd'){fetch('https://lichess.org/api/token',{method:'POST',body:new URLSearchParams({grant_type:'authorization_code',code:q.get('code'),code_verifier:LS.get('pkce',''),redirect_uri:LREDIR,client_id:'great-divan'})}).then(r=>r.json()).then(j=>{if(j.access_token){LS.set('ltok',j.access_token);xdown=false;xcache={};history.replaceState(null,'',location.pathname+'#open');analysePos()}}).catch(()=>{})}}
+function needLogin(){const tb=document.getElementById('trapBox');tb.innerHTML='<p class="note">Real-player numbers come from the Lichess game database, which now asks for a free Lichess login. Connect once and they switch on.</p><div class="ctl"><button id="lcon">Connect Lichess (free)</button></div>';document.getElementById('lcon').onclick=lichessLogin}
+async function explorer(fen){const k=humanLvl+fen;if(xcache[k])return xcache[k];if(xdown){needLogin();return null}const tok=LS.get('ltok',null);
+  try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),6000);const r=await fetch(`https://explorer.lichess.ovh/lichess?variant=standard&speeds=blitz,rapid,classical&ratings=${RATE[humanLvl]}&moves=12&topGames=0&recentGames=0&fen=${encodeURIComponent(fen)}`,{signal:ctl.signal,headers:tok?{Authorization:'Bearer '+tok}:{}});
+    if(r.status===401){if(tok)LS.set('ltok',null);xdown=true;needLogin();return null}if(!r.ok)throw 0;const j=await r.json();return xcache[k]=j}
+  catch(e){xdown=true;document.getElementById('trapBox').innerHTML='<p class="note">Real-player numbers come from the Lichess game database and could not be reached right now.</p>';return null}}
 const share=(m,tot)=>Math.round(100*(m.white+m.draws+m.black)/tot);
 async function humanReplies(f2,box){const j=await explorer(f2);if(!j||!box.isConnected)return;const tot=j.moves.reduce((a,m)=>a+m.white+m.draws+m.black,0);if(!tot)return;
   box.querySelectorAll('.sn').forEach(b=>{const u=b.dataset.path.split(',').pop();const m=j.moves.find(x=>x.uci===u);const s=document.createElement('small');s.className='hum';s.textContent=m?`players at your level choose this ${share(m,tot)}% of the time`:'players rarely choose this';b.appendChild(s)});
