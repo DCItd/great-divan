@@ -2,998 +2,114 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Great Divan</title>
-<meta name="claude:search" content="A blueprint and working prototype for an accessible chess-teaching website with a Stockfish opening map and spider tree of likely replies with four rooms: openings, middlegame, endgame and play, including a playable board against the computer or a friend. Opens with a spinning chessboard whose pieces fall onto a table with two chairs and a chess clock, then lays out each room, an interactive move-arrow demo with win percentages, memory techniques, the data plan and the build plan. Dark walnut-and-brass game-room look.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#1a120d">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600&family=Lexend:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--bg:#1a120d;--wood:#3a2517;--ink:#f3eadb;--mute:#c9b9a0;--brass:#d4a640;--felt:#1f4a36;--g:#3ccf6e;--y:#f2c230;--r:#e2483d;--fs:17px}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
-body.easy{font-family:Lexend,system-ui,sans-serif;letter-spacing:.03em;word-spacing:.12em;line-height:1.85}
-body.big{--fs:21px}
-h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.1;margin:0 0 .4em}
-h2{font-size:clamp(28px,4.5vw,44px)}h3{font-size:22px;color:var(--brass)}
-p{max-width:68ch}
-a{color:var(--brass)}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<meta name="description" content="A graphic-novel chess academy: 101 openings, middlegame plans and endgames taught on one board, with spoken moves and a real engine.">
+<meta name="theme-color" content="#2b1a10">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+<link rel="preload" href="fonts/bangers.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css?v=20261217-062914">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v13c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v13"/></symbol>
+<symbol id="i-cannon" viewBox="0 0 24 24"><path d="M3 13.5l12-7 2.2 3.8-12 7z"/><circle cx="9" cy="17" r="3.5"/><circle cx="20.5" cy="5" r="1.4"/><path d="M9 17v.01"/></symbol>
+<symbol id="i-anvil" viewBox="0 0 24 24"><path d="M3 7h15c0 3-2 4.5-5 4.5V14l3.5 5H6.5L10 14v-2.5C6.5 11.5 4 10 3 7zM18 7h3"/></symbol>
+<symbol id="i-crown" viewBox="0 0 24 24"><path d="M4 17L3 7.5l5 4 4-7 4 7 5-4-1 9.5zM4 20.5h16"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><path d="M2.5 8.5h19v11h-19zM6 8.5V5.5h3.5M17 8.5v-2"/><circle cx="7.5" cy="14" r="2.8"/><circle cx="16.5" cy="14" r="2.8"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></symbol>
+<symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4zM16.5 9.2c1.4 1.5 1.4 4.1 0 5.6M19 6.5c3 3 3 8 0 11"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 6L4 11l5 5M4 11h9.5a4.75 4.75 0 010 9.5H11"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9.5 18h5M10.5 21h3M12 3a6 6 0 00-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0012 3z"/></symbol>
+<symbol id="i-tree" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 12h10M7 12c5 0 5-7 10-7M7 12c5 0 5 7 10 7"/></symbol>
+<symbol id="i-lib" viewBox="0 0 24 24"><path d="M4 4h4v16H4zM9.5 4h4v16h-4zM15.5 5.5l3.6-1 3 14.5-3.6 1z"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></symbol>
+<symbol id="i-flip" viewBox="0 0 24 24"><path d="M7 4L3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M5 5l10 7-10 7zM19 5v14"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 5L9 12l10 7zM5 5v14"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 3a3 3 0 00-3 3v6a3 3 0 006 0V6a3 3 0 00-3-3zM6 11a6 6 0 0012 0M12 17v4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l5 5 9-11"/></symbol>
+<symbol id="i-restart" viewBox="0 0 24 24"><path d="M4 4v6h6M4.6 15a8 8 0 102-8.6L4 10"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16M8 16v-5M12 16V8M16 16v-3"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></symbol>
+<symbol id="c-p" viewBox="0 0 100 100"><g stroke="#140c08" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M24 98c0-15 8-24 15-28h22c7 4 15 13 15 28z" fill="var(--pf,#fbf3df)"/><path d="M40 78l22-7M40 88l26-9" fill="none" stroke="#8f2b25" stroke-width="5"/><path d="M33 72h34l-4-9H37z" fill="#e3aa3c"/><circle cx="50" cy="43" r="21" fill="var(--pf,#fbf3df)"/><path d="M28 38c1-17 11-26 22-26s21 9 22 26c-9-6-35-6-44 0z" fill="#8f2b25"/><path d="M27 39c9-7 37-7 46 0" fill="none" stroke="#e3aa3c" stroke-width="5"/><circle cx="50" cy="10" r="4.5" fill="#e3aa3c"/></g><ellipse cx="42" cy="48" rx="5" ry="6" fill="#fff" stroke="#140c08" stroke-width="2"/><ellipse cx="58" cy="48" rx="5" ry="6" fill="#fff" stroke="#140c08" stroke-width="2"/><circle cx="43" cy="49.500" r="2.600" fill="#140c08"/><circle cx="59" cy="49.500" r="2.600" fill="#140c08"/><path d="M44 58q6 4 12 0" fill="none" stroke="var(--pl,#140c08)" stroke-width="2.500" stroke-linecap="round"/></symbol>
+<symbol id="c-n" viewBox="0 0 100 100"><g stroke="#140c08" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M30 98C30 72 40 64 44 53C36 58 28 62 21 58C14 53 17 45 25 37C31 31 35 23 43 17L45 6L54 16C70 20 81 38 81 60C81 76 77 88 77 98Z" fill="var(--pf,#fbf3df)"/><path d="M58 20c8 6 12 14 14 22M64 30c5 6 8 14 9 22M68 46c3 6 4 12 4 20M70 62c1 6 1 12 0 18" fill="none" stroke-width="2.500"/><path d="M32 22C42 8 66 6 78 22C64 16 46 17 32 22Z" fill="#8f2b25"/><path d="M64 13C78 0 92 4 95 16C86 11 76 13 68 19Z" fill="#e3aa3c"/></g><ellipse cx="40" cy="35" rx="5" ry="5.500" fill="#fff" stroke="#140c08" stroke-width="2"/><circle cx="38.500" cy="36" r="2.600" fill="#140c08"/><circle cx="24" cy="51" r="2" fill="var(--pl,#140c08)"/><path d="M24 58q6 2 11-3" fill="none" stroke="var(--pl,#140c08)" stroke-width="2.500" stroke-linecap="round"/></symbol>
+<symbol id="c-b" viewBox="0 0 100 100"><g stroke="#140c08" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M24 98c0-14 6-23 11-31h30c5 8 11 17 11 31z" fill="var(--pf,#fbf3df)"/><path d="M30 60h40l4 9H26z" fill="#e3aa3c"/><path d="M50 8C67 22 73 38 67 54C63 62 37 62 33 54C27 38 33 22 50 8Z" fill="var(--pf,#fbf3df)"/><path d="M58 17L45 33" fill="none" stroke-width="4"/><circle cx="50" cy="7" r="4.500" fill="#e3aa3c"/><path d="M62 86l24-11 4 8-24 11z" fill="#4a4440"/><circle cx="68" cy="92" r="6" fill="#e3aa3c"/></g><ellipse cx="43" cy="42" rx="4.500" ry="5.500" fill="#fff" stroke="#140c08" stroke-width="2"/><ellipse cx="57" cy="42" rx="4.500" ry="5.500" fill="#fff" stroke="#140c08" stroke-width="2"/><circle cx="44" cy="43.500" r="2.400" fill="#140c08"/><circle cx="58" cy="43.500" r="2.400" fill="#140c08"/><path d="M39 53q5.500-6 11 0q5.500-6 11 0" fill="none" stroke="var(--pl,#140c08)" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="c-r" viewBox="0 0 100 100"><g stroke="#140c08" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M77 16V3" fill="none"/><path d="M77 3l15 5-15 5z" fill="#8f2b25"/><path d="M18 84h64v14H18z" fill="var(--pf,#fbf3df)"/><path d="M29 36h42l5 48H24z" fill="var(--pf,#fbf3df)"/><path d="M22 14h12v8h10v-8h12v8h10v-8h12v22H22z" fill="var(--pf,#fbf3df)"/><path d="M27 62h18M55 62h19M36 73h28" fill="none" stroke-width="2" stroke="var(--pl,#140c08)" opacity=".5"/><path d="M43 84V75a7 7 0 0114 0v9" fill="#8f2b25"/></g><path d="M34 56V47a6 6 0 0112 0v9z" fill="#fff" stroke="#140c08" stroke-width="2"/><path d="M54 56V47a6 6 0 0112 0v9z" fill="#fff" stroke="#140c08" stroke-width="2"/><circle cx="41" cy="50" r="2.600" fill="#140c08"/><circle cx="61" cy="50" r="2.600" fill="#140c08"/></symbol>
+<symbol id="c-q" viewBox="0 0 100 100"><g stroke="#140c08" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M37 68l-2 10C23 82 15 90 15 98h70c0-8-8-16-20-20l-2-10z" fill="var(--pf,#fbf3df)"/><path d="M34 81q16 12 32 0" fill="none" stroke="#e3aa3c" stroke-width="4"/><ellipse cx="50" cy="52" rx="20" ry="22" fill="var(--pf,#fbf3df)"/><path d="M27 36L22 13L36 25L42 7L50 23L58 7L64 25L78 13L73 36C60 31 40 31 27 36Z" fill="#e3aa3c"/><circle cx="22" cy="12" r="4" fill="#fff"/><circle cx="42" cy="6" r="4" fill="#fff"/><circle cx="58" cy="6" r="4" fill="#fff"/><circle cx="78" cy="12" r="4" fill="#fff"/></g><ellipse cx="42" cy="50" rx="5" ry="5.500" fill="#fff" stroke="#140c08" stroke-width="2"/><ellipse cx="58" cy="50" rx="5" ry="5.500" fill="#fff" stroke="#140c08" stroke-width="2"/><circle cx="43" cy="51" r="2.600" fill="#140c08"/><circle cx="59" cy="51" r="2.600" fill="#140c08"/><path d="M36 45l-3-3M38 43l-2-4M64 45l3-3M62 43l2-4" stroke="var(--pl,#140c08)" stroke-width="2" stroke-linecap="round"/><path d="M44 62q6 3 12 0q-6 6-12 0z" fill="#8f2b25" stroke="#140c08" stroke-width="1.500"/></symbol>
+<symbol id="c-k" viewBox="0 0 100 100"><g stroke="#140c08" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M16 98c0-9 8-14 15-14h38c7 0 15 5 15 14z" fill="#fff"/><path d="M28 90v4M40 88v5M52 88v5M64 88v5M74 91v4" fill="none" stroke-width="2.500"/><ellipse cx="50" cy="54" rx="21" ry="22" fill="var(--pf,#fbf3df)"/><path d="M30 57C31 80 44 90 50 90C56 90 69 80 70 57C62 68 38 68 30 57Z" fill="var(--pb,#fff)"/><path d="M26 38h48v-9l-8-12-8 11-8-15-8 15-8-11-8 12z" fill="#e3aa3c"/><path d="M50 2v11M45 6.500h10" fill="none" stroke-width="4.500"/></g><ellipse cx="42" cy="50" rx="4.500" ry="5" fill="#fff" stroke="#140c08" stroke-width="2"/><ellipse cx="58" cy="50" rx="4.500" ry="5" fill="#fff" stroke="#140c08" stroke-width="2"/><circle cx="42.500" cy="51" r="2.400" fill="#140c08"/><circle cx="58.500" cy="51" r="2.400" fill="#140c08"/><path d="M35 43l11 2M65 43l-11 2" stroke="var(--pl,#140c08)" stroke-width="3.500" stroke-linecap="round"/><path d="M38 64q6-6 12 0q6-6 12 0" fill="none" stroke="#140c08" stroke-width="3" stroke-linecap="round"/></symbol>
 
-<style>
-.bar{position:sticky;top:0;z-index:20;background:#120c08ee;backdrop-filter:blur(6px);border-bottom:1px solid #4a3322}
-.bar .wrap{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-block:8px}
-.bar b{font-family:Cinzel,serif;margin-right:auto;color:var(--brass)}
-.bar button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #6b4c30;background:#2a1b11;color:var(--ink)}
-.reading{outline:3px solid var(--brass);outline-offset:4px;border-radius:6px}
-.rd{cursor:text}
-.bar button[aria-pressed=true]{background:var(--brass);color:#1a120d;border-color:var(--brass)}
-</style>
-<div class="bar"><div class="wrap"><b>♞ The Great Divan</b><a href="#lab" style="color:var(--ink);margin-right:6px">The Lab</a>
-<button id="easy" aria-pressed="false">Easier reading</button>
-<button id="big" aria-pressed="false">Bigger text</button>
-<button id="lconTop">Connect Lichess</button><button id="vRead">Read aloud</button><button id="vVoice">Voice: Heart</button><button id="vStop">Stop</button>
-<button id="replay">Replay intro</button></div></div>
-
-<style>
-.hero{position:relative;height:min(80vh,720px);min-height:460px;overflow:hidden;background:radial-gradient(ellipse at 50% 28%,#6a4522 0%,#24170e 55%,#120c08 100%)}
-#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
-.title{position:absolute;left:0;right:0;top:5%;text-align:center;padding:0 16px;opacity:0;transform:translateY(-10px);transition:opacity 1s,transform 1s}
-.title.show{opacity:1;transform:none}
-.title h1{font-size:clamp(30px,6vw,56px);color:var(--brass);text-shadow:0 3px 20px #000;margin:0}
-.title p{margin:4px auto 0;color:var(--mute);text-shadow:0 2px 8px #000}
-</style>
-<header class="hero" aria-label="Intro animation: a chessboard spins down onto a table with two chairs and a chess clock, then the pieces fall into place">
-<canvas id="cv" aria-hidden="true"></canvas>
-<div class="title" id="ttl"><h1>The Great Divan</h1><p>A chess academy built for every kind of mind — see it, hear it, feel it, remember it.</p></div>
+</defs></svg>
+<a class="skip" href="#main">Skip to the board</a>
+<header class="top">
+<button class="brand" id="home" aria-label="The Great Divan, home"><img src="icon-192.png" alt="" width="30" height="30"><span class="bang">The Great Divan</span></button>
+<button class="tbtn" id="btnRead" aria-label="Read this screen aloud"><svg class="ic"><use href="#i-speaker"/></svg></button>
+<button class="tbtn" id="btnMenu" aria-label="Menu and settings"><svg class="ic"><use href="#i-menu"/></svg></button>
 </header>
-
-<style>
-.doors{background:var(--wood);padding:28px 0;border-block:2px solid var(--brass)}
-.doors .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
-.doors a{display:block;text-decoration:none;color:var(--ink);background:#26180f;border:1px solid #6b4c30;border-radius:14px;padding:16px;min-height:44px}
-.doors a:hover{border-color:var(--brass)}
-.doors strong{font-family:Cinzel,serif;font-size:20px;color:var(--brass);display:block}
-.doors small{color:var(--mute)}
-</style>
-<nav class="doors" aria-label="The four rooms"><div class="wrap">
-<a href="#open"><small>Tab 1 · Openings</small><strong>Cannon Fever</strong>The war of the first ten moves</a>
-<a href="#mid"><small>Tab 2 · Middlegame</small><strong>The Forge</strong>Where endings are hammered out</a>
-<a href="#end"><small>Tab 3 · Endgame</small><strong>The King's Walk</strong>When the king becomes a fighter</a>
-<a href="#play"><small>Tab 4 · Play</small><strong>The Table</strong>Computer or human, fully polished</a>
-</div></nav>
-
-<style>
-section{padding:56px 0;border-bottom:1px solid #3a2718}
-.lead{font-size:1.12em;color:var(--mute)}
-.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}
-@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
-.demo{position:relative;width:100%;max-width:480px;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);box-shadow:0 0 0 6px #241509,0 0 0 8px var(--brass);margin:8px}
-.demo div{display:grid;place-items:center;font-size:min(8vw,42px);line-height:1;user-select:none}
-.demo .l{background:#ecdcbc}.demo .d{background:#7b5233}
-.demo .w{color:#fff;text-shadow:0 0 2px #000,0 1px 2px #000}.demo .b{color:#140b06}
-.demo .hot{cursor:pointer;outline:2px dashed #ffffff55;outline-offset:-4px}
-.demo .hot:hover,.demo .hot:focus{outline:3px solid var(--brass)}
-#arrows{position:absolute;inset:0;pointer-events:none}
-.key{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:15px;margin:14px 0}
-.key span::before{content:"";display:inline-block;width:22px;height:8px;border-radius:4px;margin-right:6px;vertical-align:middle;background:var(--c)}
-#moves{list-style:none;padding:0;margin:0}
-#moves li{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;margin-bottom:6px;background:#26180f}
-#moves b{min-width:4.5em}
-#moves .pct{margin-left:auto;font-weight:600}
-.note{font-size:14px;color:var(--mute)}
-ul.pts{padding-left:1.1em}ul.pts li{margin-bottom:6px}
-</style>
-<style>
-.mapw{display:grid;grid-template-columns:minmax(0,540px) minmax(0,1fr);gap:28px;align-items:start;margin-top:18px}
-@media(max-width:860px){.mapw{grid-template-columns:minmax(0,1fr)}}
-.mb{position:relative;width:100%;aspect-ratio:1;box-shadow:0 0 0 6px #241509,0 0 0 8px var(--brass)}
-#mb{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);width:100%;height:100%}
-#mb button{border:0;padding:0;display:grid;place-items:center;font-size:min(9vw,46px);line-height:1;position:relative;font-family:"Segoe UI Symbol","DejaVu Sans",serif}
-#mb .l{background:#ecdcbc}#mb .d{background:#7b5233}
-#mb .wp{color:#fff;text-shadow:0 0 2px #000,0 1px 2px #000}#mb .bp{color:#140b06}
-#mb .sel{box-shadow:inset 0 0 0 4px var(--brass)}
-#mb .last{box-shadow:inset 0 0 0 200px #f2c23050}
-#mb .shake span{display:inline-block;animation:shake .5s ease-in-out infinite;filter:drop-shadow(0 0 6px #3ccf6e)}
-@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg) translateY(-2px)}75%{transform:rotate(14deg) translateY(-2px)}}
-#mar{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.oname{font-family:Cinzel,serif;font-size:24px;color:var(--brass);margin:0}
-.oidea{margin:4px 0 12px}
-.badges{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
-.badges span{font-size:14px;padding:4px 10px;border-radius:14px;background:#26180f;border:1px solid #4a3322}
-.badges .ok{border-color:var(--g);color:#bff3cf}
-#mlist{list-style:none;padding:0;margin:0}
-#mlist li{position:relative;overflow:hidden}
-#mlist .bar2{position:absolute;inset:0 auto 0 0;width:0;opacity:.28;transition:width .7s cubic-bezier(.2,.8,.2,1)}
-#mlist li>*:not(.bar2){position:relative}
-.prog{height:14px;border-radius:7px;background:#26180f;overflow:hidden;margin:4px 0 12px;border:1px solid #4a3322}
-.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3ccf6e,#f2c230);transition:width .8s}
-.evrow{display:flex;gap:10px}.evrow .mb{flex:1}
-.evbar{position:relative;width:22px;flex:none;background:#1b100a;border:2px solid var(--brass);border-radius:4px;overflow:hidden}
-.evbar i{position:absolute;left:0;right:0;bottom:0;height:50%;background:#fff6e4;transition:height .8s cubic-bezier(.2,.8,.2,1)}
-.evbar span{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%) rotate(-90deg);font-size:11px;font-weight:700;color:#c00;text-align:center;mix-blend-mode:difference}
-.sfst{font-size:14px;color:var(--mute);margin:0 0 8px}
-.arw{animation:grow .5s ease-out both}@keyframes grow{from{opacity:0}to{opacity:.88}}
-.spider{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:16px;align-items:center;background:#120c08;border:1px solid #4a3322;border-radius:14px;padding:16px}
-@media(max-width:700px){.spider{grid-template-columns:minmax(0,1fr)}}
-.scols{display:grid;gap:12px}
-.sbr{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:10px;align-items:center;padding-left:14px;border-left:3px solid #6b4c30;animation:pop .5s both}
-@media(max-width:520px){.sbr{grid-template-columns:minmax(0,1fr)}}
-.sreps{display:grid;gap:6px;padding-left:12px;border-left:2px dashed #6b4c30}
-.srep{animation:pop .45s both}
-.sn{position:relative;overflow:hidden;width:100%;min-height:44px;text-align:left;padding:8px 10px;border-radius:10px;border:2px solid var(--c);background:#26180f;color:var(--ink);display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
-.sn:hover{transform:translateX(3px)}
-.sn b{font-size:18px}.sn .pp{margin-left:auto;font-weight:700;color:var(--c)}
-.sn small{flex-basis:100%;font-size:12px;color:var(--mute)}
-.sn i{position:absolute;left:0;bottom:0;height:4px;background:var(--c)}
-.sn.s0{border-width:3px}
-.scene{display:none;padding:14px 16px;border-radius:12px;background:linear-gradient(135deg,#3a2517,#1f4a36);border:2px solid var(--brass);margin:0 0 14px;animation:pop .6s cubic-bezier(.2,1.4,.4,1)}
-.scene.on{display:block}.scene b{display:block;font-family:Cinzel,serif;color:var(--brass);font-size:20px}
-@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
-#mb .land span{animation:land .45s cubic-bezier(.3,1.6,.5,1)}
-@keyframes land{from{transform:translateY(-30px) scale(1.25)}to{transform:none}}
-#mlist li{display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:8px;margin-bottom:5px;background:#26180f}
-#mlist .pct{margin-left:auto;font-weight:600}
-#mlist em{font-size:13px;color:var(--mute);font-style:normal}
-</style>
-<section id="open"><div class="wrap">
-<h2>Tab 1 · Cannon Fever — the Opening Map</h2>
-<p class="lead">A real chess engine, Stockfish 18 (the same engine Lichess uses), is thinking on this board. Move pieces for both sides. Hover over a piece, or tap it on a phone, to see every move it can make with the engine's odds. Below the board, the spider map shows your best choices and the replies the other player is most likely to make.</p>
-<div class="mapw">
-<div>
-<div class="evrow"><div class="evbar" aria-hidden="true"><i id="evw"></i><span id="evt">0.0</span></div>
-<div class="mb"><div id="mb" role="grid" aria-label="Opening map board. Move either side."></div><svg id="mar" viewBox="0 0 800 800" aria-hidden="true"></svg></div></div>
-<div class="key"><span style="--c:var(--g)">Best move</span><span style="--c:var(--y)">Playable — darker is stronger</span><span style="--c:var(--r)">Weak — darker is worse</span></div>
-<div class="ctl"><button id="oUndo">Undo</button><button id="oReset">Start over</button><button id="oHint">Show me the best piece</button><button id="oFlip">Flip board</button><button id="oSnd" aria-pressed="true">Sound on</button><button id="oXray" aria-pressed="false">X-ray</button><button id="oSong">Play line as a song</button><button id="oMic">Speak a move</button><button id="oTilt" aria-pressed="false">Tilt with phone</button><button id="oPlay">Play from here</button></div>
+<main id="main" tabindex="-1">
+<section class="scr on" id="scr-story" aria-label="Story">
+<div class="hero" id="hero">
+<svg class="art" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="h-dmk" width="96" height="132" patternUnits="userSpaceOnUse"><g fill="none" stroke="#2c5a45" stroke-width="3" opacity=".7"><path d="M48 8C66 30 66 52 48 66C30 52 30 30 48 8Z"/><path d="M48 24C56 36 56 46 48 54C40 46 40 36 48 24Z" fill="#2c5a45" stroke="none"/><path d="M0 74C18 96 18 118 0 132M96 74C78 96 78 118 96 132M0 74C-18 96 -18 118 0 132"/><path d="M48 66V96M36 84Q48 74 60 84M30 104Q48 88 66 104"/><circle cx="48" cy="112" r="5" fill="#2c5a45" stroke="none"/><circle cx="0" cy="46" r="5" fill="#2c5a45" stroke="none"/><circle cx="96" cy="46" r="5" fill="#2c5a45" stroke="none"/></g></pattern><pattern id="h-chk" width="46" height="46" patternUnits="userSpaceOnUse" patternTransform="rotate(-7 800 250)"><rect width="46" height="46" fill="#efe6d2"/><rect width="23" height="23" fill="#17120f"/><rect x="23" y="23" width="23" height="23" fill="#17120f"/></pattern><pattern id="h-chs" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(12)"><rect width="22" height="22" fill="#efe6d2"/><rect width="11" height="11" fill="#17120f"/><rect x="11" y="11" width="11" height="11" fill="#17120f"/></pattern><pattern id="h-tuft" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M0 32L32 0L64 32L32 64Z" fill="none" stroke="#3d0f0d" stroke-width="5"/><path d="M6 32L32 6" fill="none" stroke="#b5463c" stroke-width="2.500" opacity=".7"/><circle cx="32" cy="0" r="5" fill="#e3aa3c" stroke="#0d0806" stroke-width="2"/><circle cx="32" cy="64" r="5" fill="#e3aa3c" stroke="#0d0806" stroke-width="2"/><circle cx="0" cy="32" r="5" fill="#e3aa3c" stroke="#0d0806" stroke-width="2"/><circle cx="64" cy="32" r="5" fill="#e3aa3c" stroke="#0d0806" stroke-width="2"/></pattern><pattern id="h-hat" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="3.500" height="9" fill="#0d0806"/></pattern><pattern id="h-dot" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.500" cy="3.500" r="1.300" fill="#000"/></pattern><radialGradient id="h-glow"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".75"/><stop offset=".35" stop-color="#ffd778" stop-opacity=".28"/><stop offset="1" stop-color="#ffd778" stop-opacity="0"/></radialGradient><radialGradient id="h-pool" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#ffe2a6" stop-opacity=".34"/><stop offset="1" stop-color="#ffe2a6" stop-opacity="0"/></radialGradient><radialGradient id="h-vig" cx=".5" cy=".5" r=".72"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".78"/></radialGradient><radialGradient id="h-head" cx=".5" cy=".42" r=".62"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient><clipPath id="h-face"><ellipse cx="800" cy="254" rx="61" ry="76"/></clipPath></defs><rect width="1600" height="1000" fill="#143326"/><rect width="1600" height="345" fill="url(#h-dmk)"/><rect y="54" width="1600" height="12" fill="#3a2114" stroke="#0d0806" stroke-width="3"/><rect y="340" width="1600" height="140" fill="#3a2114"/><rect y="330" width="1600" height="16" fill="#5a3421" stroke="#0d0806" stroke-width="4"/><rect x="40" y="364" width="150" height="100" fill="#2f1a10" stroke="#0d0806" stroke-width="3"/><path d="M48 456V372H182" fill="none" stroke="#6b4129" stroke-width="2.500"/><rect x="230" y="364" width="150" height="100" fill="#2f1a10" stroke="#0d0806" stroke-width="3"/><path d="M238 456V372H372" fill="none" stroke="#6b4129" stroke-width="2.500"/><rect x="420" y="364" width="150" height="100" fill="#2f1a10" stroke="#0d0806" stroke-width="3"/><path d="M428 456V372H562" fill="none" stroke="#6b4129" stroke-width="2.500"/><rect x="610" y="364" width="150" height="100" fill="#2f1a10" stroke="#0d0806" stroke-width="3"/><path d="M618 456V372H752" fill="none" stroke="#6b4129" stroke-width="2.500"/><rect x="800" y="364" width="150" height="100" fill="#2f1a10" stroke="#0d0806" stroke-width="3"/><path d="M808 456V372H942" fill="none" stroke="#6b4129" stroke-width="2.500"/><rect x="990" y="364" width="150" height="100" fill="#2f1a10" stroke="#0d0806" stroke-width="3"/><path d="M998 456V372H1132" fill="none" stroke="#6b4129" stroke-width="2.500"/><rect x="1180" y="364" width="150" height="100" fill="#2f1a10" stroke="#0d0806" stroke-width="3"/><path d="M1188 456V372H1322" fill="none" stroke="#6b4129" stroke-width="2.500"/><rect x="1370" y="364" width="150" height="100" fill="#2f1a10" stroke="#0d0806" stroke-width="3"/><path d="M1378 456V372H1512" fill="none" stroke="#6b4129" stroke-width="2.500"/><rect x="1560" y="364" width="150" height="100" fill="#2f1a10" stroke="#0d0806" stroke-width="3"/><path d="M1568 456V372H1702" fill="none" stroke="#6b4129" stroke-width="2.500"/><circle cx="300" cy="200" r="210" fill="url(#h-glow)"/><g stroke="#0d0806" stroke-width="4" stroke-linejoin="round"><path d="M300 300V262Q300 244 282 240" fill="none" stroke-width="9"/><path d="M300 300V262Q300 244 282 240" fill="none" stroke="#b9831f" stroke-width="4"/><circle cx="300" cy="304" r="12" fill="#b9831f"/><path d="M266 238H302L296 224H272Z" fill="#b9831f"/><path d="M262 224C250 190 260 158 284 150C308 158 318 190 306 224Z" fill="#fff3c9"/><path d="M284 214C276 200 278 186 284 174C290 186 292 200 284 214Z" fill="#ffb93b" stroke-width="2"/></g><circle cx="1300" cy="200" r="210" fill="url(#h-glow)"/><g stroke="#0d0806" stroke-width="4" stroke-linejoin="round"><path d="M1300 300V262Q1300 244 1282 240" fill="none" stroke-width="9"/><path d="M1300 300V262Q1300 244 1282 240" fill="none" stroke="#b9831f" stroke-width="4"/><circle cx="1300" cy="304" r="12" fill="#b9831f"/><path d="M1266 238H1302L1296 224H1272Z" fill="#b9831f"/><path d="M1262 224C1250 190 1260 158 1284 150C1308 158 1318 190 1306 224Z" fill="#fff3c9"/><path d="M1284 214C1276 200 1278 186 1284 174C1290 186 1292 200 1284 214Z" fill="#ffb93b" stroke-width="2"/></g><g stroke="#0d0806" stroke-width="5" stroke-linejoin="round"><rect x="418" y="112" width="142" height="172" fill="#b9831f"/><rect x="432" y="126" width="114" height="144" fill="#2a2018" stroke-width="3"/></g><g transform="translate(489 0) scale(1 1)"><path d="M-40 270C-40 236 -22 226 -8 222V208C-22 200 -24 176 -12 162C0 150 22 156 24 176C26 192 20 204 12 210V222C28 226 44 238 44 270Z" fill="#0d0806" opacity=".9"/><path d="M-8 222L2 244L12 222" fill="none" stroke="#efe6d2" stroke-width="3" opacity=".7"/></g><path d="M432 126L546 126L432 200Z" fill="#fff" opacity=".06"/><g stroke="#0d0806" stroke-width="5" stroke-linejoin="round"><rect x="1040" y="112" width="142" height="172" fill="#b9831f"/><rect x="1054" y="126" width="114" height="144" fill="#2a2018" stroke-width="3"/></g><g transform="translate(1111 0) scale(-1 1)"><path d="M-40 270C-40 236 -22 226 -8 222V208C-22 200 -24 176 -12 162C0 150 22 156 24 176C26 192 20 204 12 210V222C28 226 44 238 44 270Z" fill="#0d0806" opacity=".9"/><path d="M-8 222L2 244L12 222" fill="none" stroke="#efe6d2" stroke-width="3" opacity=".7"/></g><path d="M1054 126L1168 126L1054 200Z" fill="#fff" opacity=".06"/><g stroke="#0d0806" stroke-width="5" stroke-linejoin="round"><path d="M664 182Q800 104 936 182V480H664Z" fill="#7d241f"/><path d="M664 182Q800 104 936 182V480H664Z" fill="url(#h-tuft)"/><path d="M870 150Q910 164 936 182V480H850Z" fill="url(#h-hat)" stroke="none" opacity=".4"/><path d="M636 160Q800 62 964 160V192Q800 100 636 192Z" fill="#5a3421"/><path d="M650 168Q800 82 950 168" fill="none" stroke="#8a5a3a" stroke-width="3"/><rect x="624" y="132" width="36" height="350" fill="#4a2a17"/><path d="M633 150V470" fill="none" stroke="#7a4d30" stroke-width="3"/><rect x="618" y="120" width="48" height="16" fill="#b9831f"/><path d="M614 120V84H626V96H636V84H648V96H658V84H670V120Z" fill="#5a3421"/><rect x="940" y="132" width="36" height="350" fill="#4a2a17"/><path d="M949 150V470" fill="none" stroke="#7a4d30" stroke-width="3"/><rect x="934" y="120" width="48" height="16" fill="#b9831f"/><path d="M930 120V84H942V96H952V84H964V96H974V84H986V120Z" fill="#5a3421"/><path d="M752 104L744 56L770 78L784 40L800 72L816 40L830 78L856 56L848 104Q800 88 752 104Z" fill="#e3aa3c"/><circle cx="744" cy="54" r="7" fill="#fff3c9" stroke-width="3"/><circle cx="784" cy="38" r="7" fill="#fff3c9" stroke-width="3"/><circle cx="816" cy="38" r="7" fill="#fff3c9" stroke-width="3"/><circle cx="856" cy="54" r="7" fill="#fff3c9" stroke-width="3"/><circle cx="800" cy="84" r="8" fill="#8f2b25" stroke-width="3"/></g><g stroke="#0d0806" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M636 486C636 404 664 374 722 358L772 342H828L878 358C936 374 964 404 964 486Z" fill="#1b1e28"/><path d="M880 362C930 378 958 404 960 486H900Z" fill="url(#h-hat)" stroke="none" opacity=".55"/><path d="M786 486L800 404L814 486Z" fill="#efe6d2" stroke-width="4"/><circle cx="800" cy="446" r="4" fill="#0d0806" stroke="none"/><circle cx="800" cy="470" r="4" fill="#0d0806" stroke="none"/><path d="M772 342L740 396L786 486L800 404Z" fill="#2a2f3d"/><path d="M828 342L860 396L814 486L800 404Z" fill="#2a2f3d"/><path d="M778 304V342Q800 364 822 342V304Z" fill="url(#h-chs)"/><path d="M778 326Q800 346 822 326V342Q800 364 778 342Z" fill="#0d0806" stroke="none" opacity=".6"/><path d="M772 338Q800 374 828 338L818 378Q800 392 782 378Z" fill="#efe6d2" stroke-width="4"/><path d="M790 356Q800 364 810 356" fill="none" stroke-width="3"/><ellipse cx="738" cy="266" rx="10" ry="17" fill="#efe6d2" stroke-width="4"/><ellipse cx="862" cy="266" rx="10" ry="17" fill="#17120f" stroke-width="4"/><ellipse cx="800" cy="254" rx="61" ry="76" fill="url(#h-chk)"/><ellipse cx="800" cy="254" rx="61" ry="76" fill="url(#h-head)" stroke="none"/><g clip-path="url(#h-face)" stroke="none"><path d="M828 178C880 200 880 300 836 334L870 330V170Z" fill="url(#h-hat)" opacity=".55"/></g><path d="M736 250C726 176 768 150 806 152C852 154 880 188 866 252C856 220 838 206 806 208C778 210 750 220 736 250Z" fill="#0d0806"/><path d="M738 246L736 292L750 284V238Z" fill="#0d0806"/><path d="M864 248L866 292L852 284V240Z" fill="#0d0806"/><path d="M760 190C776 172 800 166 822 170M752 210C770 190 800 182 836 188M790 160C812 158 836 168 850 186" fill="none" stroke="#efe6d2" stroke-width="3" opacity=".75"/></g><path d="M756 268Q774 256 792 268" fill="none" stroke="#efe6d2" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M756 268Q774 256 792 268" fill="none" stroke="#0d0806" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M808 268Q826 256 844 268" fill="none" stroke="#efe6d2" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M808 268Q826 256 844 268" fill="none" stroke="#0d0806" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M762 284Q777 294 792 284" fill="none" stroke="#efe6d2" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M762 284Q777 294 792 284" fill="none" stroke="#0d0806" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M808 284Q823 294 838 284" fill="none" stroke="#efe6d2" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M808 284Q823 294 838 284" fill="none" stroke="#0d0806" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M802 272L794 306Q800 312 808 306" fill="none" stroke="#efe6d2" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M802 272L794 306Q800 312 808 306" fill="none" stroke="#0d0806" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M776 318Q788 306 800 316Q812 306 824 318Q812 326 800 321Q788 326 776 318Z" fill="#0d0806" stroke="#efe6d2" stroke-width="3" stroke-linejoin="round"/><path d="M790 336Q800 340 810 336" fill="none" stroke="#efe6d2" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M790 336Q800 340 810 336" fill="none" stroke="#0d0806" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><g><path d="M375.8 453L467.9 453L238 1071.3L82.1 1071.3Z" fill="#6d4023"/><path d="M467.9 453L565.6 453L403.3 1071.3L238 1071.3Z" fill="#7c4b2a"/><path d="M565.6 453L668.8 453L578 1071.3L403.3 1071.3Z" fill="#633a1f"/><path d="M668.8 453L774.9 453L757.5 1071.3L578 1071.3Z" fill="#77472b"/><path d="M774.9 453L883.7 453L941.7 1071.3L757.5 1071.3Z" fill="#6a3e21"/><path d="M883.7 453L981.4 453L1107 1071.3L941.7 1071.3Z" fill="#80502d"/><path d="M981.4 453L1095.8 453L1300.6 1071.3L1107 1071.3Z" fill="#653a1e"/><path d="M1095.8 453L1224.2 453L1517.9 1071.3L1300.6 1071.3Z" fill="#744429"/></g><g fill="none" stroke-linecap="round"><path d="M378.7 453L372.4 466L367.1 479.3L361.2 493L354.3 507.1L347.6 521.6L342.2 536.6L336.7 552.1L329.5 568.1L320.8 584.6L312.5 601.7L304.7 619.3L296 637.6L285.2 656.4L274 676L264.2 696.2L255.2 717.3L245.1 739.1L233.6 761.7L222.8 785.2L213.5 809.7L203.9 835.2L191.8 861.7L178 889.3L164.7 918.2L151.7 948.3L136.7 979.8L118.7 1012.8L99.9 1047.3" stroke="#3a2010" stroke-width="1.5" opacity="0.5"/><path d="M394 453L387.6 466L380 479.3L371.9 493L364.1 507.1L357.1 521.6L350.6 536.6L344.4 552.1L337.8 568.1L330.9 584.6L324 601.7L317.1 619.3L309.8 637.6L301.2 656.4L291.1 676L279.7 696.2L267.9 717.3L256.7 739.1L246.4 761.7L236.8 785.2L226.9 809.7L216.4 835.2L205.1 861.7L193.5 889.3L181.4 918.2L168.2 948.3L153.2 979.8L136.1 1012.8L117.4 1047.3" stroke="#a06a3d" stroke-width="2.3" opacity="0.3"/><path d="M399.1 453L393 466L387.3 479.3L381.5 493L375.9 507.1L370.8 521.6L366.2 536.6L361.2 552.1L354.5 568.1L345.3 584.6L334.5 601.7L323.9 619.3L314.7 637.6L307.1 656.4L300 676L292.5 696.2L284.3 717.3L275.8 739.1L267.2 761.7L257.7 785.2L245.9 809.7L231.6 835.2L215.8 861.7L200.7 889.3L187.9 918.2L177 948.3L166.4 979.8L154.3 1012.8L139.9 1047.3" stroke="#3a2010" stroke-width="2" opacity="0.3"/><path d="M409.9 453L404.1 466L399.4 479.3L394.5 493L388.4 507.1L381.5 521.6L375.2 536.6L369.8 552.1L363.8 568.1L356.2 584.6L347.7 601.7L340 619.3L332.9 637.6L324.8 656.4L314.9 676L304.6 696.2L295.3 717.3L286.6 739.1L276.8 761.7L265.2 785.2L253.6 809.7L243.3 835.2L233.5 861.7L222 889.3L208.7 918.2L195.3 948.3L183.2 979.8L170.8 1012.8L156.1 1047.3" stroke="#a06a3d" stroke-width="2" opacity="0.4"/><path d="M421.7 453L417.4 466L413.3 479.3L407.1 493L400.4 507.1L394.5 521.6L387.4 536.6L378.8 552.1L371.3 568.1L364.6 584.6L356.5 601.7L348.7 619.3L342.7 637.6L336 656.4L327.8 676L320.6 696.2L313.3 717.3L303.4 739.1L292.6 761.7L282.8 785.2L271.4 809.7L258 835.2L246 861.7L234.9 889.3L221.8 918.2L208.9 948.3L198.1 979.8L185.9 1012.8L171.3 1047.3" stroke="#a06a3d" stroke-width="2.5" opacity="0.4"/><path d="M431.9 453L425.6 466L419.9 479.3L414.4 493L408.2 507.1L401.7 521.6L396 536.6L390.4 552.1L384 568.1L377.2 584.6L371.1 601.7L364.9 619.3L357.5 637.6L349.6 656.4L342.2 676L334.4 696.2L325.2 717.3L315.4 739.1L306 761.7L296.2 785.2L284.9 809.7L273.2 835.2L262.2 861.7L250.8 889.3L238 918.2L225 948.3L212.7 979.8L200 1012.8L185.7 1047.3" stroke="#3a2010" stroke-width="2.6" opacity="0.5"/><path d="M444.6 453L438.7 466L432.2 479.3L424.3 493L417.1 507.1L411.7 521.6L406.3 536.6L400.6 552.1L396.2 568.1L392.3 584.6L386.3 601.7L378.9 619.3L371.6 637.6L363.1 656.4L352.3 676L341.9 696.2L333 717.3L324 739.1L314.7 761.7L307.3 785.2L300.8 809.7L292.3 835.2L282.3 861.7L272.4 889.3L260.5 918.2L245.3 948.3L229.7 979.8L215.2 1012.8L199.7 1047.3" stroke="#3a2010" stroke-width="2.8" opacity="0.5"/><path d="M451 453L446.4 466L442 479.3L437.3 493L431.9 507.1L426.2 521.6L420.3 536.6L414.7 552.1L409 568.1L402.8 584.6L395.6 601.7L387.6 619.3L379.5 637.6L371.7 656.4L364.4 676L357.3 696.2L349.6 717.3L341.1 739.1L332.2 761.7L323.3 785.2L314.6 809.7L305.7 835.2L295.8 861.7L284.4 889.3L271.8 918.2L258.7 948.3L245.9 979.8L233.3 1012.8L220.5 1047.3" stroke="#3a2010" stroke-width="2.7" opacity="0.6"/><path d="M461.3 453L456.8 466L452.2 479.3L446.7 493L441.4 507.1L436.7 521.6L431.7 536.6L425.7 552.1L419.8 568.1L414.4 584.6L408.3 601.7L401.1 619.3L394 637.6L387.3 656.4L379.7 676L371 696.2L362.6 717.3L354.6 739.1L345.6 761.7L335.7 785.2L326.3 809.7L317.3 835.2L307.2 861.7L296.3 889.3L286 918.2L275.8 948.3L264.2 979.8L251.6 1012.8L239.4 1047.3" stroke="#3a2010" stroke-width="2.1" opacity="0.5"/><path d="M474.8 453L470.5 466L464.9 479.3L458.4 493L451.7 507.1L446 521.6L441.3 536.6L436.8 552.1L431.6 568.1L425.4 584.6L418.8 601.7L412.6 619.3L407.1 637.6L401.2 656.4L394.1 676L385.3 696.2L375.5 717.3L366.2 739.1L358 761.7L350.6 785.2L342.8 809.7L333.6 835.2L323.5 861.7L313.3 889.3L303.8 918.2L294.5 948.3L284 979.8L271.2 1012.8L256.2 1047.3" stroke="#3a2010" stroke-width="1.5" opacity="0.4"/><path d="M485.5 453L481.2 466L477.2 479.3L473.4 493L468.5 507.1L461.4 521.6L452.9 536.6L444.9 552.1L438.9 568.1L434.7 584.6L430.6 601.7L425.4 619.3L419.4 637.6L413.7 656.4L408.7 676L403.1 696.2L395.3 717.3L384.6 739.1L372.7 761.7L361.9 785.2L353.3 809.7L345.9 835.2L337.8 861.7L328.5 889.3L319 918.2L310.7 948.3L302.9 979.8L293.4 1012.8L279.9 1047.3" stroke="#3a2010" stroke-width="2.6" opacity="0.6"/><path d="M547.9 453L543.5 466L541.1 479.3L539.9 493L537 507.1L532 521.6L527.8 536.6L525.4 552.1L522 568.1L515.6 584.6L508.8 601.7L504.1 619.3L499.7 637.6L492.6 656.4L483.9 676L477.4 696.2L472.7 717.3L466.4 739.1L457.6 761.7L450.2 785.2L445.8 809.7L440.9 835.2L432.9 861.7L424.5 889.3L419.1 918.2L414.4 948.3L406.1 979.8L395.2 1012.8L386.1 1047.3" stroke="#3a2010" stroke-width="1.4" opacity="0.3"/><path d="M562.3 453L558.9 466L556.4 479.3L553.4 493L548.7 507.1L543.8 521.6L539.8 536.6L535 552.1L528.7 568.1L522.9 584.6L518.2 601.7L512.8 619.3L506.3 637.6L501.1 656.4L497 676L492 696.2L486.2 717.3L481.8 739.1L478.1 761.7L472.6 785.2L466.3 809.7L461.2 835.2L455.8 861.7L447.8 889.3L439.1 918.2L431.3 948.3L422.6 979.8L411.2 1012.8L399.7 1047.3" stroke="#3a2010" stroke-width="1.7" opacity="0.4"/><path d="M477.8 542.1L483.2 529.4L488.1 518.7L492.2 509.8L495.9 502.6L498.9 497.1L501.4 493.3L503.4 490.9L505 490.2L506 490.9L506.5 493.3L506.6 497.1L506.2 502.6L505.2 509.8L503.8 518.7L501.8 529.4L499.2 542.1" stroke="#3a2010" stroke-width="2.4" opacity="0.6"/><path d="M460.2 580.1L468 562.7L474.9 548L480.8 536L485.8 526.3L490.1 518.9L493.7 513.7L496.6 510.6L498.8 509.6L500.4 510.6L501.3 513.7L501.5 518.9L501.2 526.3L500.1 536L498.4 548L495.9 562.7L492.6 580.1" stroke="#3a2010" stroke-width="2.2" opacity="0.6"/><path d="M441.3 621.3L451.8 598.3L460.8 579.3L468.6 563.7L475.3 551.2L480.9 541.8L485.6 535.1L489.4 531.2L492.4 529.9L494.5 531.2L495.8 535.1L496.2 541.8L495.9 551.2L494.7 563.7L492.6 579.3L489.5 598.3L485.4 621.3" stroke="#3a2010" stroke-width="2.1" opacity="0.5"/><path d="M420.8 665.9L434.3 636.6L445.9 612.5L455.8 593L464.2 577.5L471.3 565.7L477.2 557.5L481.9 552.7L485.6 551.1L488.3 552.7L490 557.5L490.7 565.7L490.3 577.5L489 593L486.4 612.5L482.7 636.6L477.7 665.9" stroke="#3a2010" stroke-width="1.9" opacity="0.5"/><path d="M398.5 714.4L415.5 677.9L429.9 648L442.1 624L452.5 605.1L461.2 590.9L468.3 581L474.1 575.1L478.6 573.2L481.9 575.1L484 581L484.9 590.9L484.5 605.1L482.9 624L479.9 648L475.4 677.9L469.2 714.4" stroke="#3a2010" stroke-width="1.8" opacity="0.5"/><path d="M374.1 767.3L395.2 722.4L412.8 686L427.7 657L440.1 634.3L450.5 617.3L459.1 605.5L466 598.6L471.3 596.3L475.2 598.6L477.7 605.5L478.7 617.3L478.3 634.3L476.4 657L472.9 686L467.5 722.4L460 767.3" stroke="#3a2010" stroke-width="1.6" opacity="0.4"/><path d="M347.4 825.4L373.2 770.6L394.5 726.8L412.3 692.1L427.1 665.2L439.3 645.2L449.4 631.3L457.4 623.2L463.6 620.5L468.2 623.2L471 631.3L472.3 645.2L471.8 665.2L469.5 692.1L465.3 726.8L458.9 770.6L449.8 825.4" stroke="#3a2010" stroke-width="1.5" opacity="0.4"/><path d="M388.9 813L397.3 792.4L404.6 775.2L410.9 760.9L416.2 749.5L420.6 740.8L424.2 734.6L427 730.9L429 729.7L430.2 730.9L430.6 734.6L430.3 740.8L429.2 749.5L427.3 760.9L424.5 775.2L420.9 792.4L416.3 813" stroke="#3a2010" stroke-width="2.4" opacity="0.6"/><path d="M361.8 875.6L374 846.8L384.5 822.7L393.4 803.1L400.9 787.5L407.2 775.6L412.3 767.2L416.3 762.3L419.2 760.6L421 762.3L421.9 767.2L421.7 775.6L420.4 787.5L418 803.1L414.5 822.7L409.7 846.8L403.6 875.6" stroke="#3a2010" stroke-width="2.2" opacity="0.6"/><path d="M332 944.9L348.6 906.1L362.7 874.2L374.6 848.3L384.6 828L393 812.5L399.7 801.7L405 795.4L408.8 793.2L411.4 795.4L412.6 801.7L412.5 812.5L411 828L408.1 848.3L403.6 874.2L397.5 906.1L389.5 944.9" stroke="#3a2010" stroke-width="2.1" opacity="0.5"/><path d="M298.8 1021.8L320.7 971.1L339 930L354.4 897L367.3 871.2L377.8 851.8L386.3 838.3L393 830.3L397.9 827.7L401.2 830.3L402.8 838.3L402.7 851.8L401 871.2L397.4 897L391.9 930L384.1 971.1L373.9 1021.8" stroke="#3a2010" stroke-width="1.9" opacity="0.5"/><path d="M261.7 1107.8L289.9 1042.8L313.3 990.8L332.7 949.5L348.6 917.5L361.7 893.6L372.2 877L380.3 867.3L386.4 864.1L390.4 867.3L392.3 877L392.3 893.6L390.2 917.5L385.9 949.5L379 990.8L369.4 1042.8L356.5 1107.8" stroke="#3a2010" stroke-width="1.8" opacity="0.5"/><path d="M219.9 1204.5L255.9 1122.2L285.2 1057.2L309.1 1006.3L328.6 967.2L344.5 938.2L357.1 918.2L366.9 906.5L374.1 902.6L378.9 906.5L381.3 918.2L381.2 938.2L378.7 967.2L373.4 1006.3L365 1057.2L353.1 1122.2L336.8 1204.5" stroke="#3a2010" stroke-width="1.6" opacity="0.4"/><path d="M172.6 1314.1L218 1210.5L254.3 1130.1L283.6 1068L307.1 1020.7L326.1 985.9L341.1 962L352.7 948.1L361.2 943.5L366.7 948.1L369.5 962L369.4 985.9L366.3 1020.7L359.8 1068L349.6 1130.1L334.9 1210.5L314.6 1314.1" stroke="#3a2010" stroke-width="1.5" opacity="0.4"/><path d="M573.5 453L569.5 466L564.3 479.3L560.8 493L558.6 507.1L554.7 521.6L548.8 536.6L544 552.1L541.3 568.1L537.9 584.6L532 601.7L526.2 619.3L522.8 637.6L520 656.4L514.5 676L507.7 696.2L503.1 717.3L500 739.1L494.6 761.7L486.7 785.2L479.8 809.7L475.4 835.2L469.6 861.7L460.4 889.3L450.9 918.2L444.3 948.3L437.9 979.8L427.9 1012.8L416.1 1047.3" stroke="#3a2010" stroke-width="2.7" opacity="0.4"/><path d="M583.8 453L580.3 466L576.4 479.3L572.7 493L569.2 507.1L565.8 521.6L562 536.6L557.8 552.1L553.5 568.1L549.5 584.6L545.8 601.7L542.1 619.3L538.1 637.6L533.5 656.4L528.7 676L524 696.2L519.5 717.3L514.7 739.1L509.3 761.7L503.1 785.2L496.5 809.7L490 835.2L483.6 861.7L476.9 889.3L469.5 918.2L461.3 948.3L452.9 979.8L444.7 1012.8L436.8 1047.3" stroke="#3a2010" stroke-width="2.1" opacity="0.4"/><path d="M596.8 453L592.6 466L587.3 479.3L583.7 493L581.1 507.1L577.1 521.6L572.5 536.6L569.9 552.1L568.9 568.1L566 584.6L561.1 601.7L557.1 619.3L554.1 637.6L549 656.4L541.7 676L535.5 696.2L531.8 717.3L527.4 739.1L521.1 761.7L516 785.2L513.4 809.7L509.6 835.2L502.4 861.7L494.6 889.3L488.7 918.2L481.8 948.3L471.5 979.8L461.2 1012.8L454.3 1047.3" stroke="#3a2010" stroke-width="1.4" opacity="0.3"/><path d="M606 453L603.5 466L600.1 479.3L596.1 493L592.4 507.1L589.6 521.6L587.8 536.6L586.1 552.1L583.2 568.1L578.7 584.6L573.2 601.7L567.7 619.3L563.4 637.6L560.3 656.4L557.5 676L553.9 696.2L549 717.3L543.3 739.1L537.8 761.7L533.3 785.2L529.3 809.7L524.7 835.2L518.5 861.7L510.6 889.3L502.1 918.2L494.6 948.3L488.7 979.8L484.1 1012.8L478.9 1047.3" stroke="#3a2010" stroke-width="2" opacity="0.6"/><path d="M618.1 453L617 466L613.8 479.3L609 493L605.5 507.1L602.9 521.6L598.9 536.6L594.3 552.1L591.9 568.1L590.9 584.6L588.2 601.7L584 619.3L580.8 637.6L578.1 656.4L572.9 676L566 696.2L560.9 717.3L557.5 739.1L552.7 761.7L547 785.2L543.5 809.7L541.3 835.2L536.6 861.7L529.2 889.3L522.9 918.2L517.4 948.3L509.3 979.8L499.3 1012.8L491.9 1047.3" stroke="#a06a3d" stroke-width="2.4" opacity="0.4"/><path d="M627.8 453L627.5 466L624.9 479.3L623 493L622.1 507.1L618.3 521.6L612.3 536.6L608.3 552.1L605.3 568.1L600.3 584.6L595.9 601.7L595.2 619.3L594.3 637.6L590.7 656.4L588 676L586.6 696.2L581.8 717.3L574.1 739.1L568.5 761.7L563.9 785.2L556.6 809.7L549.9 835.2L547.7 861.7L545.4 889.3L540 918.2L535.7 948.3L533.2 979.8L526.5 1012.8L515.8 1047.3" stroke="#a06a3d" stroke-width="1.9" opacity="0.4"/><path d="M639.4 453L638.4 466L636.4 479.3L634.7 493L633.7 507.1L631.8 521.6L628 536.6L623.4 552.1L619.7 568.1L616.3 584.6L611.7 601.7L606.5 619.3L602.8 637.6L600.8 656.4L598.7 676L595.5 696.2L592.6 717.3L591.1 739.1L589.3 761.7L585.2 785.2L579.5 809.7L574.2 835.2L569.3 861.7L562.7 889.3L554.3 918.2L546.7 948.3L541.4 979.8L536.3 1012.8L529.9 1047.3" stroke="#3a2010" stroke-width="1.3" opacity="0.6"/><path d="M649.5 453L646 466L644.3 479.3L642.6 493L640.6 507.1L640 521.6L640.4 536.6L639.2 552.1L635.7 568.1L632.1 584.6L628.7 601.7L623.9 619.3L617.7 637.6L613.2 656.4L611.1 676L609 696.2L606.2 717.3L604.7 739.1L604.3 761.7L601.8 785.2L596.2 809.7L590.2 835.2L584.8 861.7L578 889.3L569.6 918.2L563.2 948.3L560 979.8L556.8 1012.8L552.3 1047.3" stroke="#3a2010" stroke-width="1.9" opacity="0.6"/><path d="M663.7 453L660.4 466L658.4 479.3L657 493L654.5 507.1L651 521.6L648.4 536.6L647.5 552.1L646.6 568.1L644.1 584.6L640.5 601.7L637.9 619.3L636.4 637.6L633.8 656.4L629.1 676L624.1 696.2L620.9 717.3L618.8 739.1L615.5 761.7L610.8 785.2L606.7 809.7L604.7 835.2L602.8 861.7L598.5 889.3L592.4 918.2L587.1 948.3L583.3 979.8L578.7 1012.8L571.5 1047.3" stroke="#3a2010" stroke-width="2.3" opacity="0.5"/><path d="M675.2 453L674.3 466L673.1 479.3L671.5 493L669.2 507.1L665.9 521.6L662 536.6L658.4 552.1L655.7 568.1L654 584.6L652.7 601.7L651.4 619.3L650 637.6L648.5 656.4L646.5 676L643.4 696.2L639 717.3L633.8 739.1L628.9 761.7L624.9 785.2L621.8 809.7L619.2 835.2L616.7 861.7L614.4 889.3L612.1 918.2L609.2 948.3L604.6 979.8L598.3 1012.8L590.9 1047.3" stroke="#3a2010" stroke-width="1.5" opacity="0.4"/><path d="M687.3 453L688.2 466L687.1 479.3L684.1 493L681.1 507.1L679.1 521.6L677.3 536.6L673.9 552.1L669.1 568.1L664.9 584.6L663.2 601.7L663.2 619.3L662.9 637.6L661 656.4L658.6 676L657.5 696.2L657.3 717.3L655.8 739.1L651.2 761.7L644.7 785.2L639 809.7L635.4 835.2L632.4 861.7L627.8 889.3L622.3 918.2L618.4 948.3L617.5 979.8L617.9 1012.8L616.1 1047.3" stroke="#3a2010" stroke-width="1.5" opacity="0.5"/><path d="M759.1 453L757 466L755.2 479.3L755 493L755.1 507.1L753.4 521.6L751.2 536.6L751 552.1L752.3 568.1L752.2 584.6L750.4 601.7L749.1 619.3L749.5 637.6L749.5 656.4L747 676L743.8 696.2L742.9 717.3L743.4 739.1L742.4 761.7L739.8 785.2L738.7 809.7L739.9 835.2L740.3 861.7L737.7 889.3L734.5 918.2L733.6 948.3L733.4 979.8L730.7 1012.8L726.2 1047.3" stroke="#3a2010" stroke-width="2.5" opacity="0.3"/><path d="M768.2 453L768.6 466L767.8 479.3L766.1 493L765 507.1L765.3 521.6L766.6 536.6L767.3 552.1L766.5 568.1L764.8 584.6L763.8 601.7L764.2 619.3L764.7 637.6L763.9 656.4L761.4 676L758.7 696.2L757.5 717.3L757.9 739.1L758.2 761.7L757.1 785.2L754.8 809.7L753.2 835.2L753.7 861.7L755.3 889.3L755.8 918.2L754.1 948.3L751.3 979.8L749.5 1012.8L749.5 1047.3" stroke="#3a2010" stroke-width="1.3" opacity="0.6"/><path d="M700.5 561.2L703.3 548L705.8 536.9L708.1 527.7L710.3 520.2L712.2 514.5L714 510.5L715.6 508.1L717.1 507.3L718.4 508.1L719.7 510.5L720.7 514.5L721.7 520.2L722.5 527.7L723.2 536.9L723.8 548L724.3 561.2" stroke="#3a2010" stroke-width="2.4" opacity="0.6"/><path d="M691 600.8L695.1 582.6L698.8 567.4L702.2 554.9L705.3 544.8L708.2 537.2L710.8 531.8L713.2 528.6L715.3 527.5L717.3 528.6L719.2 531.8L720.8 537.2L722.3 544.8L723.7 554.9L724.9 567.4L725.9 582.6L726.9 600.8" stroke="#3a2010" stroke-width="2.2" opacity="0.6"/><path d="M680.7 643.6L686.3 619.8L691.4 599.9L696 583.6L700.2 570.7L704 560.9L707.4 554L710.6 549.9L713.5 548.5L716.2 549.9L718.6 554L720.9 560.9L723 570.7L724.9 583.6L726.6 599.9L728.2 619.8L729.6 643.6" stroke="#3a2010" stroke-width="2.1" opacity="0.5"/><path d="M669.6 690.2L676.9 659.7L683.5 634.5L689.4 614.1L694.7 598L699.5 585.8L703.9 577.3L707.9 572.2L711.6 570.5L715 572.2L718.1 577.3L721 585.8L723.7 598L726.1 614.1L728.5 634.5L730.6 659.7L732.6 690.2" stroke="#3a2010" stroke-width="1.9" opacity="0.5"/><path d="M657.4 740.9L666.8 702.7L675 671.6L682.4 646.5L688.9 626.8L694.8 612L700.2 601.7L705.1 595.6L709.6 593.5L713.7 595.6L717.5 601.7L721.1 612L724.4 626.8L727.5 646.5L730.5 671.6L733.3 702.7L735.9 740.9" stroke="#3a2010" stroke-width="1.8" opacity="0.5"/><path d="M644.1 796.4L655.8 749.3L665.9 711.2L674.9 680.9L682.8 657.3L689.9 639.6L696.3 627.2L702.1 620L707.5 617.6L712.4 620L716.9 627.2L721.2 639.6L725.2 657.3L729 680.9L732.6 711.2L736.1 749.3L739.5 796.4" stroke="#3a2010" stroke-width="1.6" opacity="0.4"/><path d="M629.5 857.3L643.9 799.8L656.2 753.9L666.9 717.6L676.4 689.5L684.7 668.6L692.2 654.1L699 645.6L705.3 642.8L711 645.6L716.3 654.1L721.3 668.6L726 689.5L730.5 717.6L734.9 753.9L739.2 799.8L743.5 857.3" stroke="#3a2010" stroke-width="1.5" opacity="0.4"/><path d="M672.4 844.3L676.4 822.7L680 804.6L683.3 789.6L686.2 777.7L688.9 768.5L691.3 762.1L693.4 758.2L695.3 757L696.9 758.2L698.4 762.1L699.6 768.5L700.7 777.7L701.5 789.6L702.2 804.6L702.6 822.7L702.9 844.3" stroke="#3a2010" stroke-width="2.4" opacity="0.6"/><path d="M658.6 910.2L664.6 879.8L670 854.5L674.8 833.9L679.1 817.5L683 805L686.5 796.3L689.6 791.1L692.4 789.4L694.9 791.1L697.1 796.3L699.1 805L700.8 817.5L702.2 833.9L703.4 854.5L704.4 879.8L705.1 910.2" stroke="#3a2010" stroke-width="2.2" opacity="0.6"/><path d="M643.4 983.2L651.8 942.3L659.2 908.7L665.7 881.5L671.6 860L676.8 843.8L681.5 832.5L685.7 825.8L689.4 823.6L692.8 825.8L695.8 832.5L698.5 843.8L700.9 860L703 881.5L704.8 908.7L706.3 942.3L707.6 983.2" stroke="#3a2010" stroke-width="2.1" opacity="0.5"/><path d="M626.4 1064.6L637.6 1011L647.4 967.5L655.9 932.7L663.5 905.5L670.2 885.1L676.2 870.9L681.5 862.5L686.3 859.7L690.6 862.5L694.4 870.9L697.9 885.1L701 905.5L703.8 932.7L706.3 967.5L708.5 1011L710.3 1064.6" stroke="#3a2010" stroke-width="1.9" opacity="0.5"/><path d="M607.3 1155.8L622 1086.9L634.5 1031.7L645.4 988.1L654.8 954.3L663.1 929.1L670.5 911.7L677.1 901.4L682.9 898L688.2 901.4L693 911.7L697.3 929.1L701.2 954.3L704.7 988.1L707.9 1031.7L710.8 1086.9L713.4 1155.8" stroke="#3a2010" stroke-width="1.8" opacity="0.5"/><path d="M585.8 1258.8L604.6 1171.1L620.4 1102.1L633.9 1048.2L645.5 1006.8L655.6 976.2L664.5 955L672.3 942.7L679.4 938.6L685.7 942.7L691.4 955L696.6 976.2L701.3 1006.8L705.7 1048.2L709.7 1102.1L713.4 1171.1L716.9 1258.8" stroke="#3a2010" stroke-width="1.6" opacity="0.4"/><path d="M561.3 1376L585.2 1265.2L604.9 1179.6L621.4 1113.5L635.4 1063.4L647.5 1026.5L658.1 1001.3L667.3 986.6L675.6 981.8L683 986.6L689.7 1001.3L695.8 1026.5L701.5 1063.4L706.7 1113.5L711.7 1179.6L716.4 1265.2L720.9 1376" stroke="#3a2010" stroke-width="1.5" opacity="0.4"/><path d="M778.2 453L776.9 466L778.6 479.3L780 493L779.1 507.1L778.8 521.6L781.1 536.6L782.8 552.1L781.3 568.1L778.9 584.6L778.9 601.7L779.1 619.3L776.3 637.6L772.8 656.4L772.6 676L774.3 696.2L773.6 717.3L771.9 739.1L773.4 761.7L776.8 785.2L777.3 809.7L774.8 835.2L774.1 861.7L775.5 889.3L773.9 918.2L768.8 948.3L765.8 979.8L766.6 1012.8L766.3 1047.3" stroke="#3a2010" stroke-width="2" opacity="0.4"/><path d="M792.4 453L792.3 466L792.8 479.3L793.6 493L793.9 507.1L793.5 521.6L792.8 536.6L792.5 552.1L792.6 568.1L792.6 584.6L791.9 601.7L790.8 619.3L790.1 637.6L790.1 656.4L790.6 676L790.9 696.2L790.5 717.3L790.2 739.1L790.4 761.7L791.3 785.2L792 809.7L791.7 835.2L790.7 861.7L789.9 889.3L789.7 918.2L789.7 948.3L789.2 979.8L787.8 1012.8L786.4 1047.3" stroke="#3a2010" stroke-width="2.3" opacity="0.5"/><path d="M868.7 453L870 466L868.5 479.3L867 493L867.5 507.1L868.3 521.6L868.3 536.6L869.9 552.1L874.2 568.1L877.9 584.6L879.2 601.7L880.5 619.3L882.6 637.6L882.5 656.4L880.2 676L879.6 696.2L881.8 717.3L883.7 739.1L885.2 761.7L889.3 785.2L895.2 809.7L898.5 835.2L899 861.7L900.3 889.3L902 918.2L900.9 948.3L899.1 979.8L901.1 1012.8L906.1 1047.3" stroke="#3a2010" stroke-width="2.7" opacity="0.6"/><path d="M878.3 453L879 466L878.4 479.3L879.3 493L881.6 507.1L882.5 521.6L882.3 536.6L883.9 552.1L886.8 568.1L888.2 584.6L888.6 601.7L890.9 619.3L894.5 637.6L896.3 656.4L897 676L899.7 696.2L903.5 717.3L905.1 739.1L905.7 761.7L908.5 785.2L912.1 809.7L913.3 835.2L913.5 861.7L916.3 889.3L919.9 918.2L920.9 948.3L921.2 979.8L924.5 1012.8L928.7 1047.3" stroke="#3a2010" stroke-width="1.2" opacity="0.6"/><path d="M821.2 589.2L822.5 575.3L823.8 563.5L825 553.8L826.3 545.9L827.7 539.9L829 535.7L830.4 533.2L831.9 532.3L833.4 533.2L835 535.7L836.6 539.9L838.4 545.9L840.2 553.8L842.1 563.5L844.1 575.3L846.3 589.2" stroke="#3a2010" stroke-width="2.4" opacity="0.6"/><path d="M816.2 631.1L818.2 611.8L820.3 595.7L822.3 582.5L824.3 571.9L826.3 563.8L828.3 558.1L830.4 554.7L832.6 553.6L834.8 554.7L837.2 558.1L839.6 563.8L842.1 571.9L844.8 582.5L847.7 595.7L850.8 611.8L854.1 631.1" stroke="#3a2010" stroke-width="2.2" opacity="0.6"/><path d="M810.8 676.5L813.7 651.2L816.5 630.1L819.3 612.9L822.1 599.3L824.8 588.9L827.6 581.6L830.4 577.3L833.3 575.8L836.3 577.3L839.4 581.6L842.7 588.9L846.1 599.3L849.8 612.9L853.7 630.1L857.9 651.2L862.5 676.5" stroke="#3a2010" stroke-width="2.1" opacity="0.5"/><path d="M804.9 726L808.8 693.5L812.5 666.8L816.2 645.2L819.8 628.1L823.3 615.2L826.8 606.2L830.4 600.8L834.1 599.1L837.9 600.8L841.8 606.2L846 615.2L850.3 628.1L855 645.2L860.1 666.8L865.6 693.5L871.7 726" stroke="#3a2010" stroke-width="1.9" opacity="0.5"/><path d="M798.4 780L803.5 739.3L808.3 706.2L812.9 679.5L817.3 658.7L821.7 642.9L826 632L830.4 625.5L834.9 623.4L839.5 625.5L844.3 632L849.4 642.9L854.8 658.7L860.6 679.5L866.9 706.2L873.9 739.3L881.7 780" stroke="#3a2010" stroke-width="1.8" opacity="0.5"/><path d="M791.3 839.3L797.7 789L803.7 748.4L809.3 716.1L814.7 691L820 672.2L825.2 659.1L830.4 651.4L835.7 648.9L841.2 651.4L846.9 659.1L853 672.2L859.5 691L866.6 716.1L874.3 748.4L882.9 789L892.7 839.3" stroke="#3a2010" stroke-width="1.6" opacity="0.4"/><path d="M783.5 904.7L791.5 843L798.8 793.9L805.5 755.2L812 725.3L818.2 703L824.3 687.6L830.4 678.6L836.6 675.6L843 678.6L849.7 687.6L856.8 703L864.5 725.3L872.9 755.2L882.2 793.9L892.7 843L904.8 904.7" stroke="#3a2010" stroke-width="1.5" opacity="0.4"/><path d="M827.4 890.7L829 867.6L830.5 848.1L832.1 832.1L833.6 819.3L835.3 809.5L837 802.6L838.8 798.5L840.6 797.2L842.5 798.5L844.6 802.6L846.7 809.5L849 819.3L851.4 832.1L854 848.1L856.8 867.6L859.9 890.7" stroke="#3a2010" stroke-width="2.4" opacity="0.6"/><path d="M821.2 961.6L823.7 928.9L826.2 901.7L828.7 879.5L831.2 862L833.7 848.6L836.3 839.2L839 833.7L841.7 831.8L844.6 833.7L847.6 839.2L850.8 848.6L854.2 862L857.9 879.5L861.8 901.7L866.1 928.9L870.8 961.6" stroke="#3a2010" stroke-width="2.2" opacity="0.6"/><path d="M814.3 1040.4L818 996.2L821.6 959.9L825.1 930.7L828.6 907.6L832.1 890.2L835.6 878L839.2 870.8L842.9 868.5L846.8 870.8L850.9 878L855.2 890.2L859.8 907.6L864.8 930.7L870.2 959.9L876.2 996.2L882.9 1040.4" stroke="#3a2010" stroke-width="2.1" opacity="0.5"/><path d="M806.5 1128.7L811.7 1070.5L816.6 1023.5L821.3 985.9L825.8 956.6L830.3 934.6L834.9 919.3L839.5 910.3L844.2 907.3L849.1 910.3L854.3 919.3L859.9 934.6L865.8 956.6L872.3 985.9L879.5 1023.5L887.4 1070.5L896.4 1128.7" stroke="#3a2010" stroke-width="1.9" opacity="0.5"/><path d="M797.8 1228.1L804.7 1152.9L811.1 1093L817.1 1045.8L822.8 1009.2L828.5 982L834.1 963.2L839.7 952.1L845.6 948.5L851.6 952.1L858 963.2L864.9 982L872.3 1009.2L880.4 1045.8L889.5 1093L899.8 1152.9L911.7 1228.1" stroke="#3a2010" stroke-width="1.8" opacity="0.5"/><path d="M787.9 1341L796.9 1244.8L805 1169.5L812.5 1110.9L819.6 1066L826.4 1032.8L833.2 1010L840 996.6L847 992.2L854.3 996.6L861.9 1010L870.2 1032.8L879.2 1066L889.3 1110.9L900.6 1169.5L913.7 1244.8L929 1341" stroke="#3a2010" stroke-width="1.6" opacity="0.4"/><path d="M776.5 1470.3L788.1 1348L798.3 1254.1L807.5 1182L816.1 1127.4L824.3 1087.4L832.3 1060.1L840.3 1044.1L848.5 1038.9L857.1 1044.1L866.1 1060.1L875.9 1087.4L886.8 1127.4L898.9 1182L912.9 1254.1L929.2 1348L948.8 1470.3" stroke="#3a2010" stroke-width="1.5" opacity="0.4"/><path d="M888 453L887.9 466L889 479.3L891 493L892.8 507.1L893.7 521.6L894.1 536.6L895.3 552.1L897.9 568.1L901.6 584.6L905.1 601.7L907.5 619.3L908.9 637.6L910.6 656.4L913.5 676L917.3 696.2L920.6 717.3L922.4 739.1L922.7 761.7L923.1 785.2L924.7 809.7L927.5 835.2L930.4 861.7L932 889.3L932.4 918.2L933.1 948.3L935.6 979.8L940.3 1012.8L945.7 1047.3" stroke="#3a2010" stroke-width="2" opacity="0.6"/><path d="M898.9 453L900 466L901.1 479.3L900.9 493L902.6 507.1L906.5 521.6L909.1 536.6L911.1 552.1L915.1 568.1L918.9 584.6L919.7 601.7L920.7 619.3L923 637.6L923.5 656.4L922.5 676L923.9 696.2L926.9 717.3L928.2 739.1L930.6 761.7L936.4 785.2L941.5 809.7L944.4 835.2L948.9 861.7L954.4 889.3L956.4 918.2L956.9 948.3L959.9 979.8L962.5 1012.8L962.4 1047.3" stroke="#3a2010" stroke-width="1.6" opacity="0.5"/><path d="M908.9 453L910.6 466L914.2 479.3L916.7 493L917.9 507.1L920.4 521.6L923.8 536.6L925 552.1L925.1 568.1L927.1 584.6L929.5 601.7L930.1 619.3L930.9 637.6L934.4 656.4L938.2 676L940.2 696.2L943 717.3L948.2 739.1L952.1 761.7L953.5 785.2L956 809.7L960.2 835.2L962.4 861.7L962.9 889.3L966 918.2L971.2 948.3L974.3 979.8L977.3 1012.8L983.9 1047.3" stroke="#3a2010" stroke-width="1.7" opacity="0.5"/><path d="M924.4 453L926.3 466L927.1 479.3L930 493L931.4 507.1L929.7 521.6L930.2 536.6L933.3 552.1L934.5 568.1L935.8 584.6L941.3 601.7L946.8 619.3L948.8 637.6L951.9 656.4L956.7 676L957.8 696.2L956.5 717.3L958.9 739.1L962 761.7L962.3 785.2L965.3 809.7L973 835.2L978.7 861.7L982 889.3L988.8 918.2L995.7 948.3L996.8 979.8L997.7 1012.8L1002.8 1047.3" stroke="#3a2010" stroke-width="2.1" opacity="0.4"/><path d="M932.8 453L935.1 466L938.1 479.3L941 493L942.8 507.1L944.5 521.6L946.7 536.6L948.2 552.1L949 568.1L950.7 584.6L952.9 601.7L954.7 619.3L957 637.6L960.7 656.4L964.5 676L967.9 696.2L972.3 717.3L977.1 739.1L981 761.7L984.4 785.2L988.5 809.7L992.1 835.2L994.3 861.7L997.2 889.3L1000.9 918.2L1003.9 948.3L1007.1 979.8L1012.2 1012.8L1017.9 1047.3" stroke="#3a2010" stroke-width="1.8" opacity="0.6"/><path d="M942.6 453L945.7 466L948.4 479.3L951.1 493L954.2 507.1L957.2 521.6L959.3 536.6L960.8 552.1L962.5 568.1L964.6 584.6L966.6 601.7L968.1 619.3L970.1 637.6L973.2 656.4L977.1 676L980.9 696.2L984.7 717.3L989.2 739.1L994.6 761.7L999.7 785.2L1003.8 809.7L1007.5 835.2L1011.6 861.7L1015.9 889.3L1019.3 918.2L1022.1 948.3L1025.6 979.8L1030.4 1012.8L1035.8 1047.3" stroke="#3a2010" stroke-width="2.7" opacity="0.7"/><path d="M953.6 453L955.5 466L958.4 479.3L960 493L961.2 507.1L964.5 521.6L968.4 536.6L970.9 552.1L973.4 568.1L977.8 584.6L982.2 601.7L984.6 619.3L987.1 637.6L991.3 656.4L994.9 676L996.5 696.2L998.9 717.3L1003.3 739.1L1006.9 761.7L1009 785.2L1013 809.7L1019.1 835.2L1024.2 861.7L1028.1 889.3L1034.2 918.2L1042 948.3L1047.7 979.8L1052.2 1012.8L1059 1047.3" stroke="#a06a3d" stroke-width="2" opacity="0.3"/><path d="M964.7 453L966.6 466L968.3 479.3L971 493L974.5 507.1L977.6 521.6L980.4 536.6L984 552.1L988.1 568.1L991.2 584.6L993.6 601.7L996.8 619.3L1000.2 637.6L1002.7 656.4L1004.9 676L1008.5 696.2L1012.8 717.3L1016.5 739.1L1020.4 761.7L1025.9 785.2L1031.9 809.7L1036.8 835.2L1041.7 861.7L1047.7 889.3L1053.7 918.2L1058.1 948.3L1062.6 979.8L1068.5 1012.8L1074.5 1047.3" stroke="#3a2010" stroke-width="1.5" opacity="0.4"/><path d="M976.9 453L978.3 466L980.6 479.3L983.4 493L985.9 507.1L987.7 521.6L989.3 536.6L991.6 552.1L995.4 568.1L1000.2 584.6L1005.2 601.7L1009.6 619.3L1013.2 637.6L1016.9 656.4L1021.5 676L1026.9 696.2L1032.3 717.3L1036.6 739.1L1039.6 761.7L1042.1 785.2L1045.3 809.7L1049.9 835.2L1055.2 861.7L1060.4 889.3L1064.7 918.2L1069 948.3L1074.4 979.8L1082 1012.8L1091.3 1047.3" stroke="#a06a3d" stroke-width="1.4" opacity="0.4"/><path d="M988.3 453L991.2 466L994.6 479.3L997.2 493L999 507.1L1000.8 521.6L1003.9 536.6L1007.8 552.1L1011.2 568.1L1013.7 584.6L1016.5 601.7L1020.7 619.3L1025.9 637.6L1030.7 656.4L1034.5 676L1038.3 696.2L1043.5 717.3L1049.7 739.1L1055.4 761.7L1059.8 785.2L1063.9 809.7L1069.2 835.2L1075.8 861.7L1081.9 889.3L1086.5 918.2L1090.9 948.3L1096.9 979.8L1104.5 1012.8L1112.1 1047.3" stroke="#3a2010" stroke-width="2" opacity="0.4"/><path d="M999.1 453L1002.1 466L1007 479.3L1010.8 493L1013.1 507.1L1016.7 521.6L1021.4 536.6L1024.2 552.1L1025.9 568.1L1029.6 584.6L1034 601.7L1036.5 619.3L1039.2 637.6L1044.7 656.4L1050.4 676L1054.2 696.2L1059 717.3L1066.2 739.1L1072.3 761.7L1076.1 785.2L1081.4 809.7L1088.5 835.2L1093.5 861.7L1097 889.3L1103.2 918.2L1111.1 948.3L1116.9 979.8L1122.7 1012.8L1132.3 1047.3" stroke="#3a2010" stroke-width="2.6" opacity="0.4"/><path d="M1075.1 453L1079.7 466L1085.4 479.3L1090 493L1093.6 507.1L1098.4 521.6L1104.5 536.6L1109.4 552.1L1112.8 568.1L1117.2 584.6L1123.3 601.7L1128.7 619.3L1132.6 637.6L1137.5 656.4L1144.7 676L1151.9 696.2L1157.5 717.3L1163.8 739.1L1172.6 761.7L1181.6 785.2L1188.6 809.7L1195.5 835.2L1204.8 861.7L1214.6 889.3L1222.2 918.2L1229.3 948.3L1239.1 979.8L1250.4 1012.8L1260 1047.3" stroke="#3a2010" stroke-width="1.3" opacity="0.3"/><path d="M1090.7 453L1095 466L1098.6 479.3L1102.5 493L1107.1 507.1L1112.5 521.6L1117.7 536.6L1122.2 552.1L1126 568.1L1130.2 584.6L1135.7 601.7L1142.4 619.3L1149.4 637.6L1155.9 656.4L1161.7 676L1167.8 696.2L1175 717.3L1183.3 739.1L1191.8 761.7L1199.3 785.2L1205.9 809.7L1212.5 835.2L1220.4 861.7L1229.9 889.3L1240.1 918.2L1249.9 948.3L1259 979.8L1268.7 1012.8L1280.1 1047.3" stroke="#3a2010" stroke-width="1.5" opacity="0.6"/><path d="M1045.2 523.9L1043.6 511.7L1042.5 501.4L1041.8 492.8L1041.5 485.9L1041.5 480.6L1042 476.8L1042.9 474.6L1044.2 473.9L1045.8 474.6L1047.9 476.8L1050.4 480.6L1053.3 485.9L1056.7 492.8L1060.6 501.4L1065 511.7L1069.9 523.9" stroke="#3a2010" stroke-width="2.4" opacity="0.6"/><path d="M1048.8 560.6L1046.9 543.8L1045.6 529.7L1044.9 518L1044.7 508.7L1045 501.6L1045.9 496.6L1047.3 493.6L1049.2 492.6L1051.6 493.6L1054.6 496.6L1058.2 501.6L1062.3 508.7L1067.1 518L1072.6 529.7L1078.8 543.8L1085.9 560.6" stroke="#3a2010" stroke-width="2.2" opacity="0.6"/><path d="M1052.6 600.1L1050.3 578.1L1048.9 559.7L1048.1 544.7L1048.1 532.7L1048.7 523.6L1049.9 517.2L1051.8 513.4L1054.4 512.2L1057.7 513.4L1061.6 517.2L1066.3 523.6L1071.7 532.7L1078.1 544.7L1085.4 559.7L1093.7 578.1L1103.2 600.1" stroke="#3a2010" stroke-width="2.1" opacity="0.5"/><path d="M1056.7 642.9L1054.1 614.9L1052.4 591.7L1051.6 572.9L1051.6 558L1052.5 546.7L1054.2 538.8L1056.6 534.1L1059.9 532.6L1063.9 534.1L1068.9 538.8L1074.8 546.7L1081.7 558L1089.7 572.9L1099 591.7L1109.6 614.9L1121.9 642.9" stroke="#3a2010" stroke-width="1.9" opacity="0.5"/><path d="M1061.2 689.4L1058.1 654.4L1056.1 625.8L1055.2 602.7L1055.4 584.6L1056.5 570.9L1058.6 561.4L1061.6 555.7L1065.5 553.9L1070.5 555.7L1076.5 561.4L1083.7 570.9L1092.1 584.6L1102 602.7L1113.4 625.8L1126.8 654.4L1142.3 689.4" stroke="#3a2010" stroke-width="1.8" opacity="0.5"/><path d="M1066.2 740L1062.4 697L1060.1 662.2L1059.1 634.4L1059.3 612.7L1060.7 596.3L1063.2 585L1066.8 578.3L1071.5 576.1L1077.4 578.3L1084.5 585L1093.1 596.3L1103.2 612.7L1115 634.4L1128.9 662.2L1145.2 697L1164.4 740" stroke="#3a2010" stroke-width="1.6" opacity="0.4"/><path d="M1071.5 795.4L1067 743.1L1064.3 701.2L1063.2 668L1063.5 642.3L1065.1 623.1L1068 609.8L1072.2 601.9L1077.7 599.3L1084.6 601.9L1092.9 609.8L1102.9 623.1L1114.8 642.3L1128.9 668L1145.5 701.2L1165.2 743.1L1188.7 795.4" stroke="#3a2010" stroke-width="1.5" opacity="0.4"/><path d="M1111.3 783.6L1108.2 764L1105.9 747.5L1104.2 733.9L1103.3 723L1103 714.6L1103.2 708.7L1104.2 705.2L1105.7 704.1L1107.8 705.2L1110.6 708.7L1114 714.6L1118.2 723L1123 733.9L1128.7 747.5L1135.2 764L1142.6 783.6" stroke="#3a2010" stroke-width="2.4" opacity="0.6"/><path d="M1119 843.3L1115.1 815.8L1112.2 792.9L1110.3 774.2L1109.3 759.2L1109.1 747.9L1109.8 739.9L1111.3 735.2L1113.6 733.6L1116.7 735.2L1120.7 739.9L1125.7 747.9L1131.6 759.2L1138.5 774.2L1146.6 792.9L1155.9 815.8L1166.7 843.3" stroke="#3a2010" stroke-width="2.2" opacity="0.6"/><path d="M1127.6 909.1L1122.7 872.2L1119.1 841.9L1116.8 817.3L1115.7 797.9L1115.6 783.2L1116.7 772.9L1118.8 766.8L1121.9 764.8L1126.1 766.8L1131.4 772.9L1138 783.2L1145.8 797.9L1155.1 817.3L1165.9 841.9L1178.6 872.2L1193.3 909.1" stroke="#3a2010" stroke-width="2.1" opacity="0.5"/><path d="M1137.1 981.9L1130.9 934L1126.5 894.9L1123.8 863.6L1122.5 839L1122.6 820.6L1124 807.7L1126.7 800.1L1130.7 797.6L1136 800.1L1142.8 807.7L1151 820.6L1161 839L1172.8 863.6L1186.8 894.9L1203.3 934L1222.7 981.9" stroke="#3a2010" stroke-width="1.9" opacity="0.5"/><path d="M1147.7 1063.2L1140 1001.8L1134.6 952.6L1131.3 913.5L1129.8 883.1L1129.9 860.3L1131.7 844.6L1135 835.3L1139.9 832.3L1146.5 835.3L1154.7 844.6L1164.9 860.3L1177.2 883.1L1192 913.5L1209.5 952.6L1230.5 1001.8L1255.5 1063.2" stroke="#3a2010" stroke-width="1.8" opacity="0.5"/><path d="M1159.6 1154.2L1150 1076.7L1143.4 1015.4L1139.4 967.3L1137.6 930.2L1137.8 902.7L1139.9 883.7L1143.9 872.6L1149.7 868.9L1157.5 872.6L1167.5 883.7L1179.7 902.7L1194.6 930.2L1212.6 967.3L1234.3 1015.4L1260.5 1076.7L1292.3 1154.2" stroke="#3a2010" stroke-width="1.6" opacity="0.4"/><path d="M1173 1257L1161.1 1159.8L1153.1 1084.2L1148.2 1025.6L1146 980.9L1146.2 947.9L1148.6 925.3L1153.3 912.1L1160.1 907.8L1169.3 912.1L1181 925.3L1195.5 947.9L1213.3 980.9L1235 1025.6L1261.4 1084.2L1293.8 1159.8L1333.9 1257" stroke="#3a2010" stroke-width="1.5" opacity="0.4"/><path d="M1100.7 453L1104.3 466L1110.1 479.3L1117.3 493L1123.3 507.1L1127.4 521.6L1132.2 536.6L1139.1 552.1L1146.7 568.1L1152.3 584.6L1156.2 601.7L1161.2 619.3L1168.5 637.6L1175.7 656.4L1180.7 676L1184.5 696.2L1190.4 717.3L1198.7 739.1L1206.7 761.7L1212.4 785.2L1218.1 809.7L1226.8 835.2L1238.2 861.7L1248.5 889.3L1256.8 918.2L1266 948.3L1279 979.8L1294 1012.8L1307.1 1047.3" stroke="#a06a3d" stroke-width="1.7" opacity="0.4"/><path d="M1118 453L1123.6 466L1128.7 479.3L1133.4 493L1138.4 507.1L1143.5 521.6L1148.1 536.6L1152.3 552.1L1157.1 568.1L1162.6 584.6L1168.1 601.7L1173.5 619.3L1180 637.6L1187.6 656.4L1195.3 676L1202.9 696.2L1211.3 717.3L1220.6 739.1L1229.6 761.7L1237.9 785.2L1246.5 809.7L1255.7 835.2L1264.7 861.7L1272.9 889.3L1281.7 918.2L1291.7 948.3L1302.2 979.8L1312.7 1012.8L1324.3 1047.3" stroke="#a06a3d" stroke-width="1.5" opacity="0.4"/><path d="M1131.9 453L1135.8 466L1139.3 479.3L1143.4 493L1148.7 507.1L1154.6 521.6L1160.3 536.6L1166.2 552.1L1173.1 568.1L1181 584.6L1188.7 601.7L1195.6 619.3L1202.5 637.6L1210.1 656.4L1217.8 676L1224.6 696.2L1230.6 717.3L1237.2 739.1L1244.9 761.7L1253 785.2L1260.7 809.7L1268.9 835.2L1278.9 861.7L1290.6 889.3L1302.5 918.2L1314.3 948.3L1327 979.8L1341.4 1012.8L1356.3 1047.3" stroke="#3a2010" stroke-width="2.6" opacity="0.6"/><path d="M1143.6 453L1148.8 466L1153.7 479.3L1159.7 493L1167.3 507.1L1175.1 521.6L1181.1 536.6L1186.1 552.1L1191.9 568.1L1198 584.6L1203 601.7L1207.3 619.3L1213.3 637.6L1221.8 656.4L1230.9 676L1239.3 696.2L1248.3 717.3L1259.1 739.1L1269.7 761.7L1278 785.2L1285.1 809.7L1293.4 835.2L1303.1 861.7L1312.3 889.3L1321.3 918.2L1332.9 948.3L1347.8 979.8L1363.5 1012.8L1377.9 1047.3" stroke="#3a2010" stroke-width="2.8" opacity="0.6"/><path d="M1160.1 453L1163 466L1168.7 479.3L1175.8 493L1181.1 507.1L1186.3 521.6L1194.3 536.6L1202.6 552.1L1208 568.1L1213.2 584.6L1221 601.7L1228.2 619.3L1232.9 637.6L1239 656.4L1248.7 676L1257.9 696.2L1265.2 717.3L1274.6 739.1L1286.9 761.7L1297.1 785.2L1304.6 809.7L1314.3 835.2L1326.4 861.7L1335.9 889.3L1344.1 918.2L1356.6 948.3L1372 979.8L1385.1 1012.8L1397.9 1047.3" stroke="#3a2010" stroke-width="2.6" opacity="0.7"/><path d="M1172 453L1176.4 466L1183 479.3L1189.8 493L1195.9 507.1L1202.9 521.6L1211.4 536.6L1219.3 552.1L1225.2 568.1L1231 584.6L1238 601.7L1244.5 619.3L1249.7 637.6L1255.8 656.4L1264.6 676L1274.3 696.2L1283.1 717.3L1293 739.1L1305.2 761.7L1317.4 785.2L1327.3 809.7L1336.8 835.2L1347.9 861.7L1358.9 889.3L1368 918.2L1377.8 948.3L1391 979.8L1406 1012.8L1420.3 1047.3" stroke="#3a2010" stroke-width="1.7" opacity="0.5"/><path d="M1188 453L1194.6 466L1201.6 479.3L1207.7 493L1212.9 507.1L1218.1 521.6L1224.5 536.6L1231.9 552.1L1239.4 568.1L1246 584.6L1252 601.7L1258.7 619.3L1267.1 637.6L1276.7 656.4L1286 676L1294.3 696.2L1302.6 717.3L1312 739.1L1323.2 761.7L1335.1 785.2L1346.1 809.7L1356 835.2L1366.2 861.7L1378.1 889.3L1391.7 918.2L1405.5 948.3L1418.4 979.8L1430.7 1012.8L1444.3 1047.3" stroke="#a06a3d" stroke-width="2.3" opacity="0.3"/><path d="M1203.2 453L1209.3 466L1217.1 479.3L1224 493L1229.1 507.1L1235.4 521.6L1242.3 536.6L1247.5 552.1L1252.7 568.1L1260.3 584.6L1267.7 601.7L1274.2 619.3L1283.1 637.6L1293.8 656.4L1303 676L1312.6 696.2L1324.6 717.3L1335.6 739.1L1344.6 761.7L1355.3 785.2L1366.8 809.7L1376 835.2L1385.4 861.7L1397.9 889.3L1410.1 918.2L1421.4 948.3L1436.2 979.8L1453.5 1012.8L1469.3 1047.3" stroke="#3a2010" stroke-width="2.3" opacity="0.6"/><path d="M1218.3 453L1224.7 466L1231.3 479.3L1237 493L1241.7 507.1L1246.7 521.6L1253.2 536.6L1261 552.1L1268.8 568.1L1275.5 584.6L1281.9 601.7L1289.6 619.3L1299.2 637.6L1309.9 656.4L1319.9 676L1329 696.2L1338.3 717.3L1349.6 739.1L1362.6 761.7L1375.8 785.2L1387.7 809.7L1398.7 835.2L1410.8 861.7L1425 889.3L1440.4 918.2L1454.9 948.3L1467.9 979.8L1480.8 1012.8L1495.9 1047.3" stroke="#3a2010" stroke-width="1.3" opacity="0.4"/><ellipse cx="355.6" cy="621.3" rx="25.2" ry="29" stroke="#2d180b" stroke-width="2.200" opacity="0.35"/><ellipse cx="355.6" cy="621.3" rx="17.9" ry="20.6" stroke="#2d180b" stroke-width="2.200" opacity="0.5"/><ellipse cx="355.6" cy="621.3" rx="11.3" ry="13" stroke="#2d180b" stroke-width="2.200" opacity="0.7"/><ellipse cx="355.6" cy="621.3" rx="6.6" ry="8" fill="#2d180b" opacity=".85"/><ellipse cx="985.8" cy="798.7" rx="35.3" ry="40.6" stroke="#2d180b" stroke-width="2.200" opacity="0.35"/><ellipse cx="985.8" cy="798.7" rx="25.1" ry="28.8" stroke="#2d180b" stroke-width="2.200" opacity="0.5"/><ellipse cx="985.8" cy="798.7" rx="15.8" ry="18.2" stroke="#2d180b" stroke-width="2.200" opacity="0.7"/><ellipse cx="985.8" cy="798.7" rx="9.3" ry="11.1" fill="#2d180b" opacity=".85"/><ellipse cx="1183.2" cy="533.3" rx="19.6" ry="22.6" stroke="#2d180b" stroke-width="2.200" opacity="0.35"/><ellipse cx="1183.2" cy="533.3" rx="14" ry="16.1" stroke="#2d180b" stroke-width="2.200" opacity="0.5"/><ellipse cx="1183.2" cy="533.3" rx="8.8" ry="10.1" stroke="#2d180b" stroke-width="2.200" opacity="0.7"/><ellipse cx="1183.2" cy="533.3" rx="5.2" ry="6.2" fill="#2d180b" opacity=".85"/><ellipse cx="520.3" cy="958.7" rx="43.2" ry="49.7" stroke="#2d180b" stroke-width="2.200" opacity="0.35"/><ellipse cx="520.3" cy="958.7" rx="30.7" ry="35.3" stroke="#2d180b" stroke-width="2.200" opacity="0.5"/><ellipse cx="520.3" cy="958.7" rx="19.3" ry="22.2" stroke="#2d180b" stroke-width="2.200" opacity="0.7"/><ellipse cx="520.3" cy="958.7" rx="11.4" ry="13.6" fill="#2d180b" opacity=".85"/><path d="M467.9 453L238 1071.3" stroke="#0d0806" stroke-width="2.600" opacity=".75"/><path d="M469.9 453L241.3 1071.3" stroke="#b07a48" stroke-width="1.300" opacity=".45"/><path d="M565.6 453L403.3 1071.3" stroke="#0d0806" stroke-width="2.600" opacity=".75"/><path d="M567.5 453L406.6 1071.3" stroke="#b07a48" stroke-width="1.300" opacity=".45"/><path d="M668.8 453L578 1071.3" stroke="#0d0806" stroke-width="2.600" opacity=".75"/><path d="M670.8 453L581.3 1071.3" stroke="#b07a48" stroke-width="1.300" opacity=".45"/><path d="M774.9 453L757.5 1071.3" stroke="#0d0806" stroke-width="2.600" opacity=".75"/><path d="M776.8 453L760.8 1071.3" stroke="#b07a48" stroke-width="1.300" opacity=".45"/><path d="M883.7 453L941.7 1071.3" stroke="#0d0806" stroke-width="2.600" opacity=".75"/><path d="M885.7 453L945 1071.3" stroke="#b07a48" stroke-width="1.300" opacity=".45"/><path d="M981.4 453L1107 1071.3" stroke="#0d0806" stroke-width="2.600" opacity=".75"/><path d="M983.3 453L1110.3 1071.3" stroke="#b07a48" stroke-width="1.300" opacity=".45"/><path d="M1095.8 453L1300.6 1071.3" stroke="#0d0806" stroke-width="2.600" opacity=".75"/><path d="M1097.8 453L1303.9 1071.3" stroke="#b07a48" stroke-width="1.300" opacity=".45"/></g><path d="M375.8 453L1224.2 453L1517.9 1071.3L82.1 1071.3Z" fill="url(#h-pool)"/><path d="M375.8 453H1224.2V464H375.8Z" fill="#000" opacity=".3"/><path d="M82.1 1071.3L375.8 453L1224.2 453L1517.9 1071.3" fill="none" stroke="#0d0806" stroke-width="7" stroke-linejoin="round"/><path d="M385.8 459H1214.2" stroke="#c08a55" stroke-width="3" opacity=".7"/><path d="M504.1 488.4L1095.9 488.4L1265.6 965.7L334.4 965.7Z" fill="#000" opacity=".28"/><path d="M926 420L912 482L770 492" fill="none" stroke="#0d0806" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"/><path d="M926 420L912 482L770 492" fill="none" stroke="#1b1e28" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/><path d="M912 470L800 480" fill="none" stroke="#3a4050" stroke-width="3" stroke-linecap="round"/><g stroke="#0d0806" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M772 468L748 470V514L772 516Z" fill="#efe6d2"/><path d="M750 472C722 466 694 474 688 492C686 508 712 518 750 512Z" fill="url(#h-chs)"/><path d="M700 480L722 484M694 492L720 494M698 503L722 503" fill="none" stroke="#efe6d2" stroke-width="6"/><path d="M700 480L722 484M694 492L720 494M698 503L722 503" fill="none" stroke-width="2.500"/></g><path d="M672 420L688 490L758 372" fill="none" stroke="#0d0806" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/><path d="M672 420L688 490L758 372" fill="none" stroke="#1b1e28" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/><path d="M700 476L748 392" fill="none" stroke="#3a4050" stroke-width="3" stroke-linecap="round"/><g stroke="#0d0806" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M736 386L772 404L786 378L750 360Z" fill="#efe6d2"/><path d="M752 362C746 336 760 318 782 320C804 322 812 340 804 360L786 380Z" fill="url(#h-chs)"/><path d="M764 330L772 352M778 324L784 348M792 328L794 350" fill="none" stroke="#efe6d2" stroke-width="6"/><path d="M764 330L772 352M778 324L784 348M792 328L794 350" fill="none" stroke-width="2.500"/></g><ellipse cx="1053.2" cy="497.4" rx="97.5" ry="16" fill="#000" opacity=".4"/><g stroke="#0d0806" stroke-width="4.500" stroke-linejoin="round"><path d="M974.6 423.3L969.6 398.4L1122.2 398.4L1131.8 423.3Z" fill="#a7623a"/><path d="M974.6 491.4L974.6 423.3L1131.8 423.3L1131.8 491.4Z" fill="#7c4426"/><circle cx="1017.1" cy="457.4" r="31.6" fill="#e3aa3c"/><circle cx="1017.1" cy="457.4" r="26.6" fill="#fbf6e6" stroke-width="3"/><path d="M1017.1 437.7L1017.1 432.4" stroke-width="2.6" stroke-linecap="round"/><path d="M1028.2 438L1029.6 435.7" stroke-width="1.4" stroke-linecap="round"/><path d="M1036.4 446.2L1038.7 444.9" stroke-width="1.4" stroke-linecap="round"/><path d="M1036.7 457.4L1042 457.4" stroke-width="2.6" stroke-linecap="round"/><path d="M1036.4 468.5L1038.7 469.9" stroke-width="1.4" stroke-linecap="round"/><path d="M1028.2 476.7L1029.6 479" stroke-width="1.4" stroke-linecap="round"/><path d="M1017.1 477L1017.1 482.3" stroke-width="2.6" stroke-linecap="round"/><path d="M1005.9 476.7L1004.6 479" stroke-width="1.4" stroke-linecap="round"/><path d="M997.8 468.5L995.5 469.9" stroke-width="1.4" stroke-linecap="round"/><path d="M997.4 457.4L992.1 457.4" stroke-width="2.6" stroke-linecap="round"/><path d="M997.8 446.2L995.5 444.9" stroke-width="1.4" stroke-linecap="round"/><path d="M1005.9 438L1004.6 435.7" stroke-width="1.4" stroke-linecap="round"/><path d="M1017.1 457.4L1006.2 449.7" stroke-width="4" stroke-linecap="round"/><path d="M1017.1 457.4L1034.1 447.5" stroke-width="2.8" stroke-linecap="round"/><path d="M1006.9 444.4l-7 -1l5 9z" fill="#c8302a" stroke-width="1.500"/><circle cx="1017.1" cy="457.4" r="3.400" fill="#0d0806" stroke="none"/><circle cx="1089.4" cy="457.4" r="31.6" fill="#e3aa3c"/><circle cx="1089.4" cy="457.4" r="26.6" fill="#fbf6e6" stroke-width="3"/><path d="M1089.4 437.7L1089.4 432.4" stroke-width="2.6" stroke-linecap="round"/><path d="M1100.5 438L1101.9 435.7" stroke-width="1.4" stroke-linecap="round"/><path d="M1108.7 446.2L1111 444.9" stroke-width="1.4" stroke-linecap="round"/><path d="M1109 457.4L1114.4 457.4" stroke-width="2.6" stroke-linecap="round"/><path d="M1108.7 468.5L1111 469.9" stroke-width="1.4" stroke-linecap="round"/><path d="M1100.5 476.7L1101.9 479" stroke-width="1.4" stroke-linecap="round"/><path d="M1089.4 477L1089.4 482.3" stroke-width="2.6" stroke-linecap="round"/><path d="M1078.2 476.7L1076.9 479" stroke-width="1.4" stroke-linecap="round"/><path d="M1070.1 468.5L1067.8 469.9" stroke-width="1.4" stroke-linecap="round"/><path d="M1069.7 457.4L1064.4 457.4" stroke-width="2.6" stroke-linecap="round"/><path d="M1070.1 446.2L1067.8 444.9" stroke-width="1.4" stroke-linecap="round"/><path d="M1078.2 438L1076.9 435.7" stroke-width="1.4" stroke-linecap="round"/><path d="M1089.4 457.4L1083.1 445.6" stroke-width="4" stroke-linecap="round"/><path d="M1089.4 457.4L1099.2 474.4" stroke-width="2.8" stroke-linecap="round"/><path d="M1079.2 444.4l-7 -1l5 9z" fill="#c8302a" stroke-width="1.500"/><circle cx="1089.4" cy="457.4" r="3.400" fill="#0d0806" stroke="none"/><path d="M1010.1 410.8V404.8H1024.1V410.8Z" fill="#b9831f"/><ellipse cx="1017.1" cy="404.8" rx="15" ry="6.500" fill="#e3aa3c"/><path d="M1082.4 410.8V393.8H1096.4V410.8Z" fill="#b9831f"/><ellipse cx="1089.4" cy="393.8" rx="15" ry="6.500" fill="#e3aa3c"/><path d="M980.6 430.3H1125.8" stroke="#c98b5c" stroke-width="2.500" opacity=".8"/></g><path d="M1053.2 432.8v49" stroke="#0d0806" stroke-width="3" opacity=".55"/><rect width="1600" height="1000" fill="url(#h-dot)" opacity=".07"/><rect width="1600" height="1000" fill="url(#h-vig)"/></svg>
+<canvas id="hcv" aria-hidden="true"></canvas>
+<div class="ttl"><h1>The Great Divan</h1></div>
+<div class="cta"><button class="btn" id="seat">Take your seat</button><button class="btn plain" id="replay" aria-label="Replay the opening scene"><svg class="ic"><use href="#i-restart"/></svg></button></div>
 </div>
-<div>
-<div class="mode" id="omode" aria-live="assertive"></div>
-<p class="oname" id="oname">Starting position</p>
-<p class="oidea" id="oidea">White moves first. Try 1.e4 or 1.d4 to grab the centre.</p>
-<div aria-hidden="true" class="pnote" id="progl" style="font-size:14px;color:var(--mute)">Opening journey: move 0 of 10</div><div class="prog" aria-hidden="true"><i id="progb"></i></div>
-<div class="scene" id="scene" aria-live="polite"></div>
-<div class="badges" id="obadge"></div>
-<p class="sfst" id="sfst">Engine starting…</p>
-<label class="sfst" for="hlvl">Real players to compare with: </label><select id="hlvl" style="min-height:40px;background:#120c08;color:var(--ink);border:1px solid #6b4c30;border-radius:8px;font-size:15px"><option value="beginner">Beginners (1000–1200)</option><option value="club">Club players (1400–1600)</option><option value="strong">Strong players (1800–2000)</option></select>
-<div id="trapBox" aria-live="polite"></div>
-<h3 id="mhead">Best moves now</h3>
-<ul id="mlist" aria-live="polite"><li>The engine's top choices appear here.</li></ul>
+<div class="wrap">
+<p class="hcap" id="hcap" data-say="ui-hero"></p>
+<div class="panel today" id="today">
+<h2>Today at the table</h2>
+<div class="nums"><div><b id="nStreak">0</b><span>day streak</span></div><div><b id="nDue">0</b><span>lines to review</span></div><div><b id="nAcc">–</b><span>best moves today</span></div></div>
+<div id="rbars"></div>
+<svg id="fc" role="img" aria-label="Accuracy forecast chart"></svg>
+<p class="note" id="fct"></p>
+<div class="row"><button class="btn" id="goNext">Continue the story</button><button class="btn plain" id="goDue">Review due lines</button></div>
 </div>
+<h2 class="sec">The three books</h2>
+<div class="books" id="books"></div>
+<h2 class="sec">The cast</h2>
+<p id="castp" data-say="ui-cast" style="color:var(--mute);font-size:.85em"></p>
+<div class="cast" id="cast"></div>
 </div>
-<h3 style="margin-top:28px">Spider map — if you play this, they will likely answer that</h3>
-<div class="spider" id="spider" aria-live="polite"><p class="sfst">The map grows after the engine's first look.</p></div>
-<p class="note">Percentages are win chances for the side making the move, worked out from Stockfish's evaluation with the same formula Lichess uses. Tap any move in the spider map to play it. In the full build, a second number shows how often real players chose each reply, taken from the free Lichess game database through BQML.</p>
-<h3 style="margin-top:28px">How the map teaches</h3>
-<ul class="pts">
-<li><b>Ideas before moves.</b> Every named opening shows its one-sentence plan, so you know why a move is played, not just what it is.</li>
-<li><b>The three opening rules stay visible.</b> Control the centre, develop knights and bishops, castle. The badges light up as each side does them.</li>
-<li><b>Try first, then a hint.</b> You explore, and the wiggling piece only appears after a couple of tries. Discovering the answer sticks better than being told it.</li>
-<li><b>Small chunks, spaced review.</b> Lines are learned three or four moves at a time and come back for review days later, just before they'd be forgotten.</li>
-<li><b>Families.</b> The 101 openings are grouped into about a dozen families (Open games, Sicilian, French, Caro-Kann, Queen's Gambit, Indian defences, flank openings), so one idea covers many lines.</li>
-</ul>
-</div></section>
-
-
-
-<style>
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:20px}
-.card{background:#26180f;border:1px solid #4a3322;border-radius:14px;padding:18px}
-.card h3{font-size:19px}
-.card p{margin:0}
-</style>
-<section id="mid"><div class="wrap">
-<h2>Tab 2 · The Forge</h2>
-<p class="lead">The middlegame is where you shape the ending you want. 50 classic middlegame plans, each taught as a short animated "story" you can replay, slow down, and hear.</p>
-<div class="cards">
-<div class="card"><h3>Pawn skeletons</h3><p>Pieces fade out and only the pawn shape stays lit — the Carlsbad, Isolated Queen's Pawn, Hedgehog, Maroczy bind. Each skeleton has its own name, colour and sound.</p></div>
-<div class="card"><h3>Ghost moves</h3><p>Translucent pieces glide to their ideal squares, then the real pieces follow. Seeing the destination first is how strong players think.</p></div>
-<div class="card"><h3>The trade machine</h3><p>Before any exchange, a scale tips toward the ending it leads to — "trade queens here and this becomes a winning rook ending."</p></div>
-<div class="card"><h3>Plan stories</h3><p>Each plan is a three-beat story (set up · squeeze · break) with a picture and a one-line rhyme, so it is remembered as a scene, not a move list.</p></div>
+</section>
+<section class="scr" id="scr-board" aria-label="Board">
+<div class="bhead"><h2 id="bttl">Cannon Fever</h2><span id="bsub"></span><div class="clocks" id="clocks"><b id="ck0"></b><b id="ck1"></b></div></div>
+<div class="evb" id="evb" role="img" aria-label="Balance of the position"><i></i></div>
+<div class="bwrap" id="bw">
+<div class="board" id="board" role="group" aria-label="Chess board. Arrow keys move between squares, Enter picks up or drops a piece."></div>
+<svg class="arrows" id="arrows" viewBox="0 0 800 800" aria-hidden="true"></svg>
+<div class="promo panel" id="promo" hidden></div>
 </div>
-</div></section>
-
-<section id="end"><div class="wrap">
-<h2>Tab 3 · The King's Walk</h2>
-<p class="lead">50 essential endings, from the basic checkmates to Lucena and Philidor. The king steps out of hiding and becomes the strongest piece on the board.</p>
-<div class="cards">
-<div class="card"><h3>Build the bridge</h3><p>The Lucena position animates as a rook literally laying a bridge for the king to cross.</p><div class="ctl" style="margin-top:8px"><button data-fen="1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1">Practise vs Stockfish</button></div></div>
-<div class="card"><h3>The square rule</h3><p>A glowing square grows from a passed pawn — if the king can step inside, it catches the pawn. Felt as a game of tag.</p><div class="ctl" style="margin-top:8px"><button data-fen="8/8/8/8/p7/8/8/4K3 w - - 0 1">Practise vs Stockfish</button></div></div>
-<div class="card"><h3>Opposition dance</h3><p>Two kings face off with a soft drum beat; whoever has to move first loses ground. Rhythm makes it stick.</p><div class="ctl" style="margin-top:8px"><button data-fen="4k3/8/4K3/4P3/8/8/8/8 w - - 0 1">Practise vs Stockfish</button></div></div>
-<div class="card"><h3>Drill ladder</h3><p>Each ending is practised against the computer until you win it three times in a row, then it returns days later to keep it fresh.</p><div class="ctl" style="margin-top:8px"><button data-fen="8/8/8/4k3/8/8/8/3QK3 w - - 0 1">Queen checkmate drill</button></div></div>
+<div class="side">
+<div class="pal panel" id="pal" hidden></div>
+<div class="coach panel" id="coach"><div class="port" id="port" aria-hidden="true"></div><div class="ctext" id="ctext" aria-live="polite"><b id="ctitle"></b><span id="cmsg"></span></div><button class="tbtn" id="csay" aria-label="Read this aloud"><svg class="ic"><use href="#i-speaker"/></svg></button></div>
+<div class="acts" id="acts"></div>
 </div>
-</div></section>
-
-<style>
-.pwrap{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:28px;align-items:start;margin-top:20px}
-@media(max-width:820px){.pwrap{grid-template-columns:minmax(0,1fr)}}
-#pb{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);width:100%;aspect-ratio:1;box-shadow:0 0 0 6px #241509,0 0 0 8px var(--brass)}
-#pb button{border:0;padding:0;display:grid;place-items:center;font-size:min(9vw,46px);line-height:1;position:relative;font-family:"Segoe UI Symbol","DejaVu Sans",serif}
-#pb .l{background:#ecdcbc}#pb .d{background:#7b5233}
-#pb .wp{color:#fff;text-shadow:0 0 2px #000,0 1px 2px #000}#pb .bp{color:#140b06}
-#pb .sel{box-shadow:inset 0 0 0 4px var(--brass)}
-#pb .last{box-shadow:inset 0 0 0 200px #f2c23055}
-#pb .tgt::after{content:"";position:absolute;width:28%;height:28%;border-radius:50%;background:#1f4a36cc}
-#pb .cap::after{content:"";position:absolute;inset:6%;border-radius:50%;border:5px solid #1f4a36cc}
-#pb .chk{background:radial-gradient(#e2483d,#e2483d00 75%)}
-.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.ctl button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #6b4c30;background:#2a1b11;color:var(--ink)}
-.ctl button[aria-pressed=true]{background:var(--brass);color:#1a120d}
-#pst{font-size:1.15em;font-weight:600;color:var(--brass);min-height:1.6em}
-#plog{max-height:220px;overflow:auto;background:#26180f;border-radius:10px;padding:10px 14px;font-size:15px}
-</style>
-<section id="play"><div class="wrap">
-<h2>Tab 4 · The Table</h2>
-<p class="lead">Play now — against the computer or a friend on the same screen. Click or tap a piece, then a green dot. Keyboard works too (Tab to a square, Enter to pick).</p>
-<div class="pwrap">
-<div id="pb" role="grid" aria-label="Playable chessboard"></div>
-<div>
-<div class="ctl"><button id="mC" aria-pressed="true">Vs computer</button><button id="mH" aria-pressed="false">Vs friend</button><button id="pNew">New game</button><button id="pUndo">Undo</button><button id="pFlip">Flip board</button><button id="pLvl">Level: Easy</button></div>
-<div id="pst" aria-live="polite">White to move</div>
-<p class="note">The computer is Stockfish 18. Easy makes mistakes on purpose; Strong is far stronger than any human.</p>
-<div id="plog" aria-label="Moves"></div>
-</div>
-</div>
-</div></section>
-
-<style>
-.ada{background:var(--felt)}
-.ada .card{background:#173a2a;border-color:#2e6a4f}
-</style>
-<section class="ada"><div class="wrap">
-<h2>Built for every mind and body</h2>
-<p class="lead">Accessibility is the foundation, not an add-on — the site is planned to WCAG 2.2 AA.</p>
-<div class="cards">
-<div class="card"><h3>Hear the board</h3><p>Every move spoken in a recorded human voice (the same four voices as your other pages), plus a distinct instrument for each piece so the board can be followed by ear.</p></div>
-<div class="card"><h3>Play without a mouse</h3><p>Full keyboard play, screen-reader move announcements, and voice-friendly commands like "knight to f3".</p></div>
-<div class="card"><h3>Calm by default</h3><p>Easier reading, bigger text, high-contrast and colour-blind palettes (arrows also carry shape and % text, never colour alone), and a "still mode" that turns off all motion.</p></div>
-<div class="card"><h3>Memory palace</h3><p>Each opening family lives in one room of the Great Divan — the Sicilian by the fireplace, the French at the window. Walking the room recalls the moves.</p></div>
-<div class="card"><h3>Small chunks</h3><p>One idea per screen, three moves at a time, then a quick win. Spaced review brings each line back just before it would be forgotten.</p></div>
-<div class="card"><h3>Learn by doing</h3><p>Errorless first runs (the right move glows), then guided, then on your own — proven for ADHD, autism and learning-disability teaching.</p></div>
-</div>
-</div></section>
-
-<style>
-.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin:22px 0}
-.flow div{background:#26180f;border-left:4px solid var(--brass);padding:12px;border-radius:8px}
-.flow b{display:block;color:var(--brass)}
-</style>
-<section id="data"><div class="wrap">
-<h2>Where the percentages come from</h2>
-<p class="lead">Your Auto-Tradier cloud setup does the forecasting, so the arrows show real odds, not guesses.</p>
-<div class="flow">
-<div><b>1 · Games</b>Free public database of hundreds of millions of rated games, plus master games.</div>
-<div><b>2 · BigQuery</b>Loaded into the same Google Cloud project and service account Auto-Tradier uses.</div>
-<div><b>3 · BQML</b>A model scores each move: win / draw / loss, adjusted by player rating.</div>
-<div><b>4 · Engine check</b>The in-browser engine confirms the move isn't a blunder.</div>
-<div><b>5 · Arrows</b>Results exported nightly to the site — no live server needed.</div>
-</div>
-<p class="note">Honest limit: game statistics and a model trained on them give a real "how often this wins" number. They are a forecast of results, not a guarantee — the site will say so beside every percentage.</p>
-</div></section>
-
-<style>
-.books{columns:2 280px;gap:28px;padding-left:1.1em}
-.books li{break-inside:avoid;margin-bottom:6px}
-</style>
-<section id="research"><div class="wrap">
-<h2>Research plan</h2>
-<p>During the build, 100+ chess books are surveyed for the openings tree, the 50 middlegame plans and the 50 endings, alongside research on teaching chess to people with disabilities and memory methods for neurodivergent learners. A starting shelf:</p>
-<ol class="books">
-<li>Chess Fundamentals — Capablanca</li><li>My System — Nimzowitsch</li><li>Logical Chess: Move by Move — Chernev</li><li>Modern Chess Openings — De Firmian</li><li>Fundamental Chess Openings — van der Sterren</li><li>Pawn Structure Chess — Soltis</li><li>Chess Structures — Rios</li><li>How to Reassess Your Chess — Silman</li><li>The Amateur's Mind — Silman</li><li>Simple Chess — Stean</li><li>Think Like a Grandmaster — Kotov</li><li>The Art of Attack in Chess — Vukovic</li><li>Zurich 1953 — Bronstein</li><li>Silman's Complete Endgame Course — Silman</li><li>Dvoretsky's Endgame Manual — Dvoretsky</li><li>100 Endgames You Must Know — de la Villa</li><li>Fundamental Chess Endings — Müller &amp; Lamprecht</li><li>Basic Chess Endings — Fine</li><li>The Woodpecker Method — Smith &amp; Tikkanen</li><li>Bobby Fischer Teaches Chess — Fischer</li>
-</ol>
-</div></section>
-
-<style>
-.steps{counter-reset:s;list-style:none;padding:0}
-.steps li{counter-increment:s;position:relative;padding:10px 0 10px 52px;border-bottom:1px solid #3a2718}
-.steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:36px;height:36px;border-radius:50%;background:var(--brass);color:#1a120d;display:grid;place-items:center;font-weight:700}
-footer{padding:28px 0;color:var(--mute);font-size:14px;text-align:center}
-</style>
-<section id="build"><div class="wrap">
-<h2>Build plan</h2>
-<ol class="steps">
-<li><b>Repo on your GitHub</b> — one repository, published free with GitHub Pages so it has a public web address.</li>
-<li><b>The intro scene</b> — spinning board, falling pieces, table, chairs and clock, in full 3D.</li>
-<li><b>The Table (play tab)</b> first — the board, engine and accessibility controls everything else reuses.</li>
-<li><b>Cannon Fever</b> — the opening tree, hover arrows and the Great Divan memory rooms.</li>
-<li><b>Data pipeline</b> — games into BigQuery, BQML forecast, nightly export of the arrow percentages.</li>
-<li><b>The Forge and The King's Walk</b> — 50 plans and 50 endings with their animations and sounds.</li>
-<li><b>Voices and sound</b> — recorded narration for every lesson; piece instruments.</li>
-<li><b>Accessibility test</b> — keyboard-only, screen reader, colour-blind and reduced-motion passes.</li>
-</ol>
-</div></section>
-<section id="plan2"><div class="wrap">
-<h2>Outline update: the branching tree, memory, and 4D</h2>
-<p class="lead">Your questions from tonight, answered as part of the plan. Nothing is built on GitHub until you approve this outline.</p>
-<div class="cards">
-<div class="card"><h3>Yes, it branches like a game tree</h3><p>Every move is a fork in the road. If White plays e4 and Black answers c5, the map opens the Sicilian branch; answer e5 instead and it opens the Open Game branch. You see the strong branches in green, playable ones in yellow and traps in red, ten moves deep.</p></div>
-<div class="card"><h3>How the 101 openings are used</h3><p>The 101 classic openings are the named branches of one big tree. They are grouped into about a dozen families, each family taught as one idea, and each opening is learned for its first ten moves, three or four moves at a time.</p></div>
-<div class="card"><h3>The engine, the same one Lichess uses</h3><p>Lichess is fully open source and runs Stockfish, the strongest free chess engine, inside the browser using WebAssembly. Our site will use the same free Stockfish build, so play and hints run on the phone with no server.</p></div>
-<div class="card"><h3>Real percentages</h3><p>Lichess publishes its whole game database for free and runs a public opening explorer covering master games and rated online games. Those games go into BigQuery, BQML learns the win odds for each move, and the arrows show the result.</p></div>
-</div>
-<h3 style="margin-top:28px">Ten ways to memorise the first ten moves</h3>
-<ol class="steps">
-<li><b>Name every branch.</b> A line with a name, like the Fried Liver, is remembered far better than a list of moves.</li>
-<li><b>One idea per opening.</b> Learn the plan in one sentence first; the moves then make sense and follow from it.</li>
-<li><b>Memory palace.</b> Each opening family has its own spot in the Great Divan room. Walk the room in your mind to recall the lines.</li>
-<li><b>Colour coding.</b> Green, yellow and red branches stay the same every time, so the eye learns the good path.</li>
-<li><b>Sound for every piece.</b> Each piece has its own instrument, so a line becomes a short tune you can hum back.</li>
-<li><b>Three or four moves at a time.</b> Small chunks, mastered before the next chunk is added.</li>
-<li><b>Try first, then hint.</b> You guess the move, and the wiggling piece only helps after a couple of tries.</li>
-<li><b>Spaced review.</b> Lines come back after one day, three days, a week and a month, just before you would forget them.</li>
-<li><b>Play it right away.</b> Each new line is tried in a quick game against the computer, which starts with that opening.</li>
-<li><b>Short story cards.</b> Each opening has a three-beat picture story with a one-line rhyme, the way people with ADHD or dyslexia remember best.</li>
-</ol>
-<h3 style="margin-top:28px">Going "4D": sound and movement</h3>
-<ul class="pts">
-<li><b>3D board and pieces.</b> Polished, lit pieces you can spin, with a still mode for anyone who finds motion hard.</li>
-<li><b>Sound.</b> Wood-on-wood when a piece lands, a soft chime for a good move, a low note for a weak one, and spoken move names in your recorded voices.</li>
-<li><b>Tilt the phone.</b> Tilting the phone turns the 3D board as if you were walking around the table.</li>
-<li><b>Feel it.</b> A buzz on each move and a stronger pulse for check, on phones that support it.</li>
-<li><b>Honest limit.</b> Tilt and buzz need the page to run as its own website on GitHub Pages; the Claude preview blocks motion sensors, and iPhones don't allow web pages to buzz.</li>
-</ul>
-</div></section>
-<section id="vision"><div class="wrap">
-<h2>The fifteen add-ons</h2>
-<p class="lead">Fourteen of the fifteen are built and working: on the Opening Map, in the Play tab and in the Lab below. Reading a photo of a real board is the one still to come.</p>
-<div class="cards">
-<div class="card"><h3>1. The human mirror</h3><p>Stockfish shows the best move, but people don't always play it. The spider map adds how often real Lichess players at your level choose each reply, from the free Lichess game database, plus any popular reply the engine missed. Choose beginners, club players or strong players.</p></div>
-<div class="card"><h3>2. Trap finder</h3><p>Some lines score far better in real games than the engine says they should, because humans keep falling for them. Those are marked as traps worth learning, and as danger zones to watch for.</p></div>
-<div class="card"><h3>3. Daily report, your style</h3><p>A morning card like your Auto-Tradier reports: animated bars for lines learned, lines due for review, accuracy, streak, and one "opening of the day" with its memory scene.</p></div>
-<div class="card"><h3>4. Rating forecast</h3><p>Your daily accuracy is charted with a 14-day forecast line and a shaded band showing how certain it is, so you can see whether practice is paying off. It runs on your device; a BQML version can follow once it's linked to your Google Cloud.</p></div>
-<div class="card"><h3>5. Opening songs</h3><p>Each opening becomes a short tune, one instrument per piece and pitch by square. Ten moves of the Italian Game sound different from ten moves of the French, so you can remember a line by ear.</p></div>
-<div class="card"><h3>6. Feel the board</h3><p>On phones that allow it, each piece has its own buzz pattern and check has a strong pulse. Together with spoken moves, a player who can't see the board can follow the game by touch and sound.</p></div>
-<div class="card"><h3>7. Speak your move</h3><p>Say "knight f3" and the move is made, which helps players who can't use a mouse or touch screen. It works on the GitHub site, where the microphone is allowed.</p></div>
-<div class="card"><h3>8. Learning profiles</h3><p>One tap sets the site up for ADHD (short rounds, quick rewards), autism (no surprise sounds, the same layout every time), dyslexia (easier font and colours), low vision (huge board, high contrast) or limited movement (switch control).</p></div>
-<div class="card"><h3>9. Story chapters</h3><p>Each opening family is a chapter set in the 1840s Great Divan, with the real players who met there. The memory scenes join into one story you can retell.</p></div>
-<div class="card"><h3>10. Review your real games</h3><p>Paste a game from Lichess or Chess.com and the site shows where you left your opening, what the spider map would have suggested, and makes the mistake a drill.</p></div>
-<div class="card"><h3>11. Puzzles from your mistakes</h3><p>Every mistake you make becomes a puzzle that comes back days later, so you practise your own weak spots instead of random puzzles.</p></div>
-<div class="card"><h3>12. X-ray view</h3><p>One button fades the pieces and shows only the pawn skeleton, the squares each side controls as a heat map, and the weak squares glowing red.</p></div>
-<div class="card"><h3>13. Point your camera at a real board</h3><p>Not built yet. For now you can paste a position code or keep a photo of your board beside the map while you set it up. Reading the photo automatically comes later.</p></div>
-<div class="card"><h3>14. Teacher and helper mode</h3><p>A coach, teacher or helper can follow a learner's progress, assign lines, and see which memory methods are working for them, without anyone's personal details leaving the device.</p></div>
-<div class="card"><h3>15. Home-screen app that works offline</h3><p>Add it to the iPhone home screen and it opens like an app. The engine runs on the phone, so drills and play keep working on a plane or with no signal.</p></div>
-</div>
-</div></section>
-<style>
-.lab{background:#160f0a}
-.lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px;margin-top:20px}
-.panel{background:#26180f;border:1px solid #4a3322;border-radius:16px;padding:18px}
-.panel h3{margin-bottom:8px}
-.rbar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.5em;gap:8px;align-items:center;margin:8px 0;font-size:15px}
-.rbar .t{height:16px;border-radius:8px;background:#120c08;overflow:hidden}
-.rbar .t i{display:block;height:100%;width:0;border-radius:8px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
-.rbar b{text-align:right}
-.big{font-family:Cinzel,serif;font-size:40px;color:var(--brass);line-height:1}
-.lab textarea,.lab input[type=text],.lab select{width:100%;font-size:16px;font-family:inherit;background:#120c08;color:var(--ink);border:1px solid #6b4c30;border-radius:10px;padding:10px;min-height:44px}
-.lab textarea{min-height:110px}
-#rvgraph,#fcgraph{width:100%;height:160px;display:block;background:#120c08;border-radius:10px;margin:10px 0}
-#rvmoves{display:flex;flex-wrap:wrap;gap:4px;font-size:15px}
-#rvmoves button{border:0;border-radius:6px;padding:4px 7px;min-height:32px;background:#3a2517;color:var(--ink)}
-#rvmoves .inacc{background:#8a6d14}#rvmoves .mist{background:#a5461d}#rvmoves .blun{background:#b3261e}
-.chap{border-left:4px solid var(--brass);padding:4px 0 4px 14px;margin:12px 0}
-.chap b{font-family:Cinzel,serif;color:var(--brass)}
-body.hc #mb .l{background:#fff}body.hc #mb .d{background:#3b6ea5}body.hc #pb .l{background:#fff}body.hc #pb .d{background:#3b6ea5}
-body.calm .shake span{animation:none!important;outline:4px solid #3ccf6e;outline-offset:-4px}body.calm .scene,body.calm .sbr,body.calm .srep{animation:none!important}
-body.motor button{min-height:56px!important}
-#mb.xray button:not([data-pawn]) span{opacity:.18}
-.hum{color:#9fd3ff!important}
-.trap{padding:8px 10px;border-radius:8px;background:#120c08;margin:6px 0;font-size:15px}
-.trap b{color:var(--brass)}
-#photo{max-width:100%;border-radius:10px;display:none;margin-top:8px}
-.mode{display:none;padding:10px 14px;border-radius:10px;background:#1f4a36;border:2px solid #3ccf6e;margin-bottom:10px;font-weight:600}
-.mode.on{display:block}
-.mb.tilt{transition:transform .15s}
-</style>
-<section class="lab" id="lab"><div class="wrap">
-<h2>The Lab — your progress and tools</h2>
-<p class="lead">Your daily report, review deck, game review, puzzles, learning profile and teacher codes. Everything is saved on this device only.</p>
-<div class="lgrid">
-
-<div class="panel" id="report">
-<h3>Daily report</h3>
-<div style="display:flex;gap:18px;align-items:end;flex-wrap:wrap"><div><div class="big" id="rpStreak">0</div><small>day streak</small></div><div><div class="big" id="rpDue">0</div><small>lines due today</small></div><div><div class="big" id="rpAcc">–</div><small>accuracy today</small></div></div>
-<div id="rpBars"></div>
-<p style="margin:10px 0 4px"><b>Opening of the day:</b> <span id="rpOod"></span></p>
-<p class="note" id="rpOodScene"></p>
-<div class="ctl"><button id="rvStart">Review due lines</button><button id="ododPlay">Learn the opening of the day</button></div>
-</div>
-
-<div class="panel">
-<h3>Progress forecast</h3>
-<p class="note">Your daily accuracy on the map and in reviews, with a straight-line forecast for the next 14 days and a shaded band showing how sure it is. Practise on a few days to see a trend.</p>
-<svg id="fcgraph" aria-label="Accuracy forecast chart"></svg>
-<p id="fcText" class="note"></p>
-</div>
-
-<div class="panel">
-<h3>Learning profile</h3>
-<p class="note">One tap sets up the site for how you learn best.</p>
-<select id="profile" aria-label="Learning profile">
-<option value="">Standard</option>
-<option value="adhd">ADHD: short rounds, quick rewards</option>
-<option value="autism">Autism: calm, no surprise sounds</option>
-<option value="dyslexia">Dyslexia: easier reading</option>
-<option value="lowvision">Low vision: big, high contrast</option>
-<option value="motor">Limited movement: big buttons, voice moves</option>
-</select>
-<p class="note" id="profNote"></p>
-</div>
-
-<div class="panel">
-<h3>Review a real game</h3>
-<p class="note">Paste a game (PGN) from Lichess or Chess.com. Stockfish checks every move, draws the advantage graph, marks inaccuracies, mistakes and blunders the way Lichess does, and turns your mistakes into puzzles.</p>
-<textarea id="rvPgn" aria-label="Game PGN">1. e4 e5 2. Nf3 Nc6 3. Bc4 Nd4 4. Nxe5 Qg5 5. Nxf7 Qxg2 6. Rf1 Qxe4+ 7. Be2 Nf3#</textarea>
-<div class="ctl" style="margin-top:8px"><button id="rvGo">Analyse game</button></div>
-<p class="note">Sample game: the Blackburne Shilling Gambit trap.</p>
-<p id="rvStatus" class="sfst"></p>
-<svg id="rvgraph" aria-label="Advantage graph"></svg>
-<div id="rvmoves"></div>
-</div>
-
-<div class="panel">
-<h3>Puzzles from your mistakes</h3>
-<p class="note">Every mistake on the map or in a reviewed game is saved here. Find the better move.</p>
-<div class="big" id="pzCount">0</div><small>puzzles saved</small>
-<div class="ctl" style="margin-top:10px"><button id="pzGo">Start a puzzle</button><button id="pzClear">Clear puzzles</button></div>
-</div>
-
-<div class="panel">
-<h3>Set up any position</h3>
-<p class="note">Paste a position code (FEN) to study it on the map. You can also add a photo of a real board to keep beside the map while you set it up. Reading the photo automatically is not built yet.</p>
-<input type="text" id="fenIn" aria-label="Position code (FEN)" placeholder="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1">
-<div class="ctl" style="margin-top:8px"><button id="fenGo">Load on the map</button><label class="ctl"><input type="file" id="photoIn" accept="image/*" style="max-width:100%"></label></div>
-<img id="photo" alt="Your photo of a real board">
-</div>
-
-<div class="panel">
-<h3>Teacher and helper codes</h3>
-<p class="note">Copy your progress code and send it to a coach, or paste a code from a coach to get assigned lines. Only the code you copy ever leaves the device.</p>
-<div class="ctl"><button id="tcCopy">Copy my progress code</button></div>
-<textarea id="tcIn" aria-label="Paste a code" placeholder="Paste a progress code or an assignment code"></textarea>
-<div class="ctl" style="margin-top:8px"><button id="tcGo">Open code</button><button id="tcAssign">Make an assignment from my review deck</button></div>
-<div id="tcOut"></div>
-</div>
-
-<div class="panel">
-<h3>Put it on your phone</h3>
-<p>On iPhone, open the site in Safari, tap Share, then Add to Home Screen. It opens like an app, and because the engine runs on the phone, the map, play and drills keep working with no signal.</p>
-<p class="note" id="pwaNote"></p>
-</div>
-</div>
-
-<h3 style="margin-top:34px">Story chapters: the Great Divan, 1840s London</h3>
-<div class="chap"><b>Chapter 1: The cigar divan on the Strand.</b> A smoky room off the Strand where gentlemen paid a shilling for coffee, a cigar and a game. Here you learn the King's Pawn: the door to the room swings open at e4.</div>
-<div class="chap"><b>Chapter 2: The gate of f7.</b> Romantic players aimed every piece at f7, the weakest square beside the king. The Italian Game is that story: a cannon rolls to c4 and aims at the gate.</div>
-<div class="chap"><b>Chapter 3: The Spanish torture.</b> A visitor brings an old Spanish idea, the Ruy Lopez: lean on the knight that guards the gate, then squeeze, slowly, for hours.</div>
-<div class="chap"><b>Chapter 4: The sidewinder.</b> A new kind of player refuses to meet e4 head-on. The Sicilian strikes from the side with c5, and the room is never quiet again.</div>
-<div class="chap"><b>Chapter 5: The queen's bargain.</b> Across the room, the closed games: the Queen's Gambit offers a pawn on c4 as bait, and the defenders build walls on d5.</div>
-<div class="chap"><b>Chapter 6: The Immortal Game.</b> In 1851 London, Adolf Anderssen gave away both rooks and his queen and still delivered mate. Every lesson in the room leads here: development, the centre, and a king left open.</div>
-</div></section>
-<footer>The Great Divan — blueprint, December 2026</footer>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
-<script>
-{
-const G={w:{K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙'},b:{K:'♚',Q:'♛',R:'♜',B:'♝',N:'♞',P:'♟'}};
-const back='RNBQKBNR';
-// Hero intro: canvas, works the same in every browser
-const cv=document.getElementById('cv'),cx=cv.getContext('2d'),ttl=document.getElementById('ttl');
-const GL={K:'♚',Q:'♛',R:'♜',B:'♝',N:'♞',P:'♟'};
-const VS='︎';
-const pieces=[];
-for(let c=0;c<8;c++){pieces.push({t:back[c],s:'b',r:0,c},{t:'P',s:'b',r:1,c},{t:'P',s:'w',r:6,c},{t:back[c],s:'w',r:7,c})}
-pieces.forEach(p=>{const row=p.r<2?p.r:7-p.r;p.d=2.7+row*0.5+p.c*0.07+(p.s==='w'?0.12:0)});
-let W=0,H=0,F=0,ox=0,oy=0,t0=0,raf=0;
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const CH=10.5,CD=15,n=Math.hypot(CH,CD),fy=-CH/n,fz=-CD/n,uy=CD/n,uz=-CH/n;
-function P(x,y,z){const vy=y-CH,vz=z-CD;const X=x,Y=vy*uy+vz*uz,Z=vy*fy+vz*fz;return [ox+X*F/Z,oy-Y*F/Z,F/Z]}
-function size(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);F=Math.min(W*0.64,H*1.2);ox=W/2;oy=H*0.6}
-function poly(pts,fill,stroke,lw){cx.beginPath();pts.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));cx.closePath();if(fill){cx.fillStyle=fill;cx.fill()}if(stroke){cx.strokeStyle=stroke;cx.lineWidth=lw||1;cx.stroke()}}
-function circle(r,y,N=64){const a=[];for(let i=0;i<N;i++){const t=i/N*Math.PI*2;a.push(P(Math.cos(t)*r,y,Math.sin(t)*r*0.8))}return a}
-function chair(sx,cushion){const x0=sx*10.4,x1=sx*12.3,b=x1;
-  // legs
-  cx.strokeStyle='#2c1a0d';cx.lineCap='round';
-  for(const [x,z] of [[x0,-1],[x0,1],[x1,-1],[x1,1]]){const a=P(x,-1.7,z),c=P(x,-4.6,z);cx.lineWidth=Math.max(2,a[2]*0.28);cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(c[0],c[1]);cx.stroke()}
-  // backrest
-  poly([P(b,-1.6,-1.1),P(b,3,-1.1),P(b,3,1.1),P(b,-1.6,1.1)],'#5b3a20','#d4a640',2);
-  poly([P(b,-0.9,-0.7),P(b,2.4,-0.7),P(b,2.4,0.7),P(b,-0.9,0.7)],cushion);
-  // seat
-  poly([P(x0,-1.6,-1.15),P(x1,-1.6,-1.15),P(x1,-1.6,1.15),P(x0,-1.6,1.15)],'#6b4426','#d4a640',2);
-}
-function table(){
-  // pedestal
-  const a=P(-1.2,-0.6,0),b=P(1.2,-0.6,0),c=P(2.6,-4.6,0.6),d=P(-2.6,-4.6,0.6);poly([a,b,c,d],'#2a190d');
-  poly(circle(9.3,-0.55),'#22150b');
-  const top=circle(9.3,0);const g=cx.createRadialGradient(ox,P(0,0,0)[1],10,ox,P(0,0,0)[1],W*0.5);g.addColorStop(0,'#7a4e2b');g.addColorStop(.7,'#4e301a');g.addColorStop(1,'#33200f');
-  poly(top,g,'#1a0f07',3);
-}
-function rot(x,z,a){const c=Math.cos(a),s=Math.sin(a);return [x*c-z*s,x*s+z*c]}
-function board(h,a){
-  const q=(x,z,y)=>{const [X,Z]=rot(x,z,a);return P(X,y,Z)};
-  // shadow on table
-  const sh=Math.max(0.15,0.55-h*0.03);cx.globalAlpha=sh;poly([q(-4.8,-4.8,0),q(4.8,-4.8,0),q(4.8,4.8,0),q(-4.8,4.8,0)].map(p=>p),'#000');cx.globalAlpha=1;
-  const y=h+0.3;
-  poly([q(-4.5,-4.5,y-0.3),q(4.5,-4.5,y-0.3),q(4.5,4.5,y-0.3),q(-4.5,4.5,y-0.3)],'#1d1108');
-  poly([q(-4.5,-4.5,y),q(4.5,-4.5,y),q(4.5,4.5,y),q(-4.5,4.5,y)],'#241509','#d4a640',2);
-  for(let r=0;r<8;r++)for(let c=0;c<8;c++){const x=-4+c,z=-4+r;poly([q(x,z,y),q(x+1,z,y),q(x+1,z+1,y),q(x,z+1,y)],(r+c)%2?'#7b5233':'#ecdcbc')}
-}
-function clock(al){cx.globalAlpha=al;const x0=5.4,x1=7.8,z0=-0.4,z1=0.7,y1=1.2;
-  poly([P(x0,0,z1),P(x1,0,z1),P(x1,y1,z1),P(x0,y1,z1)],'#141414','#d4a640',2);
-  poly([P(x0,y1,z0),P(x1,y1,z0),P(x1,y1,z1),P(x0,y1,z1)],'#2a2a2a','#d4a640',1.5);
-  for(const bx of [x0+0.6,x1-0.6]){const p=P(bx,y1+0.25,0.15);cx.fillStyle='#d4a640';cx.beginPath();cx.ellipse(p[0],p[1],p[2]*0.28,p[2]*0.12,0,0,7);cx.fill()}
-  const m=P((x0+x1)/2,y1/2,z1);cx.fillStyle='#ffb648';cx.font=`700 ${m[2]*0.42}px monospace`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText('10:00 10:00',m[0],m[1]);cx.globalAlpha=1}
-const bounce=u=>{if(u<1/2.75)return 7.5625*u*u;if(u<2/2.75){u-=1.5/2.75;return 7.5625*u*u+.75}if(u<2.5/2.75){u-=2.25/2.75;return 7.5625*u*u+.9375}u-=2.625/2.75;return 7.5625*u*u+.984375};
-function frame(T){
-  cx.clearRect(0,0,W,H);
-  chair(-1,'#7a2a22');chair(1,'#1f4a36');table();
-  const u=Math.min(1,T/2.5),e=1-(1-u)**3;
-  board(13*(1-e),Math.PI*3*(1-e));
-  if(T>2.4)clock(Math.min(1,(T-2.4)/0.8));
-  const list=pieces.filter(p=>T>p.d).map(p=>{const v=Math.min(1,(T-p.d)/0.7);const y=0.3+9*(1-bounce(v));const pt=P(-3.5+p.c,y,-3.5+p.r),base=P(-3.5+p.c,0.3,-3.5+p.r);return {p,pt,base,v}}).sort((a,b)=>a.base[2]-b.base[2]);
-  for(const o of list){const s=o.base[2];cx.globalAlpha=0.35*o.v;cx.fillStyle='#000';cx.beginPath();cx.ellipse(o.base[0],o.base[1],s*0.34,s*0.13,0,0,7);cx.fill();cx.globalAlpha=Math.min(1,o.v*3);
-    const fs=s*(o.p.t==='P'?1.0:1.2);cx.font=`${fs}px "Segoe UI Symbol","DejaVu Sans","Noto Sans Symbols 2",serif`;cx.textAlign='center';cx.textBaseline='alphabetic';
-    cx.lineWidth=Math.max(1.5,fs*0.06);cx.strokeStyle=o.p.s==='w'?'#2a1a0e':'#f0d9a8';cx.fillStyle=o.p.s==='w'?'#fff6e4':'#1b100a';
-    const g=GL[o.p.t]+VS;cx.strokeText(g,o.pt[0],o.pt[1]+fs*0.12);cx.fillText(g,o.pt[0],o.pt[1]+fs*0.12);cx.globalAlpha=1}
-  if(T>5.2)ttl.classList.add('show');
-}
-const END=6;
-function loop(now){const T=(now-t0)/1000;frame(T);if(T<END)raf=requestAnimationFrame(loop)}
-function intro(){cancelAnimationFrame(raf);ttl.classList.remove('show');size();if(still){frame(99);return}t0=performance.now();raf=requestAnimationFrame(loop)}
-let done=false;new ResizeObserver(()=>{size();if(performance.now()-t0>END*1000||still)frame(99)}).observe(cv);
-intro();
-document.getElementById('replay').onclick=()=>{scrollTo({top:0,behavior:'smooth'});intro()};
-// Reading controls
-for(const id of ['easy','big']){
-  const b=document.getElementById(id);
-  let on=false;try{on=localStorage.getItem('gd-'+id)==='1'}catch(e){}
-  const set=v=>{on=v;document.body.classList.toggle(id,v);b.setAttribute('aria-pressed',v);try{localStorage.setItem('gd-'+id,v?'1':'0')}catch(e){}};
-  set(on);b.onclick=()=>set(!on);
-}
-// Playable board (chess.js for rules)
-const PG={w:{k:'♔',q:'♕',r:'♖',b:'♗',n:'♘',p:'♙'},b:{k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'}};
-const NM={k:'king',q:'queen',r:'rook',b:'bishop',n:'knight',p:'pawn'};
-const pb=document.getElementById('pb'),pst=document.getElementById('pst'),plog=document.getElementById('plog');
-let game=null,sel=null,vsC=true,flip=false,last=null,thinking=false;
-function startPlay(){if(!window.Chess){pst.textContent='Loading rules…';setTimeout(startPlay,300);return}game=new Chess();sel=null;last=null;draw()}
-function draw(){
-  const moves=sel?game.moves({square:sel,verbose:true}):[];
-  let h='';const files='abcdefgh';
-  for(let i=0;i<8;i++)for(let j=0;j<8;j++){const r=flip?i:7-i,c=flip?7-j:j,sq=files[c]+(r+1),p=game.get(sq);
-    const mv=moves.find(m=>m.to===sq);let cls=((r+c)%2?'l':'d');if(p)cls+=' '+(p.color==='w'?'wp':'bp');if(sq===sel)cls+=' sel';if(last&&(last.from===sq||last.to===sq))cls+=' last';if(mv)cls+=p?' cap':' tgt';
-    if(p&&p.type==='k'&&p.color===game.turn()&&game.in_check())cls+=' chk';
-    const lab=sq+(p?', '+(p.color==='w'?'white ':'black ')+NM[p.type]:', empty')+(mv?', move here':'');
-    h+=`<button class="${cls}" data-sq="${sq}" aria-label="${lab}">${p?PG[p.color][p.type]+'︎':''}</button>`}
-  pb.innerHTML=h;
-  let st=(game.turn()==='w'?'White':'Black')+' to move';
-  if(game.in_checkmate())st='Checkmate — '+(game.turn()==='w'?'Black':'White')+' wins';else if(game.in_draw()||game.in_stalemate())st='Draw';else if(game.in_check())st+=' — check!';
-  if(thinking)st='Computer is thinking…';pst.textContent=st;
-  const hist=game.history();let l='';for(let i=0;i<hist.length;i+=2)l+=`${i/2+1}. ${hist[i]} ${hist[i+1]||''}<br>`;plog.innerHTML=l||'No moves yet';plog.scrollTop=1e6;
-}
-pb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!game||thinking||game.game_over())return;if(vsC&&game.turn()==='b')return;const sq=b.dataset.sq;
-  if(sel){const mv=game.moves({square:sel,verbose:true}).find(m=>m.to===sq);if(mv){last=game.move({from:sel,to:sq,promotion:'q'});sel=null;draw();focusSq(sq);if(vsC&&!game.game_over()){thinking=true;draw();setTimeout(cpu,350)}return}}
-  const p=game.get(sq);sel=(p&&p.color===game.turn()&&sq!==sel)?sq:null;draw();focusSq(sq)});
-function focusSq(sq){const b=pb.querySelector(`[data-sq="${sq}"]`);if(b)b.focus()}
-const VAL={p:100,n:320,b:330,r:500,q:900,k:0};
-function evalB(){let s=0;const bd=game.board();for(let r=0;r<8;r++)for(let c=0;c<8;c++){const p=bd[r][c];if(!p)continue;let v=VAL[p.type];if(p.type!=='k'){const cen=3.5-Math.max(Math.abs(3.5-r),Math.abs(3.5-c));v+=cen*(p.type==='p'?6:10)}s+=p.color==='b'?v:-v}return s}
-function search(d,a,b,max){if(d===0||game.game_over()){if(game.in_checkmate())return max?-99999:99999;if(game.game_over())return 0;return evalB()}
-  const ms=game.moves();ms.sort((x,y)=>(y.includes('x')?1:0)-(x.includes('x')?1:0));
-  if(max){let best=-1e9;for(const m of ms){game.move(m);best=Math.max(best,search(d-1,a,b,false));game.undo();a=Math.max(a,best);if(b<=a)break}return best}
-  let best=1e9;for(const m of ms){game.move(m);best=Math.min(best,search(d-1,a,b,true));game.undo();b=Math.min(b,best);if(b<=a)break}return best}
-const LV=[['Easy',1,150],['Medium',8,400],['Strong',20,900]];let lv=0;
-document.getElementById('pLvl').onclick=e=>{lv=(lv+1)%3;e.target.textContent='Level: '+LV[lv][0]};
-function cpu(){if(sfReady){const f=game.fen();ask(f,{multipv:1,skill:LV[lv][1],ms:LV[lv][2],depth:LV[lv][1]<5?4:18}).then(r=>{if(r&&r[0]&&game.fen()===f){const u=r[0].uci;last=game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'})}else oldCpu();thinking=false;draw()});return}oldCpu()}
-function oldCpu(){const ms=game.moves();let best=null,bv=-1e9;for(const m of ms.sort(()=>Math.random()-.5)){game.move(m);const v=search(2,-1e9,1e9,false);game.undo();if(v>bv){bv=v;best=m}}
-  if(best)last=game.move(best);thinking=false;draw()}
-const setMode=c=>{vsC=c;document.getElementById('mC').setAttribute('aria-pressed',c);document.getElementById('mH').setAttribute('aria-pressed',!c)};
-document.getElementById('mC').onclick=()=>{setMode(true);startPlay()};document.getElementById('mH').onclick=()=>{setMode(false);startPlay()};
-document.getElementById('pNew').onclick=startPlay;
-document.getElementById('pUndo').onclick=()=>{if(!game||thinking)return;game.undo();if(vsC&&game.turn()==='b')game.undo();sel=null;last=null;draw()};
-document.getElementById('pFlip').onclick=()=>{flip=!flip;draw()};
-startPlay();
-
-
-// ===== Opening Map with Stockfish 18 =====
-const BOOK=[
-['Italian Game','Bishop aims at f7, Black\'s weakest square. Build the centre with c3 and d4.'],
-['Ruy Lopez','Pressure the knight that defends e5. A slow, deep squeeze.'],
-['Scotch Game','Break the centre open at once with d4.'],
-['Four Knights','All four knights out before anything else. Simple, sound development.'],
-['Petrov','Black copies the attack on the pawn. Very solid.'],
-['Philidor','Black holds e5 with a pawn chain. Solid but passive.'],
-['King\'s Gambit','White gives a pawn to rip open the f-file and attack.'],
-['Vienna Game','Knight first, keeping f2–f4 in reserve.'],
-['Sicilian Defense','Black fights for d4 from the side and creates an unbalanced game.'],
-['French Defense','Black builds a strong chain e6–d5 and hits back at the centre later.'],
-['Caro-Kann Defense','Like the French, but the light bishop gets out first.'],
-['Scandinavian Defense','Black challenges e4 right away and brings the queen out.'],
-['Pirc Defense','Black lets White build a centre, then attacks it from the flanks.'],
-['Alekhine Defense','The knight provokes White\'s pawns forward so they become targets.'],
-['Queen\'s Gambit','White offers the c-pawn to pull Black\'s d-pawn away from the centre.'],
-['Slav Defense','c6 supports d5 and keeps the light bishop free.'],
-['London System','The same easy setup every game: Bf4, e3, Nf3, Bd3.'],
-['King\'s Indian','Black lets White have the centre, castles, then strikes with e5 or c5.'],
-['Grünfeld','Black hits White\'s centre with d5 and the g7 bishop.'],
-['Nimzo-Indian','The pin on c3 stops White from playing e4.'],
-['Queen\'s Indian','The bishop on b7 controls the key e4 square.'],
-['Benoni','Black accepts less space for active, unbalanced play.'],
-['Dutch Defense','f5 grabs e4 and prepares a kingside attack.'],
-['English Opening','Control d5 from the side; a flexible, positional start.'],
-['Zukertort Opening','Knight first; let the centre come to you.'],
-['Réti Opening','Knight first; let the centre come to you.'],
-['King\'s Pawn Game','Both sides claim the centre with pawns. Next: develop knights toward the middle.'],
-['King\'s Knight Opening','The knight attacks e5 and heads for the centre.'],
-['Queen\'s Pawn Game','Take the centre with the d-pawn; the queen protects it.'],
-['Indian Defense','Black controls e4 with a knight instead of a pawn.']
-];
-const SCENES={
-"King's Pawn Game":'A drawbridge drops at e4: the road to the centre is open.',
-"King's Knight Opening":'A knight gallops to f3 and eyes the pawn on e5.',
-"Queen's Pawn Game":'The queen\'s guard plants a flag on d4 and she stands right behind it.',
-'Italian Game':'A cannon rolls to c4 and aims straight at the castle gate on f7.',
-'Ruy Lopez':'A Spanish bishop on b5 leans on the knight guarding the gate e5.',
-'Scotch Game':'A Scottish piper marches d4 straight into the middle of the fight.',
-'Four Knights':'Four horses at the four corners of the centre, all saddled up.',
-'Petrov':'A mirror: whatever White grabs, Black grabs the same.',
-'Philidor':'A strong chain holds e5 like a rope across the river.',
-"King's Gambit":'The king throws a pawn into the fire to blow the f-file open.',
-'Vienna Game':'A waltz: the knight steps first, the f-pawn waits for the music.',
-'Sicilian Defense':'A sidewinder from c5 strikes at d4 from the side, not the front.',
-'French Defense':'A chain of soldiers on e6 and d5, digging a trench.',
-'Caro-Kann Defense':'Like the French, but the bishop slips out the door before it closes.',
-'Scandinavian Defense':'A Viking queen sails straight out to d5 on move two.',
-'Pirc Defense':'Black lets White build a tower, then attacks its base.',
-'Alekhine Defense':'A knight teases White\'s pawns forward until they overreach.',
-"Queen's Gambit":'The queen offers a pawn on c4 as bait to lure d5 away.',
-'Slav Defense':'A Slavic shield on c6 props up d5 and keeps the bishop free.',
-'London System':'The same calm London tea every time: Bf4, e3, Nf3, Bd3.',
-"King's Indian":'Black hides the king, coils the spring, then strikes with e5.',
-'Grünfeld':'Black lets White build a huge centre, then tears it down.',
-'Nimzo-Indian':'A pin on c3 ties White\'s knight down so e4 never comes.',
-"Queen's Indian":'A bishop on b7 stands watch over the key square e4.',
-'Dutch Defense':'A Dutch dike on f5 holds back the sea at e4.',
-'English Opening':'An English archer on c4 shoots at d5 from the side.',
-'Indian Defense':'A knight on f6 guards e4 instead of a pawn.'};
-const pick=(o,n)=>{if(!n)return null;let best=null;for(const k of (Array.isArray(o)?o.map(x=>x[0]):Object.keys(o)))if(n.startsWith(k)&&(!best||k.length>best.length))best=k;return best};
-let ONAMES={};fetch('openings.json').then(r=>r.json()).then(j=>{ONAMES=j;if(og)drawMap()}).catch(()=>{});
-const mb=document.getElementById('mb'),mar=document.getElementById('mar'),sfst=document.getElementById('sfst');
-let xray=false,MODE=null;let og=null,osel=null,oflip=false,olast=null,top5=null,wrongTries=new Set(),shaking=null,pieceCache={};
-
-// --- engine ---
-let SF=null,sfReady=false,sfBuf=null,sfDone=null,qChain=Promise.resolve(),gen=0;
-try{SF=new Worker('sf/stockfish-18-lite-single.js');SF.onmessage=e=>onSF(String(e.data));SF.postMessage('uci');SF.postMessage('isready')}catch(e){sfst.textContent='The engine could not start in this browser.'}
-function onSF(l){
-  if(l==='readyok'&&!sfReady){sfReady=true;sfst.textContent='Stockfish 18 ready.';if(og)analysePos()}
-  if(!sfBuf)return;
-  if(l.startsWith('info')&&l.includes(' pv ')){const mp=+(l.match(/ multipv (\d+)/)||[0,1])[1],cp=l.match(/ score cp (-?\d+)/),mt=l.match(/ score mate (-?\d+)/),d=+(l.match(/ depth (\d+)/)||[0,0])[1],pv=l.split(' pv ')[1].split(' ');
-    sfBuf[mp-1]={uci:pv[0],pv,depth:d,cp:cp?+cp[1]:null,mate:mt?+mt[1]:null}}
-  if(l.startsWith('bestmove')){const b=sfBuf.filter(Boolean),f=sfDone;sfBuf=null;sfDone=null;f&&f(b)}}
-function ask(fen,o){const my=gen;return qChain=qChain.then(()=>new Promise(res=>{
-  if(!sfReady||my!==gen){res(null);return}
-  sfBuf=[];sfDone=res;SF.postMessage('setoption name MultiPV value '+(o.multipv||1));
-  SF.postMessage('setoption name Skill Level value '+(o.skill??20));
-  SF.postMessage('position fen '+fen);
-  SF.postMessage('go depth '+(o.depth||14)+' movetime '+(o.ms||1000)+(o.searchmoves?' searchmoves '+o.searchmoves.join(' '):''))}))}
-const wpct=l=>l.mate!=null?(l.mate>0?99:1):Math.max(1,Math.min(99,Math.round(50+50*(2/(1+Math.exp(-0.00368*l.cp))-1))));
-const sanOf=(fen,uci)=>{const g=new Chess(fen);const m=g.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});return m?m.san:uci};
-const kind=(p,top)=>p>=top-2?'g':p>=top-12?'y':'r';
-const shadeM=(k,p)=>k==='g'?'#3ccf6e':k==='y'?`hsl(46,90%,${74-Math.max(0,Math.min(1,(p-35)/25))*32}%)`:`hsl(5,75%,${64-Math.max(0,Math.min(1,(35-p)/30))*30}%)`;
-
-function curName(){if(!og)return null;const h=og.history();for(let i=h.length;i>0;i--){const n=ONAMES[h.slice(0,i).join(' ')];if(n)return n}return null}
-function drawMap(){
-  if(!og)return;let h='';const files='abcdefgh';
-  for(let i=0;i<8;i++)for(let j=0;j<8;j++){const r=oflip?i:7-i,c=oflip?7-j:j,sq=files[c]+(r+1),p=og.get(sq);
-    let cls=((r+c)%2?'l':'d');if(p)cls+=' '+(p.color==='w'?'wp':'bp');if(sq===osel)cls+=' sel';if(olast&&(olast.from===sq||olast.to===sq))cls+=' last';if(shaking&&top5&&top5[0]&&top5[0].uci.slice(0,2)===sq)cls+=' shake';
-    const lab=sq+(p?', '+(p.color==='w'?'white ':'black ')+NM[p.type]:', empty');
-    h+=`<button class="${cls}" data-sq="${sq}" aria-label="${lab}"><span>${p?PG[p.color][p.type]+'︎':''}</span></button>`}
-  mb.innerHTML=h;
-  const n=curName(),hist=og.history();
-  document.getElementById('oname').textContent=hist.length?(n||'Your own path'):'Starting position';
-  const ik=pick(BOOK,n);document.getElementById('oidea').textContent=og.in_checkmate()?'Checkmate!':!hist.length?'White moves first. Try 1.e4 or 1.d4 to grab the centre.':ik?BOOK.find(b=>b[0]===ik)[1]:'Follow the three rules below and check the arrows.';
-  const bd=og.board(),hv=og.history({verbose:true}),st={};
-  for(const col of ['w','b']){const back=col==='w'?7:0;let u=0;for(const c of [1,2,5,6]){const p=bd[back][c];if(p&&p.color===col&&(p.type==='n'||p.type==='b'))u++}
-    st[col]={d:4-u,k:hv.some(m=>m.color===col&&(m.flags.includes('k')||m.flags.includes('q'))),c:['d4','e4','d5','e5'].some(s=>{const p=og.get(s);return p&&p.color===col&&p.type==='p'})}}
-  document.getElementById('obadge').innerHTML=['w','b'].map(c=>{const nm=c==='w'?'White':'Black',x=st[c];return `<span class="${x.c?'ok':''}">${nm}: centre ${x.c?'✓':'–'}</span><span class="${x.d===4?'ok':''}">${nm}: developed ${x.d}/4</span><span class="${x.k?'ok':''}">${nm}: castled ${x.k?'✓':'–'}</span>`}).join('');
-  const pn=Math.min(10,Math.ceil(hist.length/2));document.getElementById('progb').style.width=pn*10+'%';document.getElementById('progl').textContent=`Opening journey: move ${pn} of 10`;
-  if(osel)showPiece(osel);else{mar.innerHTML='';drawXray()}
-  if(MODE&&MODE.learnOnly){const w=og.moves({verbose:true}).find(m=>m.san===MODE.line[MODE.i]);const b=w&&mb.querySelector(`[data-sq="${w.from}"]`);if(b)b.classList.add('shake')}
-}
-function arrows(list){ // list of {from,to,pct,k}
-  let s='<defs>'+list.map((m,i)=>`<marker id="m${i}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="${shadeM(m.k,m.pct)}"/></marker>`).join('')+'</defs>';
-  list.slice().reverse().forEach(m=>{const i=list.indexOf(m);const [x0,y0]=xy(m.from),[x1,y1]=xy(m.to),dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy),k=(L-34)/L;
-    s+=`<line class="arw" x1="${x0}" y1="${y0}" x2="${x0+dx*k}" y2="${y0+dy*k}" stroke="${shadeM(m.k,m.pct)}" stroke-width="${m.k==='g'?22:15}" stroke-linecap="round" opacity=".88" marker-end="url(#m${i})"/>`});
-  list.forEach(m=>{const [x1,y1]=xy(m.to);s+=`<text x="${x1}" y="${y1+12}" text-anchor="middle" font-size="32" font-weight="700" fill="#000" stroke="#fff" stroke-width="6" paint-order="stroke">${m.pct}%</text>`});
-  mar.innerHTML=s;drawXray()}
-function xy(sq){const c=sq.charCodeAt(0)-97,r=+sq[1]-1;return [(oflip?7-c:c)*100+50,(oflip?r:7-r)*100+50]}
-function listMoves(title,items){document.getElementById('mhead').textContent=title;const ml=document.getElementById('mlist');
-  ml.innerHTML=items.map(m=>`<li style="border-left:6px solid ${shadeM(m.k,m.pct)}"><span class="bar2" style="background:${shadeM(m.k,m.pct)}" data-w="${m.pct}"></span><b>${m.san}</b>${m.note?`<em>${m.note}</em>`:''}<span class="pct">${m.pct}%</span></li>`).join('');
-  requestAnimationFrame(()=>ml.querySelectorAll('.bar2').forEach(b=>b.style.width=b.dataset.w+'%'))}
-function showTop(){if(!top5||!top5.length)return;const t=top5[0].pct;const it=top5.map(m=>({...m,k:kind(m.pct,t)}));
-  listMoves('Best moves now',it.map(m=>({...m,note:'then '+m.pvSan})));if(!osel&&!hovering)arrows(it.slice(0,3))}
-let hovering=null,hovT=0;
-async function showPiece(sq){
-  const p=og.get(sq);if(!p){mar.innerHTML='';showTop();return}
-  if(p.color!==og.turn()){listMoves(`It's ${og.turn()==='w'?'White':'Black'}'s turn`,[]);mar.innerHTML='';return}
-  const ms=og.moves({square:sq,verbose:true});if(!ms.length){listMoves('No legal moves for this piece',[]);mar.innerHTML='';return}
-  const fen=og.fen();let res=pieceCache[sq];
-  if(!res){document.getElementById('mhead').textContent='Engine is checking that piece…';
-    const r=await ask(fen,{multipv:ms.length,depth:12,ms:700,searchmoves:ms.map(m=>m.from+m.to+(m.promotion||''))});if(!r||fen!==og.fen())return;
-    res=pieceCache[sq]=r.map(l=>({from:l.uci.slice(0,2),to:l.uci.slice(2,4),pct:wpct(l),san:sanOf(fen,l.uci)}))}
-  if(hovering!==sq&&osel!==sq)return;
-  const t=top5&&top5[0]?top5[0].pct:Math.max(...res.map(r=>r.pct));const it=res.map(m=>({...m,k:kind(m.pct,t)}));
-  arrows(it);listMoves((p.color==='w'?'White ':'Black ')+NM[p.type]+' on '+sq,it);
-  if(top5&&top5[0]&&sq!==top5[0].uci.slice(0,2)){wrongTries.add(sq);if(wrongTries.size>=2&&!shaking){shaking=true;const b=mb.querySelector(`[data-sq="${top5[0].uci.slice(0,2)}"]`);if(b)b.classList.add('shake')}}}
-async function analysePos(){
-  if(!sfReady||!og)return;gen++;if(sfBuf)SF.postMessage('stop');pieceCache={};top5=null;const fen=og.fen();
-  if(og.game_over()){sfst.textContent=og.in_checkmate()?'Checkmate.':'Game over.';document.getElementById('spider').innerHTML='';return}
-  sfst.textContent='Stockfish is thinking…';
-  const r=await ask(fen,{multipv:5,depth:16,ms:1000});if(!r||fen!==og.fen())return;
-  top5=r.map(l=>{const g=new Chess(fen);const sans=[];for(const u of l.pv.slice(0,4)){const m=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});if(!m)break;sans.push(m.san)}return {...l,from:l.uci.slice(0,2),to:l.uci.slice(2,4),pct:wpct(l),san:sans[0],pvSan:sans.slice(1).join(' ')}});
-  const best=top5[0];const wv=og.turn()==='w'?best.pct:100-best.pct;
-  document.getElementById('evw').style.height=wv+'%';
-  document.getElementById('evt').textContent=best.mate!=null?'M'+Math.abs(best.mate):((og.turn()==='w'?1:-1)*best.cp/100).toFixed(1);
-  sfst.textContent=`Stockfish 18 · depth ${best.depth} · White's winning chance ${Math.round(wv)}%`;
-  showTop();spider(fen);setTimeout(()=>traps(fen),0)}
-async function spider(fen){
-  const el=document.getElementById('spider');const kids=top5.slice(0,3);const t=top5[0].pct;const side=og.turn()==='w'?'White':'Black',other=og.turn()==='w'?'Black':'White';
-  const node=(san,pct,k,path,cls,sub)=>`<button class="sn ${cls}" data-path="${path}" style="--c:${shadeM(k,pct)}"><b>${san}</b><span class="pp">${pct}%</span>${sub?`<small>${sub}</small>`:''}<i style="width:${pct}%"></i></button>`;
-  const cols=kids.map((m,i)=>`<div class="sbr" style="animation-delay:${i*.15}s">${node(m.san,m.pct,kind(m.pct,t),m.uci,'s1','if '+side+' plays')}<div class="sreps" id="sr${i}"><span class="sfst">Finding replies…</span></div></div>`).join('');
-  el.innerHTML=`<div class="sroot">${node(curName()||'This position',Math.round(og.turn()==='w'?t:t),'g','', 's0',side+' to move')}</div><div class="scols">${cols}</div>`;
-  for(let i=0;i<kids.length;i++){const m=kids[i];const g=new Chess(fen);g.move({from:m.uci.slice(0,2),to:m.uci.slice(2,4),promotion:m.uci[4]||'q'});const f2=g.fen();
-    const r=await ask(f2,{multipv:3,depth:12,ms:500});if(!r||fen!==og.fen())return;
-    const tt=wpct(r[0]);const box=document.getElementById('sr'+i);if(!box)return;
-    box.innerHTML=r.map((l,j)=>{const pc=wpct(l);const nm=ONAMES[[...og.history(),m.san,sanOf(f2,l.uci)].join(' ')];return `<div class="srep" style="animation-delay:${j*.12}s">${node(sanOf(f2,l.uci),pc,kind(pc,tt),m.uci+','+l.uci,'s2',other+(j===0?' most likely':' could try')+(nm?' · '+nm:''))}</div>`}).join('');
-    humanReplies(f2,box);if(i===0)tone(660,.15,'sine',.08)}}
-document.getElementById('spider').addEventListener('click',e=>{const b=e.target.closest('.sn');if(!b||!b.dataset.path)return;if(MODE)setLM(null);for(const u of b.dataset.path.split(',')){const prev=curName();const before=top5;olast=og.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});if(olast)feel(olast,'g');const nn=curName();if(nn&&nn!==prev)showScene(nn)}
-  osel=null;shaking=null;wrongTries.clear();drawMap();analysePos();document.getElementById('open').scrollIntoView({behavior:'smooth'})});
-mb.addEventListener('mouseover',e=>{const b=e.target.closest('button');if(!b||osel)return;hovering=b.dataset.sq;clearTimeout(hovT);hovT=setTimeout(()=>showPiece(hovering),120)});
-mb.addEventListener('mouseleave',()=>{hovering=null;if(!osel){mar.innerHTML='';showTop()}});
-mb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!og)return;const sq=b.dataset.sq;
-  if(osel){const mv=og.moves({square:osel,verbose:true}).find(m=>m.to===sq);if(mv){playMove(osel,sq);return}}
-  const p=og.get(sq);osel=(p&&p.color===og.turn()&&sq!==osel)?sq:null;hovering=sq;drawMap();if(!osel)showPiece(sq)});
-// sound, touch, scenes
-let AC=null,sndOn=true;
-function tone(f,d,type,v,delay){if(!sndOn)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+(delay||0),o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(v||.25,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
-const INST={p:[392,'triangle'],n:[330,'square'],b:[523,'sine'],r:[262,'sawtooth'],q:[659,'triangle'],k:[196,'sine']};
-function feel(m,q){tone(110,.12,'square',.35);tone(70,.18,'sine',.4);const [f,t]=INST[m.piece];tone(f,.35,t,.12,.05);
-  if(q==='g'){tone(784,.3,'sine',.18,.15);tone(1047,.4,'sine',.15,.28)}else if(q==='r')tone(147,.5,'sawtooth',.12,.15);
-  try{navigator.vibrate&&navigator.vibrate(og.in_check()?[40,40,80]:q==='g'?[15,30,15]:25)}catch(e){}}
-function showScene(n){const el=document.getElementById('scene');el.classList.remove('on');void el.offsetWidth;el.innerHTML='<b></b><span></span>';el.querySelector('b').textContent=n;const k=pick(SCENES,n);el.querySelector('span').textContent=k?SCENES[k]:'A new branch opens. Picture where each piece is heading.';el.classList.add('on');tone(523,.2,'sine',.15);tone(659,.2,'sine',.15,.12);tone(784,.35,'sine',.15,.24)}
-document.getElementById('oSnd').onclick=e=>{sndOn=!sndOn;e.target.textContent=sndOn?'Sound on':'Sound off';e.target.setAttribute('aria-pressed',sndOn)};
-function startMap(){if(!window.Chess){setTimeout(startMap,300);return}document.getElementById('scene').classList.remove('on');og=new Chess();osel=null;olast=null;shaking=null;wrongTries.clear();drawMap();analysePos()}
-document.getElementById('oUndo').onclick=()=>{if(!og)return;og.undo();osel=null;olast=null;shaking=null;wrongTries.clear();drawMap();analysePos()};
-document.getElementById('oReset').onclick=startMap;
-document.getElementById('oFlip').onclick=()=>{oflip=!oflip;drawMap();showTop()};
-document.getElementById('oHint').onclick=()=>{shaking=true;drawMap();showTop()};
-startMap();
-
-// ===== Add-ons =====
-const LS={get(k,d){try{const v=localStorage.getItem('gd-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('gd-'+k,JSON.stringify(v))}catch(e){}}};
-const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const addDays=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let ST=LS.get('stats',{days:{},deck:{},puzzles:[],learned:[]});
-function day(){const d=ST.days[today()]=ST.days[today()]||{moves:0,good:0,reviews:0};return d}
-function save(){LS.set('stats',ST);renderReport()}
-
-// --- central move path used by clicks, voice, spider, drills ---
-const modeEl=document.getElementById('omode');
-function setLM(m,msg){MODE=m;modeEl.textContent=msg||'';modeEl.classList.toggle('on',!!m)}
-function moveQuality(from,to){const u=from+to;const t=top5&&top5[0]?top5[0].pct:null;if(t==null)return 'y';const hit=(top5||[]).find(m=>m.uci.slice(0,4)===u)||(pieceCache[from]||[]).find(x=>x.to===to);return hit?kind(hit.pct,t):'r'}
-function playMove(from,to){
-  const legal=og.moves({square:from,verbose:true}).find(m=>m.to===to);if(!legal)return false;
-  if(MODE&&MODE.type==='drill'){const want=MODE.line[MODE.i];if(legal.san!==want){wrongBuzz(want);return false}}
-  if(MODE&&MODE.type==='puzzle'){const best=MODE.p.best;if(from+to!==best.slice(0,4)){wrongBuzz(null,best.slice(0,2));return false}}
-  const q=moveQuality(from,to),before=og.fen(),prev=curName(),bestBefore=top5&&top5[0];
-  olast=og.move({from,to,promotion:'q'});osel=null;shaking=null;wrongTries.clear();drawMap();feel(olast,q);
-  const nn=curName();if(nn&&nn!==prev){showScene(nn);learn(nn)}
-  const lb=mb.querySelector(`[data-sq="${to}"]`);if(lb)lb.classList.add('land');
-  if(!MODE){const d=day();d.moves++;if(q==='g')d.good++;
-    if(q==='r'&&bestBefore&&bestBefore.uci.slice(0,4)!==from+to&&ST.puzzles.length<200){ST.puzzles.push({fen:before,best:bestBefore.uci,played:olast.san,src:'map'})}
-    save()}
-  if(MODE&&MODE.type==='drill'){MODE.i++;if(MODE.i>=MODE.line.length){drillDone();}else{setLM(MODE,MODE.learnOnly?`Learn: ${MODE.name} — move ${MODE.i+1} of ${MODE.line.length}. Follow the wiggling piece.`:`Review: ${MODE.name} — move ${MODE.i+1} of ${MODE.line.length}. Play the next move for either side.`);if(MODE.learnOnly)drawMap()}}
-  if(MODE&&MODE.type==='puzzle'){puzzleDone()}
-  analysePos();return true}
-function wrongBuzz(wantSan,sq){tone(150,.3,'sawtooth',.12);try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(e){}
-  let from=sq;if(!from&&wantSan){const m=og.moves({verbose:true}).find(x=>x.san===wantSan);from=m&&m.from}
-  if(from){const b=mb.querySelector(`[data-sq="${from}"]`);if(b){b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),1800)}}}
-
-// --- learned lines + spaced review (1,3,7,30 days) ---
-const BOXES=[1,3,7,30];
-function learn(name){if(MODE)return;const line=og.history();if(line.length<2)return;if(!ST.deck[name]){ST.deck[name]={line,box:0,due:addDays(today(),1)};if(!ST.learned.includes(name))ST.learned.push(name);save()}}
-function dueCards(){return Object.entries(ST.deck).filter(([n,c])=>c.due<=today())}
-function startDrill(name,card){og=new Chess();osel=null;olast=null;drawMap();analysePos();
-  const rounds=document.body.classList.contains('p-adhd')?Math.min(card.line.length,6):card.line.length;
-  setLM({type:'drill',name,card,line:card.line.slice(0,rounds),i:0},`Review: ${name} — play the moves for both sides from memory. Move 1 of ${rounds}.`);
-  document.getElementById('open').scrollIntoView({behavior:'smooth'})}
-function drillDone(){const m=MODE;if(!ST.deck[m.name]){ST.deck[m.name]={line:m.line,box:0,due:today()};if(!ST.learned.includes(m.name))ST.learned.push(m.name)}const c=ST.deck[m.name];if(c){c.box=Math.min(c.box+1,BOXES.length-1);c.due=addDays(today(),BOXES[c.box])}
-  const d=day();d.reviews++;d.moves+=m.line.length;d.good+=m.line.length;save();
-  setLM(null);showScene(m.name);celebrate(`Line remembered! Next review in ${BOXES[c?c.box:0]} days.`);
-  const next=dueCards()[0];if(next)setTimeout(()=>startDrill(next[0],next[1]),2500)}
-function celebrate(t){const el=document.getElementById('scene');el.classList.remove('on');void el.offsetWidth;el.innerHTML='<b></b><span></span>';el.querySelector('b').textContent='Well done';el.querySelector('span').textContent=t;el.classList.add('on');[523,659,784,1047].forEach((f,i)=>tone(f,.25,'sine',.15,i*.1))}
-document.getElementById('rvStart').onclick=()=>{const d=dueCards();if(!d.length){celebrate('Nothing due today. Explore the map to learn new lines — each named opening you reach is added to your deck.');document.getElementById('open').scrollIntoView({behavior:'smooth'});return}startDrill(d[0][0],d[0][1])};
-
-// --- opening of the day ---
-const OOD=[['Italian Game','e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4'],['Ruy Lopez','e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7'],['Sicilian Defense','e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6'],['French Defense','e4 e6 d4 d5 Nc3 Nf6'],['Caro-Kann Defense','e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5'],["Queen's Gambit",'d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7'],['London System','d4 d5 Bf4 Nf6 e3 e6 Nf3 c5'],["King's Indian Defense",'d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O'],['Scotch Game','e4 e5 Nf3 Nc6 d4 exd4 Nxd4'],['Slav Defense','d4 d5 c4 c6 Nf3 Nf6'],['English Opening','c4 e5 Nc3 Nf6'],['Scandinavian Defense','e4 d5 exd5 Qxd5 Nc3 Qa5']];
-const ood=()=>{const d=new Date();return OOD[(d.getFullYear()*372+d.getMonth()*31+d.getDate())%OOD.length]};
-document.getElementById('ododPlay').onclick=()=>{const [n,l]=ood();startDrill(n,{line:l.split(' '),box:0});MODE.learnOnly=true;MODE.line=l.split(' ');setLM(MODE,`Learn: ${n}. The wiggling piece shows the next move — play the moves for both sides.`);drawMap()};
-
-// --- daily report with animated bars ---
-function streak(){let s=0,d=today();while(ST.days[d]&&ST.days[d].moves>0){s++;d=addDays(d,-1)}return s}
-function renderReport(data){const S=data||ST;const t=S.days[today()]||{moves:0,good:0,reviews:0};
-  const last7=[...Array(7)].map((_,i)=>S.days[addDays(today(),-i)]||{moves:0,good:0});const w=last7.reduce((a,d)=>a+d.moves,0),wg=last7.reduce((a,d)=>a+d.good,0);
-  if(!data){document.getElementById('rpStreak').textContent=streak();document.getElementById('rpDue').textContent=dueCards().length;document.getElementById('rpAcc').textContent=t.moves?Math.round(100*t.good/t.moves)+'%':'–'}
-  const rows=[['Lines learned',S.learned.length,Math.min(100,S.learned.length/101*100),'#3ccf6e',S.learned.length+'/101'],['Moves today',t.moves,Math.min(100,t.moves/50*100),'#f2c230',t.moves],['Best moves found',t.good,t.moves?100*t.good/t.moves:0,'#3ccf6e',t.moves?Math.round(100*t.good/t.moves)+'%':'–'],['7-day accuracy',wg,w?100*wg/w:0,'#9fd3ff',w?Math.round(100*wg/w)+'%':'–'],['Reviews done',t.reviews,Math.min(100,t.reviews*20),'#d4a640',t.reviews],['Puzzles waiting',S.puzzles.length,Math.min(100,S.puzzles.length*5),'#e2483d',S.puzzles.length]];
-  const html=rows.map(r=>`<div class="rbar"><span>${r[0]}</span><span class="t"><i style="background:${r[3]}" data-w="${r[2]}"></i></span><b>${esc(r[4])}</b></div>`).join('');
-  const target=data?document.getElementById('tcOut'):document.getElementById('rpBars');target.innerHTML=(data?'<h3>Learner\'s report</h3>':'')+html;
-  requestAnimationFrame(()=>requestAnimationFrame(()=>target.querySelectorAll('.t i').forEach(i=>i.style.width=i.dataset.w+'%')));
-  if(!data){const [n]=ood();document.getElementById('rpOod').textContent=n;const k=pick(SCENES,n);document.getElementById('rpOodScene').textContent=k?SCENES[k]:'';document.getElementById('pzCount').textContent=ST.puzzles.length;forecast()}}
-
-// --- progress forecast: least-squares line + band ---
-function forecast(){const svg=document.getElementById('fcgraph');const W=svg.clientWidth||340,H=160;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  const pts=Object.entries(ST.days).filter(([d,v])=>v.moves>=3).sort().slice(-30).map(([d,v])=>({d,y:100*v.good/v.moves}));
-  const txt=document.getElementById('fcText');
-  if(pts.length<3){svg.innerHTML=`<text x="${W/2}" y="${H/2}" fill="#c9b9a0" text-anchor="middle" font-size="14">Practise on 3 different days to see your forecast</text>`;txt.textContent=pts.length?`${pts.length} of 3 practice days logged.`:'';return}
-  const x0=new Date(pts[0].d+'T12:00:00');const X=pts.map(p=>(new Date(p.d+'T12:00:00')-x0)/864e5);const n=pts.length,mx=X.reduce((a,b)=>a+b)/n,my=pts.reduce((a,p)=>a+p.y,0)/n;
-  let sxx=0,sxy=0;X.forEach((x,i)=>{sxx+=(x-mx)**2;sxy+=(x-mx)*(pts[i].y-my)});const b=sxx?sxy/sxx:0,a=my-b*mx;
-  const res=Math.sqrt(pts.reduce((s,p,i)=>s+(p.y-(a+b*X[i]))**2,0)/Math.max(1,n-2));const last=X[n-1],end=last+14;
-  const sx=x=>12+(x/end)*(W-24),sy=y=>H-12-(Math.max(0,Math.min(100,y))/100)*(H-24);
-  let band=`M${sx(last)},${sy(a+b*last+res)}`;for(let x=last;x<=end;x++)band+=` L${sx(x)},${sy(a+b*x+res*(1+(x-last)/14))}`;for(let x=end;x>=last;x--)band+=` L${sx(x)},${sy(a+b*x-res*(1+(x-last)/14))}`;
-  svg.innerHTML=`<path d="${band}Z" fill="#f2c23033"/><line x1="${sx(last)}" y1="${sy(a+b*last)}" x2="${sx(end)}" y2="${sy(a+b*end)}" stroke="#f2c230" stroke-width="3" stroke-dasharray="6 5"/><polyline fill="none" stroke="#3ccf6e" stroke-width="3" points="${X.map((x,i)=>sx(x)+','+sy(pts[i].y)).join(' ')}"/>${X.map((x,i)=>`<circle cx="${sx(x)}" cy="${sy(pts[i].y)}" r="4" fill="#3ccf6e"/>`).join('')}`;
-  const f=Math.max(0,Math.min(100,a+b*end));txt.textContent=`Forecast in 14 days: about ${Math.round(f)}% best moves (range ${Math.round(Math.max(0,f-2*res))}–${Math.round(Math.min(100,f+2*res))}%). Trend: ${b>0.2?'improving':b<-0.2?'slipping — a short review a day helps':'steady'}.`}
-
-// --- human mirror + trap finder (Lichess opening explorer) ---
-const RATE={beginner:'1000,1200',club:'1400,1600',strong:'1800,2000'};
-let humanLvl=LS.get('hlvl','club');const hsel=document.getElementById('hlvl');hsel.value=humanLvl;hsel.onchange=()=>{humanLvl=hsel.value;LS.set('hlvl',humanLvl);xcache={};analysePos()};
-let xcache={},xdown=false;
-const LREDIR=location.origin+location.pathname;
-async function lichessLogin(){const a=new Uint8Array(48);crypto.getRandomValues(a);const v=btoa(String.fromCharCode(...a)).replace(/[^A-Za-z0-9]/g,'').slice(0,64);LS.set('pkce',v);
-  const h=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));const ch=btoa(String.fromCharCode(...h)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-  location.href=`https://lichess.org/oauth?response_type=code&client_id=great-divan&redirect_uri=${encodeURIComponent(LREDIR)}&code_challenge_method=S256&code_challenge=${ch}&state=gd`}
-{const q=new URLSearchParams(location.search);if(q.get('code')&&q.get('state')==='gd'){fetch('https://lichess.org/api/token',{method:'POST',body:new URLSearchParams({grant_type:'authorization_code',code:q.get('code'),code_verifier:LS.get('pkce',''),redirect_uri:LREDIR,client_id:'great-divan'})}).then(r=>r.json()).then(j=>{if(j.access_token){LS.set('ltok',j.access_token);xdown=false;xcache={};history.replaceState(null,'',location.pathname+'#open');analysePos()}}).catch(()=>{})}}
-function needLogin(){const tb=document.getElementById('trapBox');tb.innerHTML='<p class="note">Real-player numbers come from the Lichess game database, which now asks for a free Lichess login. Connect once and they switch on.</p><div class="ctl"><button id="lcon">Connect Lichess (free)</button></div>';document.getElementById('lcon').onclick=lichessLogin}
-async function explorer(fen){const k=humanLvl+fen;if(xcache[k])return xcache[k];if(xdown){needLogin();return null}const tok=LS.get('ltok',null);
-  try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),6000);const r=await fetch(`https://explorer.lichess.ovh/lichess?variant=standard&speeds=blitz,rapid,classical&ratings=${RATE[humanLvl]}&moves=12&topGames=0&recentGames=0&fen=${encodeURIComponent(fen)}`,{signal:ctl.signal,headers:tok?{Authorization:'Bearer '+tok}:{}});
-    if(r.status===401){if(tok)LS.set('ltok',null);xdown=true;needLogin();return null}if(!r.ok)throw 0;const j=await r.json();return xcache[k]=j}
-  catch(e){xdown=true;document.getElementById('trapBox').innerHTML='<p class="note">Real-player numbers come from the Lichess game database and could not be reached right now.</p>';return null}}
-const share=(m,tot)=>Math.round(100*(m.white+m.draws+m.black)/tot);
-async function humanReplies(f2,box){const j=await explorer(f2);if(!j||!box.isConnected)return;const tot=j.moves.reduce((a,m)=>a+m.white+m.draws+m.black,0);if(!tot)return;
-  box.querySelectorAll('.sn').forEach(b=>{const u=b.dataset.path.split(',').pop();const m=j.moves.find(x=>x.uci===u);const s=document.createElement('small');s.className='hum';s.textContent=m?`players at your level choose this ${share(m,tot)}% of the time`:'players rarely choose this';b.appendChild(s)});
-  const extra=j.moves.filter(m=>!box.querySelector(`[data-path$="${m.uci}"]`)).slice(0,1);
-  if(extra.length&&share(extra[0],tot)>=15){const m=extra[0];const d=document.createElement('div');d.className='srep';d.innerHTML=`<button class="sn s2" style="--c:#9fd3ff" data-path="${esc(box.previousElementSibling.dataset.path+','+m.uci)}"><b>${esc(m.san)}</b><span class="pp">${share(m,tot)}% of players</span><small>Popular with real players, not in the engine's top 3</small></button>`;box.appendChild(d)}}
-async function traps(fen){const tb=document.getElementById('trapBox');tb.innerHTML='';const j=await explorer(fen);if(!j||fen!==og.fen())return;
-  const tot=j.moves.reduce((a,m)=>a+m.white+m.draws+m.black,0);if(tot<50){tb.innerHTML='<p class="note">Few real games reach this position.</p>';return}
-  const side=og.turn();const ms=j.moves.filter(m=>(m.white+m.draws+m.black)/tot>=0.03).slice(0,6);if(!ms.length)return;
-  const r=await ask(fen,{multipv:ms.length,depth:12,ms:600,searchmoves:ms.map(m=>m.uci)});if(!r||fen!==og.fen())return;
-  const out=[];for(const m of ms){const l=r.find(x=>x.uci===m.uci);if(!l)continue;const g=m.white+m.draws+m.black;const hs=Math.round(100*((side==='w'?m.white:m.black)+m.draws/2)/g),es=wpct(l);
-    if(hs-es>=7)out.push(`<div class="trap"><b>${esc(m.san)} — trap worth knowing.</b> The engine gives it ${es}%, but real players score ${hs}% with it: opponents often go wrong.</div>`);
-    else if(es-hs>=10)out.push(`<div class="trap"><b>${esc(m.san)} — tricky to play.</b> The engine likes it (${es}%), but real players only score ${hs}%: it's easy to go wrong afterwards.</div>`)}
-  tb.innerHTML=out.join('')||`<p class="note">No traps here: real players score about what the engine expects.</p>`}
-
-// --- X-ray: control heat map + pawn skeleton ---
-function attacks(){const bd=og.board(),A=Array.from({length:8},()=>Array(8).fill(0));const add=(r,c,s)=>{if(r>=0&&r<8&&c>=0&&c<8)A[r][c]+=s};
-  for(let r=0;r<8;r++)for(let c=0;c<8;c++){const p=bd[r][c];if(!p)continue;const s=p.color==='w'?1:-1;
-    if(p.type==='p'){const dr=p.color==='w'?-1:1;add(r+dr,c-1,s);add(r+dr,c+1,s)}
-    else if(p.type==='n')[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]].forEach(([a,b])=>add(r+a,c+b,s));
-    else if(p.type==='k')for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)if(a||b)add(r+a,c+b,s);
-    else{const dirs=[];if(p.type!=='b')dirs.push([1,0],[-1,0],[0,1],[0,-1]);if(p.type!=='r')dirs.push([1,1],[1,-1],[-1,1],[-1,-1]);
-      for(const [a,b] of dirs){let rr=r+a,cc=c+b;while(rr>=0&&rr<8&&cc>=0&&cc<8){A[rr][cc]+=s;if(bd[rr][cc])break;rr+=a;cc+=b}}}}
-  return A}
-function drawXray(){if(!xray)return;const A=attacks();let s='';for(let r=0;r<8;r++)for(let c=0;c<8;c++){const v=A[r][c];if(!v)continue;const sq=String.fromCharCode(97+c)+(8-r);const [x,y]=xy(sq);
-  const a=Math.min(.6,.18*Math.abs(v));s+=`<rect x="${x-50}" y="${y-50}" width="100" height="100" fill="${v>0?`rgba(60,207,110,${a})`:`rgba(226,72,61,${a})`}"/><text x="${x+36}" y="${y-30}" font-size="22" font-weight="700" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke" text-anchor="end">${v>0?'+':''}${v}</text>`}
-  mar.insertAdjacentHTML('afterbegin',s);mb.querySelectorAll('button').forEach(b=>{const p=og.get(b.dataset.sq);if(p&&p.type==='p')b.dataset.pawn=1})}
-document.getElementById('oXray').onclick=e=>{xray=!xray;e.target.setAttribute('aria-pressed',xray);mb.classList.toggle('xray',xray);drawMap();if(!xray)showTop();else{mar.innerHTML='';drawXray()}};
-
-// --- opening songs ---
-const SCALE=[0,2,4,5,7,9,11,12];
-document.getElementById('oSong').onclick=()=>{const h=og.history({verbose:true});if(!h.length){celebrate('Make a few moves first, then play the line as a song.');return}const was=sndOn;sndOn=true;
-  h.forEach((m,i)=>{const [f0,t]=INST[m.piece];const deg=SCALE[+m.to[1]-1],oct=m.color==='w'?1:0.5;const f=261.63*Math.pow(2,deg/12)*oct*(1+(m.to.charCodeAt(0)-97)/32);tone(f,.4,t,.16,i*.38);if(m.color==='b')tone(f/2,.4,'sine',.08,i*.38)});
-  setTimeout(()=>sndOn=was,h.length*380+500)};
-
-// --- feel: per-piece buzz on select ---
-const BUZZ={p:[12],n:[10,40,10],b:[35],r:[70],q:[15,25,15,25,15],k:[90,40,90]};
-mb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=og&&og.get(b.dataset.sq);if(p&&osel===b.dataset.sq){try{navigator.vibrate&&navigator.vibrate(BUZZ[p.type])}catch(e){}}});
-
-// --- speak your move ---
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;const micB=document.getElementById('oMic');
-const NUMW={one:1,won:1,two:2,to:2,too:2,three:3,four:4,for:4,five:5,six:6,sicks:6,seven:7,eight:8,ate:8};
-const PW={knight:'n',night:'n',nite:'n',bishop:'b',rook:'r',rock:'r',queen:'q',king:'k',pawn:'p'};
-function parseSpeech(t){t=t.toLowerCase().replace(/-/g,' ');if(/long castle|castle long|queen side/.test(t))return og.moves({verbose:true}).find(m=>m.flags.includes('q'));if(/castle/.test(t))return og.moves({verbose:true}).find(m=>m.flags.includes('k'));
-  const w=t.split(/\s+/).map(x=>NUMW[x]?String(NUMW[x]):x);const joined=w.join(' ').replace(/\b([a-h])\s+([1-8])\b/g,'$1$2').replace(/\b(see|sea)\s?([1-8])/g,'c$2').replace(/\b(bee|be)\s?([1-8])/g,'b$2').replace(/\b(dee)\s?([1-8])/g,'d$2').replace(/\b(gee)\s?([1-8])/g,'g$2').replace(/\b(eh|ay)\s?([1-8])/g,'a$2');
-  const sq=(joined.match(/\b[a-h][1-8]\b/g)||[]).pop();if(!sq)return null;let type=null;for(const [k,v] of Object.entries(PW))if(joined.includes(k)){type=v;break}
-  const c=og.moves({verbose:true}).filter(m=>m.to===sq&&(!type||m.piece===type));return c.length===1?c[0]:c.find(m=>m.piece==='p')||c[0]}
-if(!SR){micB.title='Voice moves need Chrome or Safari';}
-micB.onclick=()=>{if(!SR){celebrate('Voice moves need Chrome or Safari on the published site.');return}
-  try{const r=new SR();r.lang='en-US';r.interimResults=false;r.maxAlternatives=3;micB.textContent='Listening…';
-    r.onresult=e=>{micB.textContent='Speak a move';const alts=[...e.results[0]].map(a=>a.transcript);let mv=null;for(const a of alts){mv=parseSpeech(a);if(mv)break}
-      if(mv){playMove(mv.from,mv.to)}else{document.getElementById('sfst').textContent=`Heard "${alts[0]}" — try "knight f3" or "e4".`;tone(150,.3,'sawtooth',.1)}};
-    r.onerror=()=>{micB.textContent='Speak a move';document.getElementById('sfst').textContent='The microphone is blocked here. It works on the published site.'};r.onend=()=>{micB.textContent='Speak a move'};r.start()}catch(e){micB.textContent='Speak a move'}};
-
-// --- tilt the board with the phone ---
-let tiltOn=false;const mbw=document.querySelector('.mb');
-function onTilt(e){const x=Math.max(-20,Math.min(20,(e.gamma||0)/2)),y=Math.max(-20,Math.min(20,((e.beta||45)-45)/2));mbw.style.transform=`perspective(900px) rotateX(${-y}deg) rotateY(${x}deg)`}
-document.getElementById('oTilt').onclick=async e=>{tiltOn=!tiltOn;e.target.setAttribute('aria-pressed',tiltOn);mbw.classList.toggle('tilt',tiltOn);
-  if(tiltOn){try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission){const p=await DeviceOrientationEvent.requestPermission();if(p!=='granted')throw 0}addEventListener('deviceorientation',onTilt)}catch(err){tiltOn=false;e.target.setAttribute('aria-pressed',false);document.getElementById('sfst').textContent='Tilt needs a phone and the published site.'}}
-  else{removeEventListener('deviceorientation',onTilt);mbw.style.transform=''}};
-
-// --- play from here (map -> play tab) ---
-document.getElementById('oPlay').onclick=()=>{if(!game)return;game.load(og.fen());sel=null;last=null;setMode(true);draw();document.getElementById('play').scrollIntoView({behavior:'smooth'});if(game.turn()==='b'){thinking=true;draw();setTimeout(cpu,300)}};
-document.querySelectorAll('[data-fen]').forEach(b=>b.onclick=()=>{if(!game)return;game.load(b.dataset.fen);sel=null;last=null;setMode(true);draw();document.getElementById('play').scrollIntoView({behavior:'smooth'})});
-
-// --- puzzles ---
-function puzzleDone(){const p=MODE.p;ST.puzzles=ST.puzzles.filter(x=>x!==p);const d=day();d.good++;d.moves++;save();setLM(null);celebrate(ST.puzzles.length?`Solved! ${ST.puzzles.length} puzzles left.`:'Solved! That was your last puzzle.')}
-document.getElementById('pzGo').onclick=()=>{if(!ST.puzzles.length){celebrate('No puzzles yet. Mistakes on the map or in a reviewed game appear here.');document.getElementById('open').scrollIntoView({behavior:'smooth'});return}
-  const p=ST.puzzles[Math.floor(Math.random()*ST.puzzles.length)];og=new Chess(p.fen);osel=null;olast=null;drawMap();analysePos();
-  setLM({type:'puzzle',p},`Puzzle: ${og.turn()==='w'?'White':'Black'} to move. ${p.played?`In the game, ${p.played} was played. `:''}Find a better move.`);document.getElementById('open').scrollIntoView({behavior:'smooth'})};
-document.getElementById('pzClear').onclick=()=>{ST.puzzles=[];save()};
-
-// --- set up position / photo ---
-document.getElementById('fenGo').onclick=()=>{const f=document.getElementById('fenIn').value.trim();const g=new Chess();if(!f||!g.load(f)){document.getElementById('fenIn').setCustomValidity('That position code is not valid');document.getElementById('fenIn').reportValidity();return}og=g;setLM(null);osel=null;olast=null;drawMap();analysePos();document.getElementById('open').scrollIntoView({behavior:'smooth'})};
-document.getElementById('fenIn').oninput=e=>e.target.setCustomValidity('');
-document.getElementById('photoIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=document.getElementById('photo');im.src=URL.createObjectURL(f);im.style.display='block'};
-
-// --- game review (Lichess-style accuracy marks) ---
-document.getElementById('rvGo').onclick=async()=>{const st=document.getElementById('rvStatus');const g=new Chess();if(!g.load_pgn(document.getElementById('rvPgn').value.trim(),{sloppy:true})){st.textContent='That game could not be read. Paste the moves or a full PGN.';return}
-  const hist=g.history({verbose:true});if(!hist.length){st.textContent='No moves found.';return}if(!sfReady){st.textContent='The engine is still starting. Try again in a moment.';return}
-  const h=new Chess();const fens=[h.fen()];hist.forEach(m=>{h.move(m.san);fens.push(h.fen())});const W=[];let bookUntil=0;
-  {const sans=hist.map(m=>m.san);for(let i=1;i<=sans.length;i++)if(ONAMES[sans.slice(0,i).join(' ')])bookUntil=i}
-  for(let i=0;i<fens.length;i++){st.textContent=`Stockfish is checking move ${Math.ceil((i+1)/2)} of ${Math.ceil(fens.length/2)}…`;const gg=new Chess(fens[i]);
-    if(gg.in_checkmate()){W.push(gg.turn()==='w'?0:100);continue}if(gg.game_over()){W.push(50);continue}
-    const r=await ask(fens[i],{multipv:1,depth:12,ms:350});if(!r||!r[0]){st.textContent='Review stopped because the map board changed. Press Analyse again.';return}const p=wpct(r[0]);W.push(gg.turn()==='w'?p:100-p);hist[i]&&(hist[i].best=r[0].uci)}
-  const marks=hist.map((m,i)=>{const drop=m.color==='w'?W[i]-W[i+1]:W[i+1]-W[i];return drop>=30?'blun':drop>=20?'mist':drop>=10?'inacc':''});
-  let added=0;hist.forEach((m,i)=>{if((marks[i]==='mist'||marks[i]==='blun')&&m.best&&ST.puzzles.length<200){ST.puzzles.push({fen:fens[i],best:m.best,played:m.san,src:'game'});added++}});save();
-  const svg=document.getElementById('rvgraph');const Wd=svg.clientWidth||340,H=160;svg.setAttribute('viewBox',`0 0 ${Wd} ${H}`);const sx=i=>(i/(W.length-1||1))*Wd,sy=v=>H-(v/100)*H;
-  svg.innerHTML=`<path d="M0,${H} ${W.map((v,i)=>`L${sx(i)},${sy(v)}`).join(' ')} L${Wd},${H}Z" fill="#fff6e4" opacity=".85"/><line x1="0" x2="${Wd}" y1="${H/2}" y2="${H/2}" stroke="#d4a640" stroke-dasharray="4 4"/>${marks.map((k,i)=>k?`<circle cx="${sx(i+1)}" cy="${sy(W[i+1])}" r="5" fill="${k==='blun'?'#b3261e':k==='mist'?'#e07a1f':'#f2c230'}"/>`:'').join('')}`;
-  document.getElementById('rvmoves').innerHTML=hist.map((m,i)=>`<button class="${marks[i]}" data-i="${i}">${m.color==='w'?Math.ceil((i+1)/2)+'. ':''}${esc(m.san)}${marks[i]==='blun'?'??':marks[i]==='mist'?'?':marks[i]==='inacc'?'?!':''}</button>`).join('');
-  const cnt=k=>marks.filter(x=>x===k).length;st.textContent=`Done. ${bookUntil?`You followed known opening theory for ${Math.ceil(bookUntil/2)} moves (${ONAMES[hist.slice(0,bookUntil).map(m=>m.san).join(' ')]}). `:''}Inaccuracies ${cnt('inacc')}, mistakes ${cnt('mist')}, blunders ${cnt('blun')}. ${added} new puzzles saved. Tap a move to open it on the map.`;
-  document.getElementById('rvmoves').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;og=new Chess(fens[i]);setLM(null);osel=null;olast=null;drawMap();analysePos();document.getElementById('open').scrollIntoView({behavior:'smooth'})}};
-
-// --- learning profiles ---
-const PROF={adhd:['Short rounds: reviews stop after 6 moves, and every line ends with a reward.',{sound:true}],autism:['Calm mode: no chimes, no wiggling or pop-ups; the hint piece gets a steady green outline instead.',{sound:false,cls:'calm'}],dyslexia:['Easier reading is on: Lexend font with wider spacing.',{easy:true}],lowvision:['Big text and a high-contrast board are on.',{big:true,cls:'hc'}],motor:['Bigger buttons, and use Speak a move to play by voice.',{cls:'motor'}]};
-function applyProfile(p){document.body.classList.remove('p-adhd','calm','hc','motor');const n=document.getElementById('profNote');if(!p){n.textContent='';return}const [t,o]=PROF[p];n.textContent=t;document.body.classList.add('p-'+p);if(o.cls)document.body.classList.add(o.cls);
-  if('sound' in o){sndOn=o.sound;const b=document.getElementById('oSnd');b.textContent=sndOn?'Sound on':'Sound off';b.setAttribute('aria-pressed',sndOn)}
-  if(o.easy&&!document.body.classList.contains('easy'))document.getElementById('easy').click();if(o.big&&!document.body.classList.contains('big'))document.getElementById('big').click()}
-const prof=document.getElementById('profile');prof.value=LS.get('profile','');applyProfile(prof.value);prof.onchange=()=>{LS.set('profile',prof.value);applyProfile(prof.value)};
-
-// --- teacher codes ---
-document.getElementById('tcCopy').onclick=async e=>{const code='GDP1:'+btoa(unescape(encodeURIComponent(JSON.stringify({days:ST.days,learned:ST.learned,puzzles:ST.puzzles.slice(0,20),deck:{}}))));try{await navigator.clipboard.writeText(code);e.target.textContent='Copied'}catch(err){document.getElementById('tcIn').value=code;e.target.textContent='Code is in the box below — copy it'}setTimeout(()=>e.target.textContent='Copy my progress code',3000)};
-document.getElementById('tcAssign').onclick=()=>{const names=Object.keys(ST.deck);const out=document.getElementById('tcOut');if(!names.length){out.innerHTML='<p class="note">Your review deck is empty. Reach some named openings on the map first.</p>';return}document.getElementById('tcIn').value='GDA1:'+btoa(unescape(encodeURIComponent(JSON.stringify(Object.fromEntries(names.map(n=>[n,ST.deck[n].line]))))));out.innerHTML=`<p class="note">Assignment code for ${names.length} lines is in the box above. Send it to the learner.</p>`};
-document.getElementById('tcGo').onclick=()=>{const v=document.getElementById('tcIn').value.trim(),out=document.getElementById('tcOut');try{const j=JSON.parse(decodeURIComponent(escape(atob(v.slice(5)))));
-  if(v.startsWith('GDP1:')){renderReport({days:j.days||{},learned:j.learned||[],puzzles:j.puzzles||[]})}
-  else if(v.startsWith('GDA1:')){let n=0;for(const [k,l] of Object.entries(j)){if(Array.isArray(l)&&!ST.deck[k]){ST.deck[k]={line:l.map(String),box:0,due:today()};n++}}save();out.innerHTML=`<p class="note">${n} assigned lines added to your review deck and due today.</p>`}
-  else throw 0}catch(e){out.innerHTML='<p class="note">That code could not be read.</p>'}};
-
-// --- offline app ---
-if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname)){navigator.serviceWorker.register('sw.js').then(()=>{document.getElementById('pwaNote').textContent='Offline mode is ready on this device.'}).catch(()=>{})}else document.getElementById('pwaNote').textContent='Offline mode switches on when you open the published GitHub site.';
-renderReport();new ResizeObserver(()=>forecast()).observe(document.getElementById('fcgraph'));
-{const lb=document.getElementById('lconTop');const sync=()=>{const t=LS.get('ltok',null);lb.textContent=t?'Lichess connected':'Connect Lichess';lb.setAttribute('aria-pressed',!!t)};sync();lb.onclick=()=>{if(!LS.get('ltok',null))lichessLogin()};
- if(location.hash==='#connect-lichess'&&!LS.get('ltok',null))lichessLogin();setInterval(sync,3000)}
-
-// ===== Reader: recorded voices =====
-const RS='header h1, header .title p, .doors a, section h2, section .wrap > p:not(.oname):not(.oidea), .mapw .note, .card h3, .card p, .pts li, .flow div, .steps li, .chap';
-const VOX=[['heart','Heart'],['michael','Michael'],['emma','Emma'],['george','George']];
-const blocks=[...document.querySelectorAll(RS)];
-let vi=0;try{vi=+localStorage.getItem('gd-voice')||0}catch(e){}
-const au=new Audio();let cur=-1,playing=false;
-const vb=document.getElementById('vVoice'),rb=document.getElementById('vRead'),sb=document.getElementById('vStop');
-const setV=()=>{vb.textContent='Voice: '+VOX[vi][1]};setV();
-vb.onclick=()=>{vi=(vi+1)%VOX.length;setV();try{localStorage.setItem('gd-voice',vi)}catch(e){};if(playing)play(cur)};
-function mark(){blocks.forEach((b,i)=>b.classList.toggle('reading',i===cur&&cur>=0))}
-function play(i){if(i<0||i>=blocks.length){stop();return}cur=i;au.src=`audio/${VOX[vi][0]}/${i}.mp3`;au.play().then(()=>{playing=true;rb.textContent='Pause'}).catch(()=>{});mark();const r=blocks[i].getBoundingClientRect();if(r.top<70||r.bottom>innerHeight)blocks[i].scrollIntoView({block:'center',behavior:'smooth'})}
-function pause(){au.pause();playing=false;rb.textContent='Read aloud'}
-function stop(){au.pause();playing=false;cur=-1;rb.textContent='Read aloud';mark()}
-au.onended=()=>play(cur+1);
-rb.onclick=()=>{if(playing)pause();else if(cur>=0&&au.src){au.play().then(()=>{playing=true;rb.textContent='Pause'}).catch(()=>{})}else play(0)};
-sb.onclick=stop;
-blocks.forEach((b,i)=>{b.classList.add('rd');
-  b.addEventListener('dblclick',e=>{e.preventDefault();play(i)});
-  let lt=0;b.addEventListener('touchend',e=>{const t=Date.now();if(t-lt<320){e.preventDefault();play(i)}lt=t});
-  b.addEventListener('click',e=>{if(playing&&e.detail===1)setTimeout(()=>{if(playing&&Date.now()-0)pause()},280)})});
-}
-</script>
+</section>
+</main>
+<nav class="tabs" aria-label="Sections">
+<button data-tab="story" aria-current="page"><svg class="ic"><use href="#i-book"/></svg>Story</button>
+<button data-tab="open"><svg class="ic"><use href="#i-cannon"/></svg>Openings</button>
+<button data-tab="mid"><svg class="ic"><use href="#i-anvil"/></svg>Middle</button>
+<button data-tab="end"><svg class="ic"><use href="#i-crown"/></svg>Endgame</button>
+<button data-tab="play"><svg class="ic"><use href="#i-clock"/></svg>Play</button>
+</nav>
+<div class="sheet-bg" id="sbg"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sttl"><div class="grab" id="sgrab"><h2 id="sttl"></h2><button class="tbtn" id="sclose" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button></div><div class="sbody" id="sbody"></div></div>
+<div class="player panel" id="player" role="group" aria-label="Reading aloud"><span id="plabel"></span><button class="tbtn" id="pPrev" aria-label="Back one paragraph"><svg class="ic"><use href="#i-prev"/></svg></button><button class="tbtn" id="pPlay" aria-label="Pause"><svg class="ic"><use id="pIcon" href="#i-pause"/></svg></button><button class="tbtn" id="pNext" aria-label="Forward one paragraph"><svg class="ic"><use href="#i-next"/></svg></button><button class="tbtn" id="pStop" aria-label="Stop reading"><svg class="ic"><use href="#i-stop"/></svg></button></div>
+<div class="toast panel" id="toast" role="status"></div>
+<div class="sr" id="sr" aria-live="polite"></div>
+<script src="js/chess.js"></script>
+<script src="js/app.js?v=20261217-062914" defer></script>
 </body>
 </html>

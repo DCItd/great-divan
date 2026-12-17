@@ -1,7 +1,34 @@
 # The Great Divan
 
-An accessible chess academy: opening map with Stockfish 18 and real-player odds, spider tree of likely replies, memory scenes, spaced review, game review, puzzles from your own mistakes, learning profiles, voice moves, recorded read-aloud in four voices, and an offline home-screen app.
+A graphic-novel chess academy that runs in the browser: <https://dcitd.github.io/great-divan/>
 
-Live site: https://dcitd.github.io/great-divan/
+- **One board, five tabs**: Story, Openings (*Cannon Fever*, 101 lines), Middlegame (*The Forge*, 50 plans and patterns), Endgame (*The King's Walk*, 47 positions) and Play.
+- **Every lesson is a short story**: the table rumbles, the board turns, the pieces wake up and explain each move, then you play it yourself.
+- **A real engine** (Stockfish 18, running on your own device) rates every move, defends the endgames and plays at eight levels.
+- **Built for different learners**: four recorded voices, spoken moves, easier-reading and bigger-text switches, learning profiles, full keyboard control.
+- **Private**: progress is stored on your device only. No accounts, adverts or tracking.
 
-Credits: Stockfish (GPLv3, stockfish npm build by nmrugg), chess.js (BSD), opening names from lichess-org/chess-openings (CC0), real-player statistics from the Lichess opening explorer.
+## How it is built
+
+Plain HTML, CSS and JavaScript, no framework and no build step on the server. Everything here is static and served by GitHub Pages.
+
+| Path | What it is |
+|---|---|
+| `index.html`, `css/app.css`, `js/app.js` | The whole app |
+| `data/lessons.json` | The 198 lessons. Every line, plan and ending was checked with an engine before publishing |
+| `data/names.json` | Opening names |
+| `audio/` | Recorded narration and the spoken-move sound sprite, four voices |
+| `sf/` | The Stockfish engine (WebAssembly) |
+| `img/p/` | The pieces |
+| `sw.js`, `manifest.webmanifest` | Offline support and "Add to Home Screen" |
+
+## Credits and licences
+
+- **Stockfish 18** — GPL v3 — <https://stockfishchess.org> (WebAssembly build from the `stockfish` npm package by Nathan Rugg).
+- **chess.js** — BSD 2-Clause — Jeff Hlywa.
+- **cburnett pieces** — by Colin M.L. Burnett — GPL v2+ / CC BY-SA 3.0.
+- **Opening names** — the Lichess openings list — CC0. Real-player statistics come from the Lichess opening explorer when you connect a (free) Lichess account.
+- **Voices** — recorded with Kokoro (Apache 2.0).
+- **Fonts** — Bangers, Source Sans 3 and Lexend — SIL Open Font License.
+
+Because it includes Stockfish and the cburnett pieces, the site as a whole is offered under the GPL v3.
