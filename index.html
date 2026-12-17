@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chess academy blueprint</title>
+<meta name="claude:search" content="A blueprint and working prototype for an accessible chess-teaching website with a Stockfish opening map and spider tree of likely replies with four rooms: openings, middlegame, endgame and play, including a playable board against the computer or a friend. Opens with a spinning chessboard whose pieces fall onto a table with two chairs and a chess clock, then lays out each room, an interactive move-arrow demo with win percentages, memory techniques, the data plan and the build plan. Dark walnut-and-brass game-room look.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#1a120d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600&family=Lexend:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a120d;--wood:#3a2517;--ink:#f3eadb;--mute:#c9b9a0;--brass:#d4a640;--felt:#1f4a36;--g:#3ccf6e;--y:#f2c230;--r:#e2483d;--fs:17px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+body.easy{font-family:Lexend,system-ui,sans-serif;letter-spacing:.03em;word-spacing:.12em;line-height:1.85}
+body.big{--fs:21px}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.1;margin:0 0 .4em}
+h2{font-size:clamp(28px,4.5vw,44px)}h3{font-size:22px;color:var(--brass)}
+p{max-width:68ch}
+a{color:var(--brass)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:20;background:#120c08ee;backdrop-filter:blur(6px);border-bottom:1px solid #4a3322}
+.bar .wrap{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-block:8px}
+.bar b{font-family:Cinzel,serif;margin-right:auto;color:var(--brass)}
+.bar button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #6b4c30;background:#2a1b11;color:var(--ink)}
+.reading{outline:3px solid var(--brass);outline-offset:4px;border-radius:6px}
+.rd{cursor:text}
+.bar button[aria-pressed=true]{background:var(--brass);color:#1a120d;border-color:var(--brass)}
+</style>
+<div class="bar"><div class="wrap"><b>♞ The Great Divan</b><a href="#lab" style="color:var(--ink);margin-right:6px">The Lab</a>
+<button id="easy" aria-pressed="false">Easier reading</button>
+<button id="big" aria-pressed="false">Bigger text</button>
+<button id="vRead">Read aloud</button><button id="vVoice">Voice: Heart</button><button id="vStop">Stop</button>
+<button id="replay">Replay intro</button></div></div>
+
+<style>
+.hero{position:relative;height:min(80vh,720px);min-height:460px;overflow:hidden;background:radial-gradient(ellipse at 50% 28%,#6a4522 0%,#24170e 55%,#120c08 100%)}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.title{position:absolute;left:0;right:0;top:5%;text-align:center;padding:0 16px;opacity:0;transform:translateY(-10px);transition:opacity 1s,transform 1s}
+.title.show{opacity:1;transform:none}
+.title h1{font-size:clamp(30px,6vw,56px);color:var(--brass);text-shadow:0 3px 20px #000;margin:0}
+.title p{margin:4px auto 0;color:var(--mute);text-shadow:0 2px 8px #000}
+</style>
+<header class="hero" aria-label="Intro animation: a chessboard spins down onto a table with two chairs and a chess clock, then the pieces fall into place">
+<canvas id="cv" aria-hidden="true"></canvas>
+<div class="title" id="ttl"><h1>The Great Divan</h1><p>A chess academy built for every kind of mind — see it, hear it, feel it, remember it.</p></div>
+</header>
+
+<style>
+.doors{background:var(--wood);padding:28px 0;border-block:2px solid var(--brass)}
+.doors .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.doors a{display:block;text-decoration:none;color:var(--ink);background:#26180f;border:1px solid #6b4c30;border-radius:14px;padding:16px;min-height:44px}
+.doors a:hover{border-color:var(--brass)}
+.doors strong{font-family:Cinzel,serif;font-size:20px;color:var(--brass);display:block}
+.doors small{color:var(--mute)}
+</style>
+<nav class="doors" aria-label="The four rooms"><div class="wrap">
+<a href="#open"><small>Tab 1 · Openings</small><strong>Cannon Fever</strong>The war of the first ten moves</a>
+<a href="#mid"><small>Tab 2 · Middlegame</small><strong>The Forge</strong>Where endings are hammered out</a>
+<a href="#end"><small>Tab 3 · Endgame</small><strong>The King's Walk</strong>When the king becomes a fighter</a>
+<a href="#play"><small>Tab 4 · Play</small><strong>The Table</strong>Computer or human, fully polished</a>
+</div></nav>
+
+<style>
+section{padding:56px 0;border-bottom:1px solid #3a2718}
+.lead{font-size:1.12em;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.demo{position:relative;width:100%;max-width:480px;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);box-shadow:0 0 0 6px #241509,0 0 0 8px var(--brass);margin:8px}
+.demo div{display:grid;place-items:center;font-size:min(8vw,42px);line-height:1;user-select:none}
+.demo .l{background:#ecdcbc}.demo .d{background:#7b5233}
+.demo .w{color:#fff;text-shadow:0 0 2px #000,0 1px 2px #000}.demo .b{color:#140b06}
+.demo .hot{cursor:pointer;outline:2px dashed #ffffff55;outline-offset:-4px}
+.demo .hot:hover,.demo .hot:focus{outline:3px solid var(--brass)}
+#arrows{position:absolute;inset:0;pointer-events:none}
+.key{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:15px;margin:14px 0}
+.key span::before{content:"";display:inline-block;width:22px;height:8px;border-radius:4px;margin-right:6px;vertical-align:middle;background:var(--c)}
+#moves{list-style:none;padding:0;margin:0}
+#moves li{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;margin-bottom:6px;background:#26180f}
+#moves b{min-width:4.5em}
+#moves .pct{margin-left:auto;font-weight:600}
+.note{font-size:14px;color:var(--mute)}
+ul.pts{padding-left:1.1em}ul.pts li{margin-bottom:6px}
+</style>
+<style>
+.mapw{display:grid;grid-template-columns:minmax(0,540px) minmax(0,1fr);gap:28px;align-items:start;margin-top:18px}
+@media(max-width:860px){.mapw{grid-template-columns:minmax(0,1fr)}}
+.mb{position:relative;width:100%;aspect-ratio:1;box-shadow:0 0 0 6px #241509,0 0 0 8px var(--brass)}
+#mb{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);width:100%;height:100%}
+#mb button{border:0;padding:0;display:grid;place-items:center;font-size:min(9vw,46px);line-height:1;position:relative;font-family:"Segoe UI Symbol","DejaVu Sans",serif}
+#mb .l{background:#ecdcbc}#mb .d{background:#7b5233}
+#mb .wp{color:#fff;text-shadow:0 0 2px #000,0 1px 2px #000}#mb .bp{color:#140b06}
+#mb .sel{box-shadow:inset 0 0 0 4px var(--brass)}
+#mb .last{box-shadow:inset 0 0 0 200px #f2c23050}
+#mb .shake span{display:inline-block;animation:shake .5s ease-in-out infinite;filter:drop-shadow(0 0 6px #3ccf6e)}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg) translateY(-2px)}75%{transform:rotate(14deg) translateY(-2px)}}
+#mar{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.oname{font-family:Cinzel,serif;font-size:24px;color:var(--brass);margin:0}
+.oidea{margin:4px 0 12px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.badges span{font-size:14px;padding:4px 10px;border-radius:14px;background:#26180f;border:1px solid #4a3322}
+.badges .ok{border-color:var(--g);color:#bff3cf}
+#mlist{list-style:none;padding:0;margin:0}
+#mlist li{position:relative;overflow:hidden}
+#mlist .bar2{position:absolute;inset:0 auto 0 0;width:0;opacity:.28;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+#mlist li>*:not(.bar2){position:relative}
+.prog{height:14px;border-radius:7px;background:#26180f;overflow:hidden;margin:4px 0 12px;border:1px solid #4a3322}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3ccf6e,#f2c230);transition:width .8s}
+.evrow{display:flex;gap:10px}.evrow .mb{flex:1}
+.evbar{position:relative;width:22px;flex:none;background:#1b100a;border:2px solid var(--brass);border-radius:4px;overflow:hidden}
+.evbar i{position:absolute;left:0;right:0;bottom:0;height:50%;background:#fff6e4;transition:height .8s cubic-bezier(.2,.8,.2,1)}
+.evbar span{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%) rotate(-90deg);font-size:11px;font-weight:700;color:#c00;text-align:center;mix-blend-mode:difference}
+.sfst{font-size:14px;color:var(--mute);margin:0 0 8px}
+.arw{animation:grow .5s ease-out both}@keyframes grow{from{opacity:0}to{opacity:.88}}
+.spider{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:16px;align-items:center;background:#120c08;border:1px solid #4a3322;border-radius:14px;padding:16px}
+@media(max-width:700px){.spider{grid-template-columns:minmax(0,1fr)}}
+.scols{display:grid;gap:12px}
+.sbr{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:10px;align-items:center;padding-left:14px;border-left:3px solid #6b4c30;animation:pop .5s both}
+@media(max-width:520px){.sbr{grid-template-columns:minmax(0,1fr)}}
+.sreps{display:grid;gap:6px;padding-left:12px;border-left:2px dashed #6b4c30}
+.srep{animation:pop .45s both}
+.sn{position:relative;overflow:hidden;width:100%;min-height:44px;text-align:left;padding:8px 10px;border-radius:10px;border:2px solid var(--c);background:#26180f;color:var(--ink);display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+.sn:hover{transform:translateX(3px)}
+.sn b{font-size:18px}.sn .pp{margin-left:auto;font-weight:700;color:var(--c)}
+.sn small{flex-basis:100%;font-size:12px;color:var(--mute)}
+.sn i{position:absolute;left:0;bottom:0;height:4px;background:var(--c)}
+.sn.s0{border-width:3px}
+.scene{display:none;padding:14px 16px;border-radius:12px;background:linear-gradient(135deg,#3a2517,#1f4a36);border:2px solid var(--brass);margin:0 0 14px;animation:pop .6s cubic-bezier(.2,1.4,.4,1)}
+.scene.on{display:block}.scene b{display:block;font-family:Cinzel,serif;color:var(--brass);font-size:20px}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+#mb .land span{animation:land .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes land{from{transform:translateY(-30px) scale(1.25)}to{transform:none}}
+#mlist li{display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:8px;margin-bottom:5px;background:#26180f}
+#mlist .pct{margin-left:auto;font-weight:600}
+#mlist em{font-size:13px;color:var(--mute);font-style:normal}
+</style>
+<section id="open"><div class="wrap">
+<h2>Tab 1 · Cannon Fever — the Opening Map</h2>
+<p class="lead">A real chess engine, Stockfish 18 (the same engine Lichess uses), is thinking on this board. Move pieces for both sides. Hover over a piece, or tap it on a phone, to see every move it can make with the engine's odds. Below the board, the spider map shows your best choices and the replies the other player is most likely to make.</p>
+<div class="mapw">
+<div>
+<div class="evrow"><div class="evbar" aria-hidden="true"><i id="evw"></i><span id="evt">0.0</span></div>
+<div class="mb"><div id="mb" role="grid" aria-label="Opening map board. Move either side."></div><svg id="mar" viewBox="0 0 800 800" aria-hidden="true"></svg></div></div>
+<div class="key"><span style="--c:var(--g)">Best move</span><span style="--c:var(--y)">Playable — darker is stronger</span><span style="--c:var(--r)">Weak — darker is worse</span></div>
+<div class="ctl"><button id="oUndo">Undo</button><button id="oReset">Start over</button><button id="oHint">Show me the best piece</button><button id="oFlip">Flip board</button><button id="oSnd" aria-pressed="true">Sound on</button><button id="oXray" aria-pressed="false">X-ray</button><button id="oSong">Play line as a song</button><button id="oMic">Speak a move</button><button id="oTilt" aria-pressed="false">Tilt with phone</button><button id="oPlay">Play from here</button></div>
+</div>
+<div>
+<div class="mode" id="omode" aria-live="assertive"></div>
+<p class="oname" id="oname">Starting position</p>
+<p class="oidea" id="oidea">White moves first. Try 1.e4 or 1.d4 to grab the centre.</p>
+<div aria-hidden="true" class="pnote" id="progl" style="font-size:14px;color:var(--mute)">Opening journey: move 0 of 10</div><div class="prog" aria-hidden="true"><i id="progb"></i></div>
+<div class="scene" id="scene" aria-live="polite"></div>
+<div class="badges" id="obadge"></div>
+<p class="sfst" id="sfst">Engine starting…</p>
+<label class="sfst" for="hlvl">Real players to compare with: </label><select id="hlvl" style="min-height:40px;background:#120c08;color:var(--ink);border:1px solid #6b4c30;border-radius:8px;font-size:15px"><option value="beginner">Beginners (1000–1200)</option><option value="club">Club players (1400–1600)</option><option value="strong">Strong players (1800–2000)</option></select>
+<div id="trapBox" aria-live="polite"></div>
+<h3 id="mhead">Best moves now</h3>
+<ul id="mlist" aria-live="polite"><li>The engine's top choices appear here.</li></ul>
+</div>
+</div>
+<h3 style="margin-top:28px">Spider map — if you play this, they will likely answer that</h3>
+<div class="spider" id="spider" aria-live="polite"><p class="sfst">The map grows after the engine's first look.</p></div>
+<p class="note">Percentages are win chances for the side making the move, worked out from Stockfish's evaluation with the same formula Lichess uses. Tap any move in the spider map to play it. In the full build, a second number shows how often real players chose each reply, taken from the free Lichess game database through BQML.</p>
+<h3 style="margin-top:28px">How the map teaches</h3>
+<ul class="pts">
+<li><b>Ideas before moves.</b> Every named opening shows its one-sentence plan, so you know why a move is played, not just what it is.</li>
+<li><b>The three opening rules stay visible.</b> Control the centre, develop knights and bishops, castle. The badges light up as each side does them.</li>
+<li><b>Try first, then a hint.</b> You explore, and the wiggling piece only appears after a couple of tries. Discovering the answer sticks better than being told it.</li>
+<li><b>Small chunks, spaced review.</b> Lines are learned three or four moves at a time and come back for review days later, just before they'd be forgotten.</li>
+<li><b>Families.</b> The 101 openings are grouped into about a dozen families (Open games, Sicilian, French, Caro-Kann, Queen's Gambit, Indian defences, flank openings), so one idea covers many lines.</li>
+</ul>
+</div></section>
+
+
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:20px}
+.card{background:#26180f;border:1px solid #4a3322;border-radius:14px;padding:18px}
+.card h3{font-size:19px}
+.card p{margin:0}
+</style>
+<section id="mid"><div class="wrap">
+<h2>Tab 2 · The Forge</h2>
+<p class="lead">The middlegame is where you shape the ending you want. 50 classic middlegame plans, each taught as a short animated "story" you can replay, slow down, and hear.</p>
+<div class="cards">
+<div class="card"><h3>Pawn skeletons</h3><p>Pieces fade out and only the pawn shape stays lit — the Carlsbad, Isolated Queen's Pawn, Hedgehog, Maroczy bind. Each skeleton has its own name, colour and sound.</p></div>
+<div class="card"><h3>Ghost moves</h3><p>Translucent pieces glide to their ideal squares, then the real pieces follow. Seeing the destination first is how strong players think.</p></div>
+<div class="card"><h3>The trade machine</h3><p>Before any exchange, a scale tips toward the ending it leads to — "trade queens here and this becomes a winning rook ending."</p></div>
+<div class="card"><h3>Plan stories</h3><p>Each plan is a three-beat story (set up · squeeze · break) with a picture and a one-line rhyme, so it is remembered as a scene, not a move list.</p></div>
+</div>
+</div></section>
+
+<section id="end"><div class="wrap">
+<h2>Tab 3 · The King's Walk</h2>
+<p class="lead">50 essential endings, from the basic checkmates to Lucena and Philidor. The king steps out of hiding and becomes the strongest piece on the board.</p>
+<div class="cards">
+<div class="card"><h3>Build the bridge</h3><p>The Lucena position animates as a rook literally laying a bridge for the king to cross.</p><div class="ctl" style="margin-top:8px"><button data-fen="1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1">Practise vs Stockfish</button></div></div>
+<div class="card"><h3>The square rule</h3><p>A glowing square grows from a passed pawn — if the king can step inside, it catches the pawn. Felt as a game of tag.</p><div class="ctl" style="margin-top:8px"><button data-fen="8/8/8/8/p7/8/8/4K3 w - - 0 1">Practise vs Stockfish</button></div></div>
+<div class="card"><h3>Opposition dance</h3><p>Two kings face off with a soft drum beat; whoever has to move first loses ground. Rhythm makes it stick.</p><div class="ctl" style="margin-top:8px"><button data-fen="4k3/8/4K3/4P3/8/8/8/8 w - - 0 1">Practise vs Stockfish</button></div></div>
+<div class="card"><h3>Drill ladder</h3><p>Each ending is practised against the computer until you win it three times in a row, then it returns days later to keep it fresh.</p><div class="ctl" style="margin-top:8px"><button data-fen="8/8/8/4k3/8/8/8/3QK3 w - - 0 1">Queen checkmate drill</button></div></div>
+</div>
+</div></section>
+
+<style>
+.pwrap{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:28px;align-items:start;margin-top:20px}
+@media(max-width:820px){.pwrap{grid-template-columns:minmax(0,1fr)}}
+#pb{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);width:100%;aspect-ratio:1;box-shadow:0 0 0 6px #241509,0 0 0 8px var(--brass)}
+#pb button{border:0;padding:0;display:grid;place-items:center;font-size:min(9vw,46px);line-height:1;position:relative;font-family:"Segoe UI Symbol","DejaVu Sans",serif}
+#pb .l{background:#ecdcbc}#pb .d{background:#7b5233}
+#pb .wp{color:#fff;text-shadow:0 0 2px #000,0 1px 2px #000}#pb .bp{color:#140b06}
+#pb .sel{box-shadow:inset 0 0 0 4px var(--brass)}
+#pb .last{box-shadow:inset 0 0 0 200px #f2c23055}
+#pb .tgt::after{content:"";position:absolute;width:28%;height:28%;border-radius:50%;background:#1f4a36cc}
+#pb .cap::after{content:"";position:absolute;inset:6%;border-radius:50%;border:5px solid #1f4a36cc}
+#pb .chk{background:radial-gradient(#e2483d,#e2483d00 75%)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.ctl button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #6b4c30;background:#2a1b11;color:var(--ink)}
+.ctl button[aria-pressed=true]{background:var(--brass);color:#1a120d}
+#pst{font-size:1.15em;font-weight:600;color:var(--brass);min-height:1.6em}
+#plog{max-height:220px;overflow:auto;background:#26180f;border-radius:10px;padding:10px 14px;font-size:15px}
+</style>
+<section id="play"><div class="wrap">
+<h2>Tab 4 · The Table</h2>
+<p class="lead">Play now — against the computer or a friend on the same screen. Click or tap a piece, then a green dot. Keyboard works too (Tab to a square, Enter to pick).</p>
+<div class="pwrap">
+<div id="pb" role="grid" aria-label="Playable chessboard"></div>
+<div>
+<div class="ctl"><button id="mC" aria-pressed="true">Vs computer</button><button id="mH" aria-pressed="false">Vs friend</button><button id="pNew">New game</button><button id="pUndo">Undo</button><button id="pFlip">Flip board</button><button id="pLvl">Level: Easy</button></div>
+<div id="pst" aria-live="polite">White to move</div>
+<p class="note">The computer is Stockfish 18. Easy makes mistakes on purpose; Strong is far stronger than any human.</p>
+<div id="plog" aria-label="Moves"></div>
+</div>
+</div>
+</div></section>
+
+<style>
+.ada{background:var(--felt)}
+.ada .card{background:#173a2a;border-color:#2e6a4f}
+</style>
+<section class="ada"><div class="wrap">
+<h2>Built for every mind and body</h2>
+<p class="lead">Accessibility is the foundation, not an add-on — the site is planned to WCAG 2.2 AA.</p>
+<div class="cards">
+<div class="card"><h3>Hear the board</h3><p>Every move spoken in a recorded human voice (the same four voices as your other pages), plus a distinct instrument for each piece so the board can be followed by ear.</p></div>
+<div class="card"><h3>Play without a mouse</h3><p>Full keyboard play, screen-reader move announcements, and voice-friendly commands like "knight to f3".</p></div>
+<div class="card"><h3>Calm by default</h3><p>Easier reading, bigger text, high-contrast and colour-blind palettes (arrows also carry shape and % text, never colour alone), and a "still mode" that turns off all motion.</p></div>
+<div class="card"><h3>Memory palace</h3><p>Each opening family lives in one room of the Great Divan — the Sicilian by the fireplace, the French at the window. Walking the room recalls the moves.</p></div>
+<div class="card"><h3>Small chunks</h3><p>One idea per screen, three moves at a time, then a quick win. Spaced review brings each line back just before it would be forgotten.</p></div>
+<div class="card"><h3>Learn by doing</h3><p>Errorless first runs (the right move glows), then guided, then on your own — proven for ADHD, autism and learning-disability teaching.</p></div>
+</div>
+</div></section>
+
+<style>
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin:22px 0}
+.flow div{background:#26180f;border-left:4px solid var(--brass);padding:12px;border-radius:8px}
+.flow b{display:block;color:var(--brass)}
+</style>
+<section id="data"><div class="wrap">
+<h2>Where the percentages come from</h2>
+<p class="lead">Your Auto-Tradier cloud setup does the forecasting, so the arrows show real odds, not guesses.</p>
+<div class="flow">
+<div><b>1 · Games</b>Free public database of hundreds of millions of rated games, plus master games.</div>
+<div><b>2 · BigQuery</b>Loaded into the same Google Cloud project and service account Auto-Tradier uses.</div>
+<div><b>3 · BQML</b>A model scores each move: win / draw / loss, adjusted by player rating.</div>
+<div><b>4 · Engine check</b>The in-browser engine confirms the move isn't a blunder.</div>
+<div><b>5 · Arrows</b>Results exported nightly to the site — no live server needed.</div>
+</div>
+<p class="note">Honest limit: game statistics and a model trained on them give a real "how often this wins" number. They are a forecast of results, not a guarantee — the site will say so beside every percentage.</p>
+</div></section>
+
+<style>
+.books{columns:2 280px;gap:28px;padding-left:1.1em}
+.books li{break-inside:avoid;margin-bottom:6px}
+</style>
+<section id="research"><div class="wrap">
+<h2>Research plan</h2>
+<p>During the build, 100+ chess books are surveyed for the openings tree, the 50 middlegame plans and the 50 endings, alongside research on teaching chess to people with disabilities and memory methods for neurodivergent learners. A starting shelf:</p>
+<ol class="books">
+<li>Chess Fundamentals — Capablanca</li><li>My System — Nimzowitsch</li><li>Logical Chess: Move by Move — Chernev</li><li>Modern Chess Openings — De Firmian</li><li>Fundamental Chess Openings — van der Sterren</li><li>Pawn Structure Chess — Soltis</li><li>Chess Structures — Rios</li><li>How to Reassess Your Chess — Silman</li><li>The Amateur's Mind — Silman</li><li>Simple Chess — Stean</li><li>Think Like a Grandmaster — Kotov</li><li>The Art of Attack in Chess — Vukovic</li><li>Zurich 1953 — Bronstein</li><li>Silman's Complete Endgame Course — Silman</li><li>Dvoretsky's Endgame Manual — Dvoretsky</li><li>100 Endgames You Must Know — de la Villa</li><li>Fundamental Chess Endings — Müller &amp; Lamprecht</li><li>Basic Chess Endings — Fine</li><li>The Woodpecker Method — Smith &amp; Tikkanen</li><li>Bobby Fischer Teaches Chess — Fischer</li>
+</ol>
+</div></section>
+
+<style>
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding:10px 0 10px 52px;border-bottom:1px solid #3a2718}
+.steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:36px;height:36px;border-radius:50%;background:var(--brass);color:#1a120d;display:grid;place-items:center;font-weight:700}
+footer{padding:28px 0;color:var(--mute);font-size:14px;text-align:center}
+</style>
+<section id="build"><div class="wrap">
+<h2>Build plan</h2>
+<ol class="steps">
+<li><b>Repo on your GitHub</b> — one repository, published free with GitHub Pages so it has a public web address.</li>
+<li><b>The intro scene</b> — spinning board, falling pieces, table, chairs and clock, in full 3D.</li>
+<li><b>The Table (play tab)</b> first — the board, engine and accessibility controls everything else reuses.</li>
+<li><b>Cannon Fever</b> — the opening tree, hover arrows and the Great Divan memory rooms.</li>
+<li><b>Data pipeline</b> — games into BigQuery, BQML forecast, nightly export of the arrow percentages.</li>
+<li><b>The Forge and The King's Walk</b> — 50 plans and 50 endings with their animations and sounds.</li>
+<li><b>Voices and sound</b> — recorded narration for every lesson; piece instruments.</li>
+<li><b>Accessibility test</b> — keyboard-only, screen reader, colour-blind and reduced-motion passes.</li>
+</ol>
+</div></section>
+<section id="plan2"><div class="wrap">
+<h2>Outline update: the branching tree, memory, and 4D</h2>
+<p class="lead">Your questions from tonight, answered as part of the plan. Nothing is built on GitHub until you approve this outline.</p>
+<div class="cards">
+<div class="card"><h3>Yes, it branches like a game tree</h3><p>Every move is a fork in the road. If White plays e4 and Black answers c5, the map opens the Sicilian branch; answer e5 instead and it opens the Open Game branch. You see the strong branches in green, playable ones in yellow and traps in red, ten moves deep.</p></div>
+<div class="card"><h3>How the 101 openings are used</h3><p>The 101 classic openings are the named branches of one big tree. They are grouped into about a dozen families, each family taught as one idea, and each opening is learned for its first ten moves, three or four moves at a time.</p></div>
+<div class="card"><h3>The engine, the same one Lichess uses</h3><p>Lichess is fully open source and runs Stockfish, the strongest free chess engine, inside the browser using WebAssembly. Our site will use the same free Stockfish build, so play and hints run on the phone with no server.</p></div>
+<div class="card"><h3>Real percentages</h3><p>Lichess publishes its whole game database for free and runs a public opening explorer covering master games and rated online games. Those games go into BigQuery, BQML learns the win odds for each move, and the arrows show the result.</p></div>
+</div>
+<h3 style="margin-top:28px">Ten ways to memorise the first ten moves</h3>
+<ol class="steps">
+<li><b>Name every branch.</b> A line with a name, like the Fried Liver, is remembered far better than a list of moves.</li>
+<li><b>One idea per opening.</b> Learn the plan in one sentence first; the moves then make sense and follow from it.</li>
+<li><b>Memory palace.</b> Each opening family has its own spot in the Great Divan room. Walk the room in your mind to recall the lines.</li>
+<li><b>Colour coding.</b> Green, yellow and red branches stay the same every time, so the eye learns the good path.</li>
+<li><b>Sound for every piece.</b> Each piece has its own instrument, so a line becomes a short tune you can hum back.</li>
+<li><b>Three or four moves at a time.</b> Small chunks, mastered before the next chunk is added.</li>
+<li><b>Try first, then hint.</b> You guess the move, and the wiggling piece only helps after a couple of tries.</li>
+<li><b>Spaced review.</b> Lines come back after one day, three days, a week and a month, just before you would forget them.</li>
+<li><b>Play it right away.</b> Each new line is tried in a quick game against the computer, which starts with that opening.</li>
+<li><b>Short story cards.</b> Each opening has a three-beat picture story with a one-line rhyme, the way people with ADHD or dyslexia remember best.</li>
+</ol>
+<h3 style="margin-top:28px">Going "4D": sound and movement</h3>
+<ul class="pts">
+<li><b>3D board and pieces.</b> Polished, lit pieces you can spin, with a still mode for anyone who finds motion hard.</li>
+<li><b>Sound.</b> Wood-on-wood when a piece lands, a soft chime for a good move, a low note for a weak one, and spoken move names in your recorded voices.</li>
+<li><b>Tilt the phone.</b> Tilting the phone turns the 3D board as if you were walking around the table.</li>
+<li><b>Feel it.</b> A buzz on each move and a stronger pulse for check, on phones that support it.</li>
+<li><b>Honest limit.</b> Tilt and buzz need the page to run as its own website on GitHub Pages; the Claude preview blocks motion sensors, and iPhones don't allow web pages to buzz.</li>
+</ul>
+</div></section>
+<section id="vision"><div class="wrap">
+<h2>The fifteen add-ons</h2>
+<p class="lead">Fourteen of the fifteen are built and working: on the Opening Map, in the Play tab and in the Lab below. Reading a photo of a real board is the one still to come.</p>
+<div class="cards">
+<div class="card"><h3>1. The human mirror</h3><p>Stockfish shows the best move, but people don't always play it. The spider map adds how often real Lichess players at your level choose each reply, from the free Lichess game database, plus any popular reply the engine missed. Choose beginners, club players or strong players.</p></div>
+<div class="card"><h3>2. Trap finder</h3><p>Some lines score far better in real games than the engine says they should, because humans keep falling for them. Those are marked as traps worth learning, and as danger zones to watch for.</p></div>
+<div class="card"><h3>3. Daily report, your style</h3><p>A morning card like your Auto-Tradier reports: animated bars for lines learned, lines due for review, accuracy, streak, and one "opening of the day" with its memory scene.</p></div>
+<div class="card"><h3>4. Rating forecast</h3><p>Your daily accuracy is charted with a 14-day forecast line and a shaded band showing how certain it is, so you can see whether practice is paying off. It runs on your device; a BQML version can follow once it's linked to your Google Cloud.</p></div>
+<div class="card"><h3>5. Opening songs</h3><p>Each opening becomes a short tune, one instrument per piece and pitch by square. Ten moves of the Italian Game sound different from ten moves of the French, so you can remember a line by ear.</p></div>
+<div class="card"><h3>6. Feel the board</h3><p>On phones that allow it, each piece has its own buzz pattern and check has a strong pulse. Together with spoken moves, a player who can't see the board can follow the game by touch and sound.</p></div>
+<div class="card"><h3>7. Speak your move</h3><p>Say "knight f3" and the move is made, which helps players who can't use a mouse or touch screen. It works on the GitHub site, where the microphone is allowed.</p></div>
+<div class="card"><h3>8. Learning profiles</h3><p>One tap sets the site up for ADHD (short rounds, quick rewards), autism (no surprise sounds, the same layout every time), dyslexia (easier font and colours), low vision (huge board, high contrast) or limited movement (switch control).</p></div>
+<div class="card"><h3>9. Story chapters</h3><p>Each opening family is a chapter set in the 1840s Great Divan, with the real players who met there. The memory scenes join into one story you can retell.</p></div>
+<div class="card"><h3>10. Review your real games</h3><p>Paste a game from Lichess or Chess.com and the site shows where you left your opening, what the spider map would have suggested, and makes the mistake a drill.</p></div>
+<div class="card"><h3>11. Puzzles from your mistakes</h3><p>Every mistake you make becomes a puzzle that comes back days later, so you practise your own weak spots instead of random puzzles.</p></div>
+<div class="card"><h3>12. X-ray view</h3><p>One button fades the pieces and shows only the pawn skeleton, the squares each side controls as a heat map, and the weak squares glowing red.</p></div>
+<div class="card"><h3>13. Point your camera at a real board</h3><p>Not built yet. For now you can paste a position code or keep a photo of your board beside the map while you set it up. Reading the photo automatically comes later.</p></div>
+<div class="card"><h3>14. Teacher and helper mode</h3><p>A coach, teacher or helper can follow a learner's progress, assign lines, and see which memory methods are working for them, without anyone's personal details leaving the device.</p></div>
+<div class="card"><h3>15. Home-screen app that works offline</h3><p>Add it to the iPhone home screen and it opens like an app. The engine runs on the phone, so drills and play keep working on a plane or with no signal.</p></div>
+</div>
+</div></section>
+<style>
+.lab{background:#160f0a}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px;margin-top:20px}
+.panel{background:#26180f;border:1px solid #4a3322;border-radius:16px;padding:18px}
+.panel h3{margin-bottom:8px}
+.rbar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.5em;gap:8px;align-items:center;margin:8px 0;font-size:15px}
+.rbar .t{height:16px;border-radius:8px;background:#120c08;overflow:hidden}
+.rbar .t i{display:block;height:100%;width:0;border-radius:8px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.rbar b{text-align:right}
+.big{font-family:Cinzel,serif;font-size:40px;color:var(--brass);line-height:1}
+.lab textarea,.lab input[type=text],.lab select{width:100%;font-size:16px;font-family:inherit;background:#120c08;color:var(--ink);border:1px solid #6b4c30;border-radius:10px;padding:10px;min-height:44px}
+.lab textarea{min-height:110px}
+#rvgraph,#fcgraph{width:100%;height:160px;display:block;background:#120c08;border-radius:10px;margin:10px 0}
+#rvmoves{display:flex;flex-wrap:wrap;gap:4px;font-size:15px}
+#rvmoves button{border:0;border-radius:6px;padding:4px 7px;min-height:32px;background:#3a2517;color:var(--ink)}
+#rvmoves .inacc{background:#8a6d14}#rvmoves .mist{background:#a5461d}#rvmoves .blun{background:#b3261e}
+.chap{border-left:4px solid var(--brass);padding:4px 0 4px 14px;margin:12px 0}
+.chap b{font-family:Cinzel,serif;color:var(--brass)}
+body.hc #mb .l{background:#fff}body.hc #mb .d{background:#3b6ea5}body.hc #pb .l{background:#fff}body.hc #pb .d{background:#3b6ea5}
+body.calm .shake span{animation:none!important;outline:4px solid #3ccf6e;outline-offset:-4px}body.calm .scene,body.calm .sbr,body.calm .srep{animation:none!important}
+body.motor button{min-height:56px!important}
+#mb.xray button:not([data-pawn]) span{opacity:.18}
+.hum{color:#9fd3ff!important}
+.trap{padding:8px 10px;border-radius:8px;background:#120c08;margin:6px 0;font-size:15px}
+.trap b{color:var(--brass)}
+#photo{max-width:100%;border-radius:10px;display:none;margin-top:8px}
+.mode{display:none;padding:10px 14px;border-radius:10px;background:#1f4a36;border:2px solid #3ccf6e;margin-bottom:10px;font-weight:600}
+.mode.on{display:block}
+.mb.tilt{transition:transform .15s}
+</style>
+<section class="lab" id="lab"><div class="wrap">
+<h2>The Lab — your progress and tools</h2>
+<p class="lead">Your daily report, review deck, game review, puzzles, learning profile and teacher codes. Everything is saved on this device only.</p>
+<div class="lgrid">
+
+<div class="panel" id="report">
+<h3>Daily report</h3>
+<div style="display:flex;gap:18px;align-items:end;flex-wrap:wrap"><div><div class="big" id="rpStreak">0</div><small>day streak</small></div><div><div class="big" id="rpDue">0</div><small>lines due today</small></div><div><div class="big" id="rpAcc">–</div><small>accuracy today</small></div></div>
+<div id="rpBars"></div>
+<p style="margin:10px 0 4px"><b>Opening of the day:</b> <span id="rpOod"></span></p>
+<p class="note" id="rpOodScene"></p>
+<div class="ctl"><button id="rvStart">Review due lines</button><button id="ododPlay">Learn the opening of the day</button></div>
+</div>
+
+<div class="panel">
+<h3>Progress forecast</h3>
+<p class="note">Your daily accuracy on the map and in reviews, with a straight-line forecast for the next 14 days and a shaded band showing how sure it is. Practise on a few days to see a trend.</p>
+<svg id="fcgraph" aria-label="Accuracy forecast chart"></svg>
+<p id="fcText" class="note"></p>
+</div>
+
+<div class="panel">
+<h3>Learning profile</h3>
+<p class="note">One tap sets up the site for how you learn best.</p>
+<select id="profile" aria-label="Learning profile">
+<option value="">Standard</option>
+<option value="adhd">ADHD: short rounds, quick rewards</option>
+<option value="autism">Autism: calm, no surprise sounds</option>
+<option value="dyslexia">Dyslexia: easier reading</option>
+<option value="lowvision">Low vision: big, high contrast</option>
+<option value="motor">Limited movement: big buttons, voice moves</option>
+</select>
+<p class="note" id="profNote"></p>
+</div>
+
+<div class="panel">
+<h3>Review a real game</h3>
+<p class="note">Paste a game (PGN) from Lichess or Chess.com. Stockfish checks every move, draws the advantage graph, marks inaccuracies, mistakes and blunders the way Lichess does, and turns your mistakes into puzzles.</p>
+<textarea id="rvPgn" aria-label="Game PGN">1. e4 e5 2. Nf3 Nc6 3. Bc4 Nd4 4. Nxe5 Qg5 5. Nxf7 Qxg2 6. Rf1 Qxe4+ 7. Be2 Nf3#</textarea>
+<div class="ctl" style="margin-top:8px"><button id="rvGo">Analyse game</button></div>
+<p class="note">Sample game: the Blackburne Shilling Gambit trap.</p>
+<p id="rvStatus" class="sfst"></p>
+<svg id="rvgraph" aria-label="Advantage graph"></svg>
+<div id="rvmoves"></div>
+</div>
+
+<div class="panel">
+<h3>Puzzles from your mistakes</h3>
+<p class="note">Every mistake on the map or in a reviewed game is saved here. Find the better move.</p>
+<div class="big" id="pzCount">0</div><small>puzzles saved</small>
+<div class="ctl" style="margin-top:10px"><button id="pzGo">Start a puzzle</button><button id="pzClear">Clear puzzles</button></div>
+</div>
+
+<div class="panel">
+<h3>Set up any position</h3>
+<p class="note">Paste a position code (FEN) to study it on the map. You can also add a photo of a real board to keep beside the map while you set it up. Reading the photo automatically is not built yet.</p>
+<input type="text" id="fenIn" aria-label="Position code (FEN)" placeholder="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1">
+<div class="ctl" style="margin-top:8px"><button id="fenGo">Load on the map</button><label class="ctl"><input type="file" id="photoIn" accept="image/*" style="max-width:100%"></label></div>
+<img id="photo" alt="Your photo of a real board">
+</div>
+
+<div class="panel">
+<h3>Teacher and helper codes</h3>
+<p class="note">Copy your progress code and send it to a coach, or paste a code from a coach to get assigned lines. Only the code you copy ever leaves the device.</p>
+<div class="ctl"><button id="tcCopy">Copy my progress code</button></div>
+<textarea id="tcIn" aria-label="Paste a code" placeholder="Paste a progress code or an assignment code"></textarea>
+<div class="ctl" style="margin-top:8px"><button id="tcGo">Open code</button><button id="tcAssign">Make an assignment from my review deck</button></div>
+<div id="tcOut"></div>
+</div>
+
+<div class="panel">
+<h3>Put it on your phone</h3>
+<p>On iPhone, open the site in Safari, tap Share, then Add to Home Screen. It opens like an app, and because the engine runs on the phone, the map, play and drills keep working with no signal.</p>
+<p class="note" id="pwaNote"></p>
+</div>
+</div>
+
+<h3 style="margin-top:34px">Story chapters: the Great Divan, 1840s London</h3>
+<div class="chap"><b>Chapter 1: The cigar divan on the Strand.</b> A smoky room off the Strand where gentlemen paid a shilling for coffee, a cigar and a game. Here you learn the King's Pawn: the door to the room swings open at e4.</div>
+<div class="chap"><b>Chapter 2: The gate of f7.</b> Romantic players aimed every piece at f7, the weakest square beside the king. The Italian Game is that story: a cannon rolls to c4 and aims at the gate.</div>
+<div class="chap"><b>Chapter 3: The Spanish torture.</b> A visitor brings an old Spanish idea, the Ruy Lopez: lean on the knight that guards the gate, then squeeze, slowly, for hours.</div>
+<div class="chap"><b>Chapter 4: The sidewinder.</b> A new kind of player refuses to meet e4 head-on. The Sicilian strikes from the side with c5, and the room is never quiet again.</div>
+<div class="chap"><b>Chapter 5: The queen's bargain.</b> Across the room, the closed games: the Queen's Gambit offers a pawn on c4 as bait, and the defenders build walls on d5.</div>
+<div class="chap"><b>Chapter 6: The Immortal Game.</b> In 1851 London, Adolf Anderssen gave away both rooks and his queen and still delivered mate. Every lesson in the room leads here: development, the centre, and a king left open.</div>
+</div></section>
+<footer>The Great Divan — blueprint, December 2026</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script>
+{
+const G={w:{K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙'},b:{K:'♚',Q:'♛',R:'♜',B:'♝',N:'♞',P:'♟'}};
+const back='RNBQKBNR';
+// Hero intro: canvas, works the same in every browser
+const cv=document.getElementById('cv'),cx=cv.getContext('2d'),ttl=document.getElementById('ttl');
+const GL={K:'♚',Q:'♛',R:'♜',B:'♝',N:'♞',P:'♟'};
+const VS='︎';
+const pieces=[];
+for(let c=0;c<8;c++){pieces.push({t:back[c],s:'b',r:0,c},{t:'P',s:'b',r:1,c},{t:'P',s:'w',r:6,c},{t:back[c],s:'w',r:7,c})}
+pieces.forEach(p=>{const row=p.r<2?p.r:7-p.r;p.d=2.7+row*0.5+p.c*0.07+(p.s==='w'?0.12:0)});
+let W=0,H=0,F=0,ox=0,oy=0,t0=0,raf=0;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CH=10.5,CD=15,n=Math.hypot(CH,CD),fy=-CH/n,fz=-CD/n,uy=CD/n,uz=-CH/n;
+function P(x,y,z){const vy=y-CH,vz=z-CD;const X=x,Y=vy*uy+vz*uz,Z=vy*fy+vz*fz;return [ox+X*F/Z,oy-Y*F/Z,F/Z]}
+function size(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);F=Math.min(W*0.64,H*1.2);ox=W/2;oy=H*0.6}
+function poly(pts,fill,stroke,lw){cx.beginPath();pts.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));cx.closePath();if(fill){cx.fillStyle=fill;cx.fill()}if(stroke){cx.strokeStyle=stroke;cx.lineWidth=lw||1;cx.stroke()}}
+function circle(r,y,N=64){const a=[];for(let i=0;i<N;i++){const t=i/N*Math.PI*2;a.push(P(Math.cos(t)*r,y,Math.sin(t)*r*0.8))}return a}
+function chair(sx,cushion){const x0=sx*10.4,x1=sx*12.3,b=x1;
+  // legs
+  cx.strokeStyle='#2c1a0d';cx.lineCap='round';
+  for(const [x,z] of [[x0,-1],[x0,1],[x1,-1],[x1,1]]){const a=P(x,-1.7,z),c=P(x,-4.6,z);cx.lineWidth=Math.max(2,a[2]*0.28);cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(c[0],c[1]);cx.stroke()}
+  // backrest
+  poly([P(b,-1.6,-1.1),P(b,3,-1.1),P(b,3,1.1),P(b,-1.6,1.1)],'#5b3a20','#d4a640',2);
+  poly([P(b,-0.9,-0.7),P(b,2.4,-0.7),P(b,2.4,0.7),P(b,-0.9,0.7)],cushion);
+  // seat
+  poly([P(x0,-1.6,-1.15),P(x1,-1.6,-1.15),P(x1,-1.6,1.15),P(x0,-1.6,1.15)],'#6b4426','#d4a640',2);
+}
+function table(){
+  // pedestal
+  const a=P(-1.2,-0.6,0),b=P(1.2,-0.6,0),c=P(2.6,-4.6,0.6),d=P(-2.6,-4.6,0.6);poly([a,b,c,d],'#2a190d');
+  poly(circle(9.3,-0.55),'#22150b');
+  const top=circle(9.3,0);const g=cx.createRadialGradient(ox,P(0,0,0)[1],10,ox,P(0,0,0)[1],W*0.5);g.addColorStop(0,'#7a4e2b');g.addColorStop(.7,'#4e301a');g.addColorStop(1,'#33200f');
+  poly(top,g,'#1a0f07',3);
+}
+function rot(x,z,a){const c=Math.cos(a),s=Math.sin(a);return [x*c-z*s,x*s+z*c]}
+function board(h,a){
+  const q=(x,z,y)=>{const [X,Z]=rot(x,z,a);return P(X,y,Z)};
+  // shadow on table
+  const sh=Math.max(0.15,0.55-h*0.03);cx.globalAlpha=sh;poly([q(-4.8,-4.8,0),q(4.8,-4.8,0),q(4.8,4.8,0),q(-4.8,4.8,0)].map(p=>p),'#000');cx.globalAlpha=1;
+  const y=h+0.3;
+  poly([q(-4.5,-4.5,y-0.3),q(4.5,-4.5,y-0.3),q(4.5,4.5,y-0.3),q(-4.5,4.5,y-0.3)],'#1d1108');
+  poly([q(-4.5,-4.5,y),q(4.5,-4.5,y),q(4.5,4.5,y),q(-4.5,4.5,y)],'#241509','#d4a640',2);
+  for(let r=0;r<8;r++)for(let c=0;c<8;c++){const x=-4+c,z=-4+r;poly([q(x,z,y),q(x+1,z,y),q(x+1,z+1,y),q(x,z+1,y)],(r+c)%2?'#7b5233':'#ecdcbc')}
+}
+function clock(al){cx.globalAlpha=al;const x0=5.4,x1=7.8,z0=-0.4,z1=0.7,y1=1.2;
+  poly([P(x0,0,z1),P(x1,0,z1),P(x1,y1,z1),P(x0,y1,z1)],'#141414','#d4a640',2);
+  poly([P(x0,y1,z0),P(x1,y1,z0),P(x1,y1,z1),P(x0,y1,z1)],'#2a2a2a','#d4a640',1.5);
+  for(const bx of [x0+0.6,x1-0.6]){const p=P(bx,y1+0.25,0.15);cx.fillStyle='#d4a640';cx.beginPath();cx.ellipse(p[0],p[1],p[2]*0.28,p[2]*0.12,0,0,7);cx.fill()}
+  const m=P((x0+x1)/2,y1/2,z1);cx.fillStyle='#ffb648';cx.font=`700 ${m[2]*0.42}px monospace`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText('10:00 10:00',m[0],m[1]);cx.globalAlpha=1}
+const bounce=u=>{if(u<1/2.75)return 7.5625*u*u;if(u<2/2.75){u-=1.5/2.75;return 7.5625*u*u+.75}if(u<2.5/2.75){u-=2.25/2.75;return 7.5625*u*u+.9375}u-=2.625/2.75;return 7.5625*u*u+.984375};
+function frame(T){
+  cx.clearRect(0,0,W,H);
+  chair(-1,'#7a2a22');chair(1,'#1f4a36');table();
+  const u=Math.min(1,T/2.5),e=1-(1-u)**3;
+  board(13*(1-e),Math.PI*3*(1-e));
+  if(T>2.4)clock(Math.min(1,(T-2.4)/0.8));
+  const list=pieces.filter(p=>T>p.d).map(p=>{const v=Math.min(1,(T-p.d)/0.7);const y=0.3+9*(1-bounce(v));const pt=P(-3.5+p.c,y,-3.5+p.r),base=P(-3.5+p.c,0.3,-3.5+p.r);return {p,pt,base,v}}).sort((a,b)=>a.base[2]-b.base[2]);
+  for(const o of list){const s=o.base[2];cx.globalAlpha=0.35*o.v;cx.fillStyle='#000';cx.beginPath();cx.ellipse(o.base[0],o.base[1],s*0.34,s*0.13,0,0,7);cx.fill();cx.globalAlpha=Math.min(1,o.v*3);
+    const fs=s*(o.p.t==='P'?1.0:1.2);cx.font=`${fs}px "Segoe UI Symbol","DejaVu Sans","Noto Sans Symbols 2",serif`;cx.textAlign='center';cx.textBaseline='alphabetic';
+    cx.lineWidth=Math.max(1.5,fs*0.06);cx.strokeStyle=o.p.s==='w'?'#2a1a0e':'#f0d9a8';cx.fillStyle=o.p.s==='w'?'#fff6e4':'#1b100a';
+    const g=GL[o.p.t]+VS;cx.strokeText(g,o.pt[0],o.pt[1]+fs*0.12);cx.fillText(g,o.pt[0],o.pt[1]+fs*0.12);cx.globalAlpha=1}
+  if(T>5.2)ttl.classList.add('show');
+}
+const END=6;
+function loop(now){const T=(now-t0)/1000;frame(T);if(T<END)raf=requestAnimationFrame(loop)}
+function intro(){cancelAnimationFrame(raf);ttl.classList.remove('show');size();if(still){frame(99);return}t0=performance.now();raf=requestAnimationFrame(loop)}
+let done=false;new ResizeObserver(()=>{size();if(performance.now()-t0>END*1000||still)frame(99)}).observe(cv);
+intro();
+document.getElementById('replay').onclick=()=>{scrollTo({top:0,behavior:'smooth'});intro()};
+// Reading controls
+for(const id of ['easy','big']){
+  const b=document.getElementById(id);
+  let on=false;try{on=localStorage.getItem('gd-'+id)==='1'}catch(e){}
+  const set=v=>{on=v;document.body.classList.toggle(id,v);b.setAttribute('aria-pressed',v);try{localStorage.setItem('gd-'+id,v?'1':'0')}catch(e){}};
+  set(on);b.onclick=()=>set(!on);
+}
+// Playable board (chess.js for rules)
+const PG={w:{k:'♔',q:'♕',r:'♖',b:'♗',n:'♘',p:'♙'},b:{k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'}};
+const NM={k:'king',q:'queen',r:'rook',b:'bishop',n:'knight',p:'pawn'};
+const pb=document.getElementById('pb'),pst=document.getElementById('pst'),plog=document.getElementById('plog');
+let game=null,sel=null,vsC=true,flip=false,last=null,thinking=false;
+function startPlay(){if(!window.Chess){pst.textContent='Loading rules…';setTimeout(startPlay,300);return}game=new Chess();sel=null;last=null;draw()}
+function draw(){
+  const moves=sel?game.moves({square:sel,verbose:true}):[];
+  let h='';const files='abcdefgh';
+  for(let i=0;i<8;i++)for(let j=0;j<8;j++){const r=flip?i:7-i,c=flip?7-j:j,sq=files[c]+(r+1),p=game.get(sq);
+    const mv=moves.find(m=>m.to===sq);let cls=((r+c)%2?'l':'d');if(p)cls+=' '+(p.color==='w'?'wp':'bp');if(sq===sel)cls+=' sel';if(last&&(last.from===sq||last.to===sq))cls+=' last';if(mv)cls+=p?' cap':' tgt';
+    if(p&&p.type==='k'&&p.color===game.turn()&&game.in_check())cls+=' chk';
+    const lab=sq+(p?', '+(p.color==='w'?'white ':'black ')+NM[p.type]:', empty')+(mv?', move here':'');
+    h+=`<button class="${cls}" data-sq="${sq}" aria-label="${lab}">${p?PG[p.color][p.type]+'︎':''}</button>`}
+  pb.innerHTML=h;
+  let st=(game.turn()==='w'?'White':'Black')+' to move';
+  if(game.in_checkmate())st='Checkmate — '+(game.turn()==='w'?'Black':'White')+' wins';else if(game.in_draw()||game.in_stalemate())st='Draw';else if(game.in_check())st+=' — check!';
+  if(thinking)st='Computer is thinking…';pst.textContent=st;
+  const hist=game.history();let l='';for(let i=0;i<hist.length;i+=2)l+=`${i/2+1}. ${hist[i]} ${hist[i+1]||''}<br>`;plog.innerHTML=l||'No moves yet';plog.scrollTop=1e6;
+}
+pb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!game||thinking||game.game_over())return;if(vsC&&game.turn()==='b')return;const sq=b.dataset.sq;
+  if(sel){const mv=game.moves({square:sel,verbose:true}).find(m=>m.to===sq);if(mv){last=game.move({from:sel,to:sq,promotion:'q'});sel=null;draw();focusSq(sq);if(vsC&&!game.game_over()){thinking=true;draw();setTimeout(cpu,350)}return}}
+  const p=game.get(sq);sel=(p&&p.color===game.turn()&&sq!==sel)?sq:null;draw();focusSq(sq)});
+function focusSq(sq){const b=pb.querySelector(`[data-sq="${sq}"]`);if(b)b.focus()}
+const VAL={p:100,n:320,b:330,r:500,q:900,k:0};
+function evalB(){let s=0;const bd=game.board();for(let r=0;r<8;r++)for(let c=0;c<8;c++){const p=bd[r][c];if(!p)continue;let v=VAL[p.type];if(p.type!=='k'){const cen=3.5-Math.max(Math.abs(3.5-r),Math.abs(3.5-c));v+=cen*(p.type==='p'?6:10)}s+=p.color==='b'?v:-v}return s}
+function search(d,a,b,max){if(d===0||game.game_over()){if(game.in_checkmate())return max?-99999:99999;if(game.game_over())return 0;return evalB()}
+  const ms=game.moves();ms.sort((x,y)=>(y.includes('x')?1:0)-(x.includes('x')?1:0));
+  if(max){let best=-1e9;for(const m of ms){game.move(m);best=Math.max(best,search(d-1,a,b,false));game.undo();a=Math.max(a,best);if(b<=a)break}return best}
+  let best=1e9;for(const m of ms){game.move(m);best=Math.min(best,search(d-1,a,b,true));game.undo();b=Math.min(b,best);if(b<=a)break}return best}
+const LV=[['Easy',1,150],['Medium',8,400],['Strong',20,900]];let lv=0;
+document.getElementById('pLvl').onclick=e=>{lv=(lv+1)%3;e.target.textContent='Level: '+LV[lv][0]};
+function cpu(){if(sfReady){const f=game.fen();ask(f,{multipv:1,skill:LV[lv][1],ms:LV[lv][2],depth:LV[lv][1]<5?4:18}).then(r=>{if(r&&r[0]&&game.fen()===f){const u=r[0].uci;last=game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'})}else oldCpu();thinking=false;draw()});return}oldCpu()}
+function oldCpu(){const ms=game.moves();let best=null,bv=-1e9;for(const m of ms.sort(()=>Math.random()-.5)){game.move(m);const v=search(2,-1e9,1e9,false);game.undo();if(v>bv){bv=v;best=m}}
+  if(best)last=game.move(best);thinking=false;draw()}
+const setMode=c=>{vsC=c;document.getElementById('mC').setAttribute('aria-pressed',c);document.getElementById('mH').setAttribute('aria-pressed',!c)};
+document.getElementById('mC').onclick=()=>{setMode(true);startPlay()};document.getElementById('mH').onclick=()=>{setMode(false);startPlay()};
+document.getElementById('pNew').onclick=startPlay;
+document.getElementById('pUndo').onclick=()=>{if(!game||thinking)return;game.undo();if(vsC&&game.turn()==='b')game.undo();sel=null;last=null;draw()};
+document.getElementById('pFlip').onclick=()=>{flip=!flip;draw()};
+startPlay();
+
+
+// ===== Opening Map with Stockfish 18 =====
+const BOOK=[
+['Italian Game','Bishop aims at f7, Black\'s weakest square. Build the centre with c3 and d4.'],
+['Ruy Lopez','Pressure the knight that defends e5. A slow, deep squeeze.'],
+['Scotch Game','Break the centre open at once with d4.'],
+['Four Knights','All four knights out before anything else. Simple, sound development.'],
+['Petrov','Black copies the attack on the pawn. Very solid.'],
+['Philidor','Black holds e5 with a pawn chain. Solid but passive.'],
+['King\'s Gambit','White gives a pawn to rip open the f-file and attack.'],
+['Vienna Game','Knight first, keeping f2–f4 in reserve.'],
+['Sicilian Defense','Black fights for d4 from the side and creates an unbalanced game.'],
+['French Defense','Black builds a strong chain e6–d5 and hits back at the centre later.'],
+['Caro-Kann Defense','Like the French, but the light bishop gets out first.'],
+['Scandinavian Defense','Black challenges e4 right away and brings the queen out.'],
+['Pirc Defense','Black lets White build a centre, then attacks it from the flanks.'],
+['Alekhine Defense','The knight provokes White\'s pawns forward so they become targets.'],
+['Queen\'s Gambit','White offers the c-pawn to pull Black\'s d-pawn away from the centre.'],
+['Slav Defense','c6 supports d5 and keeps the light bishop free.'],
+['London System','The same easy setup every game: Bf4, e3, Nf3, Bd3.'],
+['King\'s Indian','Black lets White have the centre, castles, then strikes with e5 or c5.'],
+['Grünfeld','Black hits White\'s centre with d5 and the g7 bishop.'],
+['Nimzo-Indian','The pin on c3 stops White from playing e4.'],
+['Queen\'s Indian','The bishop on b7 controls the key e4 square.'],
+['Benoni','Black accepts less space for active, unbalanced play.'],
+['Dutch Defense','f5 grabs e4 and prepares a kingside attack.'],
+['English Opening','Control d5 from the side; a flexible, positional start.'],
+['Zukertort Opening','Knight first; let the centre come to you.'],
+['Réti Opening','Knight first; let the centre come to you.'],
+['King\'s Pawn Game','Both sides claim the centre with pawns. Next: develop knights toward the middle.'],
+['King\'s Knight Opening','The knight attacks e5 and heads for the centre.'],
+['Queen\'s Pawn Game','Take the centre with the d-pawn; the queen protects it.'],
+['Indian Defense','Black controls e4 with a knight instead of a pawn.']
+];
+const SCENES={
+"King's Pawn Game":'A drawbridge drops at e4: the road to the centre is open.',
+"King's Knight Opening":'A knight gallops to f3 and eyes the pawn on e5.',
+"Queen's Pawn Game":'The queen\'s guard plants a flag on d4 and she stands right behind it.',
+'Italian Game':'A cannon rolls to c4 and aims straight at the castle gate on f7.',
+'Ruy Lopez':'A Spanish bishop on b5 leans on the knight guarding the gate e5.',
+'Scotch Game':'A Scottish piper marches d4 straight into the middle of the fight.',
+'Four Knights':'Four horses at the four corners of the centre, all saddled up.',
+'Petrov':'A mirror: whatever White grabs, Black grabs the same.',
+'Philidor':'A strong chain holds e5 like a rope across the river.',
+"King's Gambit":'The king throws a pawn into the fire to blow the f-file open.',
+'Vienna Game':'A waltz: the knight steps first, the f-pawn waits for the music.',
+'Sicilian Defense':'A sidewinder from c5 strikes at d4 from the side, not the front.',
+'French Defense':'A chain of soldiers on e6 and d5, digging a trench.',
+'Caro-Kann Defense':'Like the French, but the bishop slips out the door before it closes.',
+'Scandinavian Defense':'A Viking queen sails straight out to d5 on move two.',
+'Pirc Defense':'Black lets White build a tower, then attacks its base.',
+'Alekhine Defense':'A knight teases White\'s pawns forward until they overreach.',
+"Queen's Gambit":'The queen offers a pawn on c4 as bait to lure d5 away.',
+'Slav Defense':'A Slavic shield on c6 props up d5 and keeps the bishop free.',
+'London System':'The same calm London tea every time: Bf4, e3, Nf3, Bd3.',
+"King's Indian":'Black hides the king, coils the spring, then strikes with e5.',
+'Grünfeld':'Black lets White build a huge centre, then tears it down.',
+'Nimzo-Indian':'A pin on c3 ties White\'s knight down so e4 never comes.',
+"Queen's Indian":'A bishop on b7 stands watch over the key square e4.',
+'Dutch Defense':'A Dutch dike on f5 holds back the sea at e4.',
+'English Opening':'An English archer on c4 shoots at d5 from the side.',
+'Indian Defense':'A knight on f6 guards e4 instead of a pawn.'};
+const pick=(o,n)=>{if(!n)return null;let best=null;for(const k of (Array.isArray(o)?o.map(x=>x[0]):Object.keys(o)))if(n.startsWith(k)&&(!best||k.length>best.length))best=k;return best};
+let ONAMES={};fetch('openings.json').then(r=>r.json()).then(j=>{ONAMES=j;if(og)drawMap()}).catch(()=>{});
+const mb=document.getElementById('mb'),mar=document.getElementById('mar'),sfst=document.getElementById('sfst');
+let xray=false,MODE=null;let og=null,osel=null,oflip=false,olast=null,top5=null,wrongTries=new Set(),shaking=null,pieceCache={};
+
+// --- engine ---
+let SF=null,sfReady=false,sfBuf=null,sfDone=null,qChain=Promise.resolve(),gen=0;
+try{SF=new Worker('sf/stockfish-18-lite-single.js');SF.onmessage=e=>onSF(String(e.data));SF.postMessage('uci');SF.postMessage('isready')}catch(e){sfst.textContent='The engine could not start in this browser.'}
+function onSF(l){
+  if(l==='readyok'&&!sfReady){sfReady=true;sfst.textContent='Stockfish 18 ready.';if(og)analysePos()}
+  if(!sfBuf)return;
+  if(l.startsWith('info')&&l.includes(' pv ')){const mp=+(l.match(/ multipv (\d+)/)||[0,1])[1],cp=l.match(/ score cp (-?\d+)/),mt=l.match(/ score mate (-?\d+)/),d=+(l.match(/ depth (\d+)/)||[0,0])[1],pv=l.split(' pv ')[1].split(' ');
+    sfBuf[mp-1]={uci:pv[0],pv,depth:d,cp:cp?+cp[1]:null,mate:mt?+mt[1]:null}}
+  if(l.startsWith('bestmove')){const b=sfBuf.filter(Boolean),f=sfDone;sfBuf=null;sfDone=null;f&&f(b)}}
+function ask(fen,o){const my=gen;return qChain=qChain.then(()=>new Promise(res=>{
+  if(!sfReady||my!==gen){res(null);return}
+  sfBuf=[];sfDone=res;SF.postMessage('setoption name MultiPV value '+(o.multipv||1));
+  SF.postMessage('setoption name Skill Level value '+(o.skill??20));
+  SF.postMessage('position fen '+fen);
+  SF.postMessage('go depth '+(o.depth||14)+' movetime '+(o.ms||1000)+(o.searchmoves?' searchmoves '+o.searchmoves.join(' '):''))}))}
+const wpct=l=>l.mate!=null?(l.mate>0?99:1):Math.max(1,Math.min(99,Math.round(50+50*(2/(1+Math.exp(-0.00368*l.cp))-1))));
+const sanOf=(fen,uci)=>{const g=new Chess(fen);const m=g.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});return m?m.san:uci};
+const kind=(p,top)=>p>=top-2?'g':p>=top-12?'y':'r';
+const shadeM=(k,p)=>k==='g'?'#3ccf6e':k==='y'?`hsl(46,90%,${74-Math.max(0,Math.min(1,(p-35)/25))*32}%)`:`hsl(5,75%,${64-Math.max(0,Math.min(1,(35-p)/30))*30}%)`;
+
+function curName(){if(!og)return null;const h=og.history();for(let i=h.length;i>0;i--){const n=ONAMES[h.slice(0,i).join(' ')];if(n)return n}return null}
+function drawMap(){
+  if(!og)return;let h='';const files='abcdefgh';
+  for(let i=0;i<8;i++)for(let j=0;j<8;j++){const r=oflip?i:7-i,c=oflip?7-j:j,sq=files[c]+(r+1),p=og.get(sq);
+    let cls=((r+c)%2?'l':'d');if(p)cls+=' '+(p.color==='w'?'wp':'bp');if(sq===osel)cls+=' sel';if(olast&&(olast.from===sq||olast.to===sq))cls+=' last';if(shaking&&top5&&top5[0]&&top5[0].uci.slice(0,2)===sq)cls+=' shake';
+    const lab=sq+(p?', '+(p.color==='w'?'white ':'black ')+NM[p.type]:', empty');
+    h+=`<button class="${cls}" data-sq="${sq}" aria-label="${lab}"><span>${p?PG[p.color][p.type]+'︎':''}</span></button>`}
+  mb.innerHTML=h;
+  const n=curName(),hist=og.history();
+  document.getElementById('oname').textContent=hist.length?(n||'Your own path'):'Starting position';
+  const ik=pick(BOOK,n);document.getElementById('oidea').textContent=og.in_checkmate()?'Checkmate!':!hist.length?'White moves first. Try 1.e4 or 1.d4 to grab the centre.':ik?BOOK.find(b=>b[0]===ik)[1]:'Follow the three rules below and check the arrows.';
+  const bd=og.board(),hv=og.history({verbose:true}),st={};
+  for(const col of ['w','b']){const back=col==='w'?7:0;let u=0;for(const c of [1,2,5,6]){const p=bd[back][c];if(p&&p.color===col&&(p.type==='n'||p.type==='b'))u++}
+    st[col]={d:4-u,k:hv.some(m=>m.color===col&&(m.flags.includes('k')||m.flags.includes('q'))),c:['d4','e4','d5','e5'].some(s=>{const p=og.get(s);return p&&p.color===col&&p.type==='p'})}}
+  document.getElementById('obadge').innerHTML=['w','b'].map(c=>{const nm=c==='w'?'White':'Black',x=st[c];return `<span class="${x.c?'ok':''}">${nm}: centre ${x.c?'✓':'–'}</span><span class="${x.d===4?'ok':''}">${nm}: developed ${x.d}/4</span><span class="${x.k?'ok':''}">${nm}: castled ${x.k?'✓':'–'}</span>`}).join('');
+  const pn=Math.min(10,Math.ceil(hist.length/2));document.getElementById('progb').style.width=pn*10+'%';document.getElementById('progl').textContent=`Opening journey: move ${pn} of 10`;
+  if(osel)showPiece(osel);else{mar.innerHTML='';drawXray()}
+  if(MODE&&MODE.learnOnly){const w=og.moves({verbose:true}).find(m=>m.san===MODE.line[MODE.i]);const b=w&&mb.querySelector(`[data-sq="${w.from}"]`);if(b)b.classList.add('shake')}
+}
+function arrows(list){ // list of {from,to,pct,k}
+  let s='<defs>'+list.map((m,i)=>`<marker id="m${i}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="${shadeM(m.k,m.pct)}"/></marker>`).join('')+'</defs>';
+  list.slice().reverse().forEach(m=>{const i=list.indexOf(m);const [x0,y0]=xy(m.from),[x1,y1]=xy(m.to),dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy),k=(L-34)/L;
+    s+=`<line class="arw" x1="${x0}" y1="${y0}" x2="${x0+dx*k}" y2="${y0+dy*k}" stroke="${shadeM(m.k,m.pct)}" stroke-width="${m.k==='g'?22:15}" stroke-linecap="round" opacity=".88" marker-end="url(#m${i})"/>`});
+  list.forEach(m=>{const [x1,y1]=xy(m.to);s+=`<text x="${x1}" y="${y1+12}" text-anchor="middle" font-size="32" font-weight="700" fill="#000" stroke="#fff" stroke-width="6" paint-order="stroke">${m.pct}%</text>`});
+  mar.innerHTML=s;drawXray()}
+function xy(sq){const c=sq.charCodeAt(0)-97,r=+sq[1]-1;return [(oflip?7-c:c)*100+50,(oflip?r:7-r)*100+50]}
+function listMoves(title,items){document.getElementById('mhead').textContent=title;const ml=document.getElementById('mlist');
+  ml.innerHTML=items.map(m=>`<li style="border-left:6px solid ${shadeM(m.k,m.pct)}"><span class="bar2" style="background:${shadeM(m.k,m.pct)}" data-w="${m.pct}"></span><b>${m.san}</b>${m.note?`<em>${m.note}</em>`:''}<span class="pct">${m.pct}%</span></li>`).join('');
+  requestAnimationFrame(()=>ml.querySelectorAll('.bar2').forEach(b=>b.style.width=b.dataset.w+'%'))}
+function showTop(){if(!top5||!top5.length)return;const t=top5[0].pct;const it=top5.map(m=>({...m,k:kind(m.pct,t)}));
+  listMoves('Best moves now',it.map(m=>({...m,note:'then '+m.pvSan})));if(!osel&&!hovering)arrows(it.slice(0,3))}
+let hovering=null,hovT=0;
+async function showPiece(sq){
+  const p=og.get(sq);if(!p){mar.innerHTML='';showTop();return}
+  if(p.color!==og.turn()){listMoves(`It's ${og.turn()==='w'?'White':'Black'}'s turn`,[]);mar.innerHTML='';return}
+  const ms=og.moves({square:sq,verbose:true});if(!ms.length){listMoves('No legal moves for this piece',[]);mar.innerHTML='';return}
+  const fen=og.fen();let res=pieceCache[sq];
+  if(!res){document.getElementById('mhead').textContent='Engine is checking that piece…';
+    const r=await ask(fen,{multipv:ms.length,depth:12,ms:700,searchmoves:ms.map(m=>m.from+m.to+(m.promotion||''))});if(!r||fen!==og.fen())return;
+    res=pieceCache[sq]=r.map(l=>({from:l.uci.slice(0,2),to:l.uci.slice(2,4),pct:wpct(l),san:sanOf(fen,l.uci)}))}
+  if(hovering!==sq&&osel!==sq)return;
+  const t=top5&&top5[0]?top5[0].pct:Math.max(...res.map(r=>r.pct));const it=res.map(m=>({...m,k:kind(m.pct,t)}));
+  arrows(it);listMoves((p.color==='w'?'White ':'Black ')+NM[p.type]+' on '+sq,it);
+  if(top5&&top5[0]&&sq!==top5[0].uci.slice(0,2)){wrongTries.add(sq);if(wrongTries.size>=2&&!shaking){shaking=true;const b=mb.querySelector(`[data-sq="${top5[0].uci.slice(0,2)}"]`);if(b)b.classList.add('shake')}}}
+async function analysePos(){
+  if(!sfReady||!og)return;gen++;if(sfBuf)SF.postMessage('stop');pieceCache={};top5=null;const fen=og.fen();
+  if(og.game_over()){sfst.textContent=og.in_checkmate()?'Checkmate.':'Game over.';document.getElementById('spider').innerHTML='';return}
+  sfst.textContent='Stockfish is thinking…';
+  const r=await ask(fen,{multipv:5,depth:16,ms:1000});if(!r||fen!==og.fen())return;
+  top5=r.map(l=>{const g=new Chess(fen);const sans=[];for(const u of l.pv.slice(0,4)){const m=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});if(!m)break;sans.push(m.san)}return {...l,from:l.uci.slice(0,2),to:l.uci.slice(2,4),pct:wpct(l),san:sans[0],pvSan:sans.slice(1).join(' ')}});
+  const best=top5[0];const wv=og.turn()==='w'?best.pct:100-best.pct;
+  document.getElementById('evw').style.height=wv+'%';
+  document.getElementById('evt').textContent=best.mate!=null?'M'+Math.abs(best.mate):((og.turn()==='w'?1:-1)*best.cp/100).toFixed(1);
+  sfst.textContent=`Stockfish 18 · depth ${best.depth} · White's winning chance ${Math.round(wv)}%`;
+  showTop();spider(fen);setTimeout(()=>traps(fen),0)}
+async function spider(fen){
+  const el=document.getElementById('spider');const kids=top5.slice(0,3);const t=top5[0].pct;const side=og.turn()==='w'?'White':'Black',other=og.turn()==='w'?'Black':'White';
+  const node=(san,pct,k,path,cls,sub)=>`<button class="sn ${cls}" data-path="${path}" style="--c:${shadeM(k,pct)}"><b>${san}</b><span class="pp">${pct}%</span>${sub?`<small>${sub}</small>`:''}<i style="width:${pct}%"></i></button>`;
+  const cols=kids.map((m,i)=>`<div class="sbr" style="animation-delay:${i*.15}s">${node(m.san,m.pct,kind(m.pct,t),m.uci,'s1','if '+side+' plays')}<div class="sreps" id="sr${i}"><span class="sfst">Finding replies…</span></div></div>`).join('');
+  el.innerHTML=`<div class="sroot">${node(curName()||'This position',Math.round(og.turn()==='w'?t:t),'g','', 's0',side+' to move')}</div><div class="scols">${cols}</div>`;
+  for(let i=0;i<kids.length;i++){const m=kids[i];const g=new Chess(fen);g.move({from:m.uci.slice(0,2),to:m.uci.slice(2,4),promotion:m.uci[4]||'q'});const f2=g.fen();
+    const r=await ask(f2,{multipv:3,depth:12,ms:500});if(!r||fen!==og.fen())return;
+    const tt=wpct(r[0]);const box=document.getElementById('sr'+i);if(!box)return;
+    box.innerHTML=r.map((l,j)=>{const pc=wpct(l);const nm=ONAMES[[...og.history(),m.san,sanOf(f2,l.uci)].join(' ')];return `<div class="srep" style="animation-delay:${j*.12}s">${node(sanOf(f2,l.uci),pc,kind(pc,tt),m.uci+','+l.uci,'s2',other+(j===0?' most likely':' could try')+(nm?' · '+nm:''))}</div>`}).join('');
+    humanReplies(f2,box);if(i===0)tone(660,.15,'sine',.08)}}
+document.getElementById('spider').addEventListener('click',e=>{const b=e.target.closest('.sn');if(!b||!b.dataset.path)return;if(MODE)setLM(null);for(const u of b.dataset.path.split(',')){const prev=curName();const before=top5;olast=og.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});if(olast)feel(olast,'g');const nn=curName();if(nn&&nn!==prev)showScene(nn)}
+  osel=null;shaking=null;wrongTries.clear();drawMap();analysePos();document.getElementById('open').scrollIntoView({behavior:'smooth'})});
+mb.addEventListener('mouseover',e=>{const b=e.target.closest('button');if(!b||osel)return;hovering=b.dataset.sq;clearTimeout(hovT);hovT=setTimeout(()=>showPiece(hovering),120)});
+mb.addEventListener('mouseleave',()=>{hovering=null;if(!osel){mar.innerHTML='';showTop()}});
+mb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!og)return;const sq=b.dataset.sq;
+  if(osel){const mv=og.moves({square:osel,verbose:true}).find(m=>m.to===sq);if(mv){playMove(osel,sq);return}}
+  const p=og.get(sq);osel=(p&&p.color===og.turn()&&sq!==osel)?sq:null;hovering=sq;drawMap();if(!osel)showPiece(sq)});
+// sound, touch, scenes
+let AC=null,sndOn=true;
+function tone(f,d,type,v,delay){if(!sndOn)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+(delay||0),o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(v||.25,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const INST={p:[392,'triangle'],n:[330,'square'],b:[523,'sine'],r:[262,'sawtooth'],q:[659,'triangle'],k:[196,'sine']};
+function feel(m,q){tone(110,.12,'square',.35);tone(70,.18,'sine',.4);const [f,t]=INST[m.piece];tone(f,.35,t,.12,.05);
+  if(q==='g'){tone(784,.3,'sine',.18,.15);tone(1047,.4,'sine',.15,.28)}else if(q==='r')tone(147,.5,'sawtooth',.12,.15);
+  try{navigator.vibrate&&navigator.vibrate(og.in_check()?[40,40,80]:q==='g'?[15,30,15]:25)}catch(e){}}
+function showScene(n){const el=document.getElementById('scene');el.classList.remove('on');void el.offsetWidth;el.innerHTML='<b></b><span></span>';el.querySelector('b').textContent=n;const k=pick(SCENES,n);el.querySelector('span').textContent=k?SCENES[k]:'A new branch opens. Picture where each piece is heading.';el.classList.add('on');tone(523,.2,'sine',.15);tone(659,.2,'sine',.15,.12);tone(784,.35,'sine',.15,.24)}
+document.getElementById('oSnd').onclick=e=>{sndOn=!sndOn;e.target.textContent=sndOn?'Sound on':'Sound off';e.target.setAttribute('aria-pressed',sndOn)};
+function startMap(){if(!window.Chess){setTimeout(startMap,300);return}document.getElementById('scene').classList.remove('on');og=new Chess();osel=null;olast=null;shaking=null;wrongTries.clear();drawMap();analysePos()}
+document.getElementById('oUndo').onclick=()=>{if(!og)return;og.undo();osel=null;olast=null;shaking=null;wrongTries.clear();drawMap();analysePos()};
+document.getElementById('oReset').onclick=startMap;
+document.getElementById('oFlip').onclick=()=>{oflip=!oflip;drawMap();showTop()};
+document.getElementById('oHint').onclick=()=>{shaking=true;drawMap();showTop()};
+startMap();
+
+// ===== Add-ons =====
+const LS={get(k,d){try{const v=localStorage.getItem('gd-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('gd-'+k,JSON.stringify(v))}catch(e){}}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const addDays=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let ST=LS.get('stats',{days:{},deck:{},puzzles:[],learned:[]});
+function day(){const d=ST.days[today()]=ST.days[today()]||{moves:0,good:0,reviews:0};return d}
+function save(){LS.set('stats',ST);renderReport()}
+
+// --- central move path used by clicks, voice, spider, drills ---
+const modeEl=document.getElementById('omode');
+function setLM(m,msg){MODE=m;modeEl.textContent=msg||'';modeEl.classList.toggle('on',!!m)}
+function moveQuality(from,to){const u=from+to;const t=top5&&top5[0]?top5[0].pct:null;if(t==null)return 'y';const hit=(top5||[]).find(m=>m.uci.slice(0,4)===u)||(pieceCache[from]||[]).find(x=>x.to===to);return hit?kind(hit.pct,t):'r'}
+function playMove(from,to){
+  const legal=og.moves({square:from,verbose:true}).find(m=>m.to===to);if(!legal)return false;
+  if(MODE&&MODE.type==='drill'){const want=MODE.line[MODE.i];if(legal.san!==want){wrongBuzz(want);return false}}
+  if(MODE&&MODE.type==='puzzle'){const best=MODE.p.best;if(from+to!==best.slice(0,4)){wrongBuzz(null,best.slice(0,2));return false}}
+  const q=moveQuality(from,to),before=og.fen(),prev=curName(),bestBefore=top5&&top5[0];
+  olast=og.move({from,to,promotion:'q'});osel=null;shaking=null;wrongTries.clear();drawMap();feel(olast,q);
+  const nn=curName();if(nn&&nn!==prev){showScene(nn);learn(nn)}
+  const lb=mb.querySelector(`[data-sq="${to}"]`);if(lb)lb.classList.add('land');
+  if(!MODE){const d=day();d.moves++;if(q==='g')d.good++;
+    if(q==='r'&&bestBefore&&bestBefore.uci.slice(0,4)!==from+to&&ST.puzzles.length<200){ST.puzzles.push({fen:before,best:bestBefore.uci,played:olast.san,src:'map'})}
+    save()}
+  if(MODE&&MODE.type==='drill'){MODE.i++;if(MODE.i>=MODE.line.length){drillDone();}else setLM(MODE,`Review: ${MODE.name} — move ${MODE.i+1} of ${MODE.line.length}. Play the next move for either side.`)}
+  if(MODE&&MODE.type==='puzzle'){puzzleDone()}
+  analysePos();return true}
+function wrongBuzz(wantSan,sq){tone(150,.3,'sawtooth',.12);try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(e){}
+  let from=sq;if(!from&&wantSan){const m=og.moves({verbose:true}).find(x=>x.san===wantSan);from=m&&m.from}
+  if(from){const b=mb.querySelector(`[data-sq="${from}"]`);if(b){b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),1800)}}}
+
+// --- learned lines + spaced review (1,3,7,30 days) ---
+const BOXES=[1,3,7,30];
+function learn(name){if(MODE)return;const line=og.history();if(line.length<2)return;if(!ST.deck[name]){ST.deck[name]={line,box:0,due:addDays(today(),1)};if(!ST.learned.includes(name))ST.learned.push(name);save()}}
+function dueCards(){return Object.entries(ST.deck).filter(([n,c])=>c.due<=today())}
+function startDrill(name,card){og=new Chess();osel=null;olast=null;drawMap();analysePos();
+  const rounds=document.body.classList.contains('p-adhd')?Math.min(card.line.length,6):card.line.length;
+  setLM({type:'drill',name,card,line:card.line.slice(0,rounds),i:0},`Review: ${name} — play the moves for both sides from memory. Move 1 of ${rounds}.`);
+  document.getElementById('open').scrollIntoView({behavior:'smooth'})}
+function drillDone(){const m=MODE;if(!ST.deck[m.name]){ST.deck[m.name]={line:m.line,box:0,due:today()};if(!ST.learned.includes(m.name))ST.learned.push(m.name)}const c=ST.deck[m.name];if(c){c.box=Math.min(c.box+1,BOXES.length-1);c.due=addDays(today(),BOXES[c.box])}
+  const d=day();d.reviews++;d.moves+=m.line.length;d.good+=m.line.length;save();
+  setLM(null);showScene(m.name);celebrate(`Line remembered! Next review in ${BOXES[c?c.box:0]} days.`);
+  const next=dueCards()[0];if(next)setTimeout(()=>startDrill(next[0],next[1]),2500)}
+function celebrate(t){const el=document.getElementById('scene');el.classList.remove('on');void el.offsetWidth;el.innerHTML='<b></b><span></span>';el.querySelector('b').textContent='Well done';el.querySelector('span').textContent=t;el.classList.add('on');[523,659,784,1047].forEach((f,i)=>tone(f,.25,'sine',.15,i*.1))}
+document.getElementById('rvStart').onclick=()=>{const d=dueCards();if(!d.length){celebrate('Nothing due today. Explore the map to learn new lines — each named opening you reach is added to your deck.');document.getElementById('open').scrollIntoView({behavior:'smooth'});return}startDrill(d[0][0],d[0][1])};
+
+// --- opening of the day ---
+const OOD=[['Italian Game','e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4'],['Ruy Lopez','e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7'],['Sicilian Defense','e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6'],['French Defense','e4 e6 d4 d5 Nc3 Nf6'],['Caro-Kann Defense','e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5'],["Queen's Gambit",'d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7'],['London System','d4 d5 Bf4 Nf6 e3 e6 Nf3 c5'],["King's Indian Defense",'d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O'],['Scotch Game','e4 e5 Nf3 Nc6 d4 exd4 Nxd4'],['Slav Defense','d4 d5 c4 c6 Nf3 Nf6'],['English Opening','c4 e5 Nc3 Nf6'],['Scandinavian Defense','e4 d5 exd5 Qxd5 Nc3 Qa5']];
+const ood=()=>{const d=new Date();return OOD[(d.getFullYear()*372+d.getMonth()*31+d.getDate())%OOD.length]};
+document.getElementById('ododPlay').onclick=()=>{const [n,l]=ood();startDrill(n,{line:l.split(' '),box:0});MODE.learnOnly=true;MODE.line=l.split(' ');setLM(MODE,`Learn: ${n}. The wiggling piece shows the next move — play the moves for both sides.`);drawMap()};
+
+// --- daily report with animated bars ---
+function streak(){let s=0,d=today();while(ST.days[d]&&ST.days[d].moves>0){s++;d=addDays(d,-1)}return s}
+function renderReport(data){const S=data||ST;const t=S.days[today()]||{moves:0,good:0,reviews:0};
+  const last7=[...Array(7)].map((_,i)=>S.days[addDays(today(),-i)]||{moves:0,good:0});const w=last7.reduce((a,d)=>a+d.moves,0),wg=last7.reduce((a,d)=>a+d.good,0);
+  if(!data){document.getElementById('rpStreak').textContent=streak();document.getElementById('rpDue').textContent=dueCards().length;document.getElementById('rpAcc').textContent=t.moves?Math.round(100*t.good/t.moves)+'%':'–'}
+  const rows=[['Lines learned',S.learned.length,Math.min(100,S.learned.length/101*100),'#3ccf6e',S.learned.length+'/101'],['Moves today',t.moves,Math.min(100,t.moves/50*100),'#f2c230',t.moves],['Best moves found',t.good,t.moves?100*t.good/t.moves:0,'#3ccf6e',t.moves?Math.round(100*t.good/t.moves)+'%':'–'],['7-day accuracy',wg,w?100*wg/w:0,'#9fd3ff',w?Math.round(100*wg/w)+'%':'–'],['Reviews done',t.reviews,Math.min(100,t.reviews*20),'#d4a640',t.reviews],['Puzzles waiting',S.puzzles.length,Math.min(100,S.puzzles.length*5),'#e2483d',S.puzzles.length]];
+  const html=rows.map(r=>`<div class="rbar"><span>${r[0]}</span><span class="t"><i style="background:${r[3]}" data-w="${r[2]}"></i></span><b>${esc(r[4])}</b></div>`).join('');
+  const target=data?document.getElementById('tcOut'):document.getElementById('rpBars');target.innerHTML=(data?'<h3>Learner\'s report</h3>':'')+html;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>target.querySelectorAll('.t i').forEach(i=>i.style.width=i.dataset.w+'%')));
+  if(!data){const [n]=ood();document.getElementById('rpOod').textContent=n;const k=pick(SCENES,n);document.getElementById('rpOodScene').textContent=k?SCENES[k]:'';document.getElementById('pzCount').textContent=ST.puzzles.length;forecast()}}
+
+// --- progress forecast: least-squares line + band ---
+function forecast(){const svg=document.getElementById('fcgraph');const W=svg.clientWidth||340,H=160;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const pts=Object.entries(ST.days).filter(([d,v])=>v.moves>=3).sort().slice(-30).map(([d,v])=>({d,y:100*v.good/v.moves}));
+  const txt=document.getElementById('fcText');
+  if(pts.length<3){svg.innerHTML=`<text x="${W/2}" y="${H/2}" fill="#c9b9a0" text-anchor="middle" font-size="14">Practise on 3 different days to see your forecast</text>`;txt.textContent=pts.length?`${pts.length} of 3 practice days logged.`:'';return}
+  const x0=new Date(pts[0].d+'T12:00:00');const X=pts.map(p=>(new Date(p.d+'T12:00:00')-x0)/864e5);const n=pts.length,mx=X.reduce((a,b)=>a+b)/n,my=pts.reduce((a,p)=>a+p.y,0)/n;
+  let sxx=0,sxy=0;X.forEach((x,i)=>{sxx+=(x-mx)**2;sxy+=(x-mx)*(pts[i].y-my)});const b=sxx?sxy/sxx:0,a=my-b*mx;
+  const res=Math.sqrt(pts.reduce((s,p,i)=>s+(p.y-(a+b*X[i]))**2,0)/Math.max(1,n-2));const last=X[n-1],end=last+14;
+  const sx=x=>12+(x/end)*(W-24),sy=y=>H-12-(Math.max(0,Math.min(100,y))/100)*(H-24);
+  let band=`M${sx(last)},${sy(a+b*last+res)}`;for(let x=last;x<=end;x++)band+=` L${sx(x)},${sy(a+b*x+res*(1+(x-last)/14))}`;for(let x=end;x>=last;x--)band+=` L${sx(x)},${sy(a+b*x-res*(1+(x-last)/14))}`;
+  svg.innerHTML=`<path d="${band}Z" fill="#f2c23033"/><line x1="${sx(last)}" y1="${sy(a+b*last)}" x2="${sx(end)}" y2="${sy(a+b*end)}" stroke="#f2c230" stroke-width="3" stroke-dasharray="6 5"/><polyline fill="none" stroke="#3ccf6e" stroke-width="3" points="${X.map((x,i)=>sx(x)+','+sy(pts[i].y)).join(' ')}"/>${X.map((x,i)=>`<circle cx="${sx(x)}" cy="${sy(pts[i].y)}" r="4" fill="#3ccf6e"/>`).join('')}`;
+  const f=Math.max(0,Math.min(100,a+b*end));txt.textContent=`Forecast in 14 days: about ${Math.round(f)}% best moves (range ${Math.round(Math.max(0,f-2*res))}–${Math.round(Math.min(100,f+2*res))}%). Trend: ${b>0.2?'improving':b<-0.2?'slipping — a short review a day helps':'steady'}.`}
+
+// --- human mirror + trap finder (Lichess opening explorer) ---
+const RATE={beginner:'1000,1200',club:'1400,1600',strong:'1800,2000'};
+let humanLvl=LS.get('hlvl','club');const hsel=document.getElementById('hlvl');hsel.value=humanLvl;hsel.onchange=()=>{humanLvl=hsel.value;LS.set('hlvl',humanLvl);xcache={};analysePos()};
+let xcache={},xdown=false;
+async function explorer(fen){const k=humanLvl+fen;if(xcache[k])return xcache[k];if(xdown)return null;
+  try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),6000);const r=await fetch(`https://explorer.lichess.ovh/lichess?variant=standard&speeds=blitz,rapid,classical&ratings=${RATE[humanLvl]}&moves=12&topGames=0&recentGames=0&fen=${encodeURIComponent(fen)}`,{signal:ctl.signal});if(!r.ok)throw 0;const j=await r.json();return xcache[k]=j}
+  catch(e){xdown=true;document.getElementById('trapBox').innerHTML='<p class="note">Real-player numbers come from the Lichess game database and load on the published GitHub site. They are not available here right now.</p>';return null}}
+const share=(m,tot)=>Math.round(100*(m.white+m.draws+m.black)/tot);
+async function humanReplies(f2,box){const j=await explorer(f2);if(!j||!box.isConnected)return;const tot=j.moves.reduce((a,m)=>a+m.white+m.draws+m.black,0);if(!tot)return;
+  box.querySelectorAll('.sn').forEach(b=>{const u=b.dataset.path.split(',').pop();const m=j.moves.find(x=>x.uci===u);const s=document.createElement('small');s.className='hum';s.textContent=m?`players at your level choose this ${share(m,tot)}% of the time`:'players rarely choose this';b.appendChild(s)});
+  const extra=j.moves.filter(m=>!box.querySelector(`[data-path$="${m.uci}"]`)).slice(0,1);
+  if(extra.length&&share(extra[0],tot)>=15){const m=extra[0];const d=document.createElement('div');d.className='srep';d.innerHTML=`<button class="sn s2" style="--c:#9fd3ff" data-path="${esc(box.previousElementSibling.dataset.path+','+m.uci)}"><b>${esc(m.san)}</b><span class="pp">${share(m,tot)}% of players</span><small>Popular with real players, not in the engine's top 3</small></button>`;box.appendChild(d)}}
+async function traps(fen){const tb=document.getElementById('trapBox');tb.innerHTML='';const j=await explorer(fen);if(!j||fen!==og.fen())return;
+  const tot=j.moves.reduce((a,m)=>a+m.white+m.draws+m.black,0);if(tot<50){tb.innerHTML='<p class="note">Few real games reach this position.</p>';return}
+  const side=og.turn();const ms=j.moves.filter(m=>(m.white+m.draws+m.black)/tot>=0.03).slice(0,6);if(!ms.length)return;
+  const r=await ask(fen,{multipv:ms.length,depth:12,ms:600,searchmoves:ms.map(m=>m.uci)});if(!r||fen!==og.fen())return;
+  const out=[];for(const m of ms){const l=r.find(x=>x.uci===m.uci);if(!l)continue;const g=m.white+m.draws+m.black;const hs=Math.round(100*((side==='w'?m.white:m.black)+m.draws/2)/g),es=wpct(l);
+    if(hs-es>=7)out.push(`<div class="trap"><b>${esc(m.san)} — trap worth knowing.</b> The engine gives it ${es}%, but real players score ${hs}% with it: opponents often go wrong.</div>`);
+    else if(es-hs>=10)out.push(`<div class="trap"><b>${esc(m.san)} — tricky to play.</b> The engine likes it (${es}%), but real players only score ${hs}%: it's easy to go wrong afterwards.</div>`)}
+  tb.innerHTML=out.join('')||`<p class="note">No traps here: real players score about what the engine expects.</p>`}
+
+// --- X-ray: control heat map + pawn skeleton ---
+function attacks(){const bd=og.board(),A=Array.from({length:8},()=>Array(8).fill(0));const add=(r,c,s)=>{if(r>=0&&r<8&&c>=0&&c<8)A[r][c]+=s};
+  for(let r=0;r<8;r++)for(let c=0;c<8;c++){const p=bd[r][c];if(!p)continue;const s=p.color==='w'?1:-1;
+    if(p.type==='p'){const dr=p.color==='w'?-1:1;add(r+dr,c-1,s);add(r+dr,c+1,s)}
+    else if(p.type==='n')[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]].forEach(([a,b])=>add(r+a,c+b,s));
+    else if(p.type==='k')for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)if(a||b)add(r+a,c+b,s);
+    else{const dirs=[];if(p.type!=='b')dirs.push([1,0],[-1,0],[0,1],[0,-1]);if(p.type!=='r')dirs.push([1,1],[1,-1],[-1,1],[-1,-1]);
+      for(const [a,b] of dirs){let rr=r+a,cc=c+b;while(rr>=0&&rr<8&&cc>=0&&cc<8){A[rr][cc]+=s;if(bd[rr][cc])break;rr+=a;cc+=b}}}}
+  return A}
+function drawXray(){if(!xray)return;const A=attacks();let s='';for(let r=0;r<8;r++)for(let c=0;c<8;c++){const v=A[r][c];if(!v)continue;const sq=String.fromCharCode(97+c)+(8-r);const [x,y]=xy(sq);
+  const a=Math.min(.6,.18*Math.abs(v));s+=`<rect x="${x-50}" y="${y-50}" width="100" height="100" fill="${v>0?`rgba(60,207,110,${a})`:`rgba(226,72,61,${a})`}"/><text x="${x+36}" y="${y-30}" font-size="22" font-weight="700" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke" text-anchor="end">${v>0?'+':''}${v}</text>`}
+  mar.insertAdjacentHTML('afterbegin',s);mb.querySelectorAll('button').forEach(b=>{const p=og.get(b.dataset.sq);if(p&&p.type==='p')b.dataset.pawn=1})}
+document.getElementById('oXray').onclick=e=>{xray=!xray;e.target.setAttribute('aria-pressed',xray);mb.classList.toggle('xray',xray);drawMap();if(!xray)showTop();else{mar.innerHTML='';drawXray()}};
+
+// --- opening songs ---
+const SCALE=[0,2,4,5,7,9,11,12];
+document.getElementById('oSong').onclick=()=>{const h=og.history({verbose:true});if(!h.length){celebrate('Make a few moves first, then play the line as a song.');return}const was=sndOn;sndOn=true;
+  h.forEach((m,i)=>{const [f0,t]=INST[m.piece];const deg=SCALE[+m.to[1]-1],oct=m.color==='w'?1:0.5;const f=261.63*Math.pow(2,deg/12)*oct*(1+(m.to.charCodeAt(0)-97)/32);tone(f,.4,t,.16,i*.38);if(m.color==='b')tone(f/2,.4,'sine',.08,i*.38)});
+  setTimeout(()=>sndOn=was,h.length*380+500)};
+
+// --- feel: per-piece buzz on select ---
+const BUZZ={p:[12],n:[10,40,10],b:[35],r:[70],q:[15,25,15,25,15],k:[90,40,90]};
+mb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=og&&og.get(b.dataset.sq);if(p&&osel===b.dataset.sq){try{navigator.vibrate&&navigator.vibrate(BUZZ[p.type])}catch(e){}}});
+
+// --- speak your move ---
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;const micB=document.getElementById('oMic');
+const NUMW={one:1,won:1,two:2,to:2,too:2,three:3,four:4,for:4,five:5,six:6,sicks:6,seven:7,eight:8,ate:8};
+const PW={knight:'n',night:'n',nite:'n',bishop:'b',rook:'r',rock:'r',queen:'q',king:'k',pawn:'p'};
+function parseSpeech(t){t=t.toLowerCase().replace(/-/g,' ');if(/long castle|castle long|queen side/.test(t))return og.moves({verbose:true}).find(m=>m.flags.includes('q'));if(/castle/.test(t))return og.moves({verbose:true}).find(m=>m.flags.includes('k'));
+  const w=t.split(/\s+/).map(x=>NUMW[x]?String(NUMW[x]):x);const joined=w.join(' ').replace(/\b([a-h])\s+([1-8])\b/g,'$1$2').replace(/\b(see|sea)\s?([1-8])/g,'c$2').replace(/\b(bee|be)\s?([1-8])/g,'b$2').replace(/\b(dee)\s?([1-8])/g,'d$2').replace(/\b(gee)\s?([1-8])/g,'g$2').replace(/\b(eh|ay)\s?([1-8])/g,'a$2');
+  const sq=(joined.match(/\b[a-h][1-8]\b/g)||[]).pop();if(!sq)return null;let type=null;for(const [k,v] of Object.entries(PW))if(joined.includes(k)){type=v;break}
+  const c=og.moves({verbose:true}).filter(m=>m.to===sq&&(!type||m.piece===type));return c.length===1?c[0]:c.find(m=>m.piece==='p')||c[0]}
+if(!SR){micB.title='Voice moves need Chrome or Safari';}
+micB.onclick=()=>{if(!SR){celebrate('Voice moves need Chrome or Safari on the published site.');return}
+  try{const r=new SR();r.lang='en-US';r.interimResults=false;r.maxAlternatives=3;micB.textContent='Listening…';
+    r.onresult=e=>{micB.textContent='Speak a move';const alts=[...e.results[0]].map(a=>a.transcript);let mv=null;for(const a of alts){mv=parseSpeech(a);if(mv)break}
+      if(mv){playMove(mv.from,mv.to)}else{document.getElementById('sfst').textContent=`Heard "${alts[0]}" — try "knight f3" or "e4".`;tone(150,.3,'sawtooth',.1)}};
+    r.onerror=()=>{micB.textContent='Speak a move';document.getElementById('sfst').textContent='The microphone is blocked here. It works on the published site.'};r.onend=()=>{micB.textContent='Speak a move'};r.start()}catch(e){micB.textContent='Speak a move'}};
+
+// --- tilt the board with the phone ---
+let tiltOn=false;const mbw=document.querySelector('.mb');
+function onTilt(e){const x=Math.max(-20,Math.min(20,(e.gamma||0)/2)),y=Math.max(-20,Math.min(20,((e.beta||45)-45)/2));mbw.style.transform=`perspective(900px) rotateX(${-y}deg) rotateY(${x}deg)`}
+document.getElementById('oTilt').onclick=async e=>{tiltOn=!tiltOn;e.target.setAttribute('aria-pressed',tiltOn);mbw.classList.toggle('tilt',tiltOn);
+  if(tiltOn){try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission){const p=await DeviceOrientationEvent.requestPermission();if(p!=='granted')throw 0}addEventListener('deviceorientation',onTilt)}catch(err){tiltOn=false;e.target.setAttribute('aria-pressed',false);document.getElementById('sfst').textContent='Tilt needs a phone and the published site.'}}
+  else{removeEventListener('deviceorientation',onTilt);mbw.style.transform=''}};
+
+// --- play from here (map -> play tab) ---
+document.getElementById('oPlay').onclick=()=>{if(!game)return;game.load(og.fen());sel=null;last=null;setMode(true);draw();document.getElementById('play').scrollIntoView({behavior:'smooth'});if(game.turn()==='b'){thinking=true;draw();setTimeout(cpu,300)}};
+document.querySelectorAll('[data-fen]').forEach(b=>b.onclick=()=>{if(!game)return;game.load(b.dataset.fen);sel=null;last=null;setMode(true);draw();document.getElementById('play').scrollIntoView({behavior:'smooth'})});
+
+// --- puzzles ---
+function puzzleDone(){const p=MODE.p;ST.puzzles=ST.puzzles.filter(x=>x!==p);const d=day();d.good++;d.moves++;save();setLM(null);celebrate(ST.puzzles.length?`Solved! ${ST.puzzles.length} puzzles left.`:'Solved! That was your last puzzle.')}
+document.getElementById('pzGo').onclick=()=>{if(!ST.puzzles.length){celebrate('No puzzles yet. Mistakes on the map or in a reviewed game appear here.');document.getElementById('open').scrollIntoView({behavior:'smooth'});return}
+  const p=ST.puzzles[Math.floor(Math.random()*ST.puzzles.length)];og=new Chess(p.fen);osel=null;olast=null;drawMap();analysePos();
+  setLM({type:'puzzle',p},`Puzzle: ${og.turn()==='w'?'White':'Black'} to move. ${p.played?`In the game, ${p.played} was played. `:''}Find a better move.`);document.getElementById('open').scrollIntoView({behavior:'smooth'})};
+document.getElementById('pzClear').onclick=()=>{ST.puzzles=[];save()};
+
+// --- set up position / photo ---
+document.getElementById('fenGo').onclick=()=>{const f=document.getElementById('fenIn').value.trim();const g=new Chess();if(!f||!g.load(f)){document.getElementById('fenIn').setCustomValidity('That position code is not valid');document.getElementById('fenIn').reportValidity();return}og=g;setLM(null);osel=null;olast=null;drawMap();analysePos();document.getElementById('open').scrollIntoView({behavior:'smooth'})};
+document.getElementById('fenIn').oninput=e=>e.target.setCustomValidity('');
+document.getElementById('photoIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=document.getElementById('photo');im.src=URL.createObjectURL(f);im.style.display='block'};
+
+// --- game review (Lichess-style accuracy marks) ---
+document.getElementById('rvGo').onclick=async()=>{const st=document.getElementById('rvStatus');const g=new Chess();if(!g.load_pgn(document.getElementById('rvPgn').value.trim(),{sloppy:true})){st.textContent='That game could not be read. Paste the moves or a full PGN.';return}
+  const hist=g.history({verbose:true});if(!hist.length){st.textContent='No moves found.';return}if(!sfReady){st.textContent='The engine is still starting. Try again in a moment.';return}
+  const h=new Chess();const fens=[h.fen()];hist.forEach(m=>{h.move(m.san);fens.push(h.fen())});const W=[];let bookUntil=0;
+  {const sans=hist.map(m=>m.san);for(let i=1;i<=sans.length;i++)if(ONAMES[sans.slice(0,i).join(' ')])bookUntil=i}
+  for(let i=0;i<fens.length;i++){st.textContent=`Stockfish is checking move ${Math.ceil((i+1)/2)} of ${Math.ceil(fens.length/2)}…`;const gg=new Chess(fens[i]);
+    if(gg.in_checkmate()){W.push(gg.turn()==='w'?0:100);continue}if(gg.game_over()){W.push(50);continue}
+    const r=await ask(fens[i],{multipv:1,depth:12,ms:350});if(!r||!r[0]){st.textContent='Review stopped because the map board changed. Press Analyse again.';return}const p=wpct(r[0]);W.push(gg.turn()==='w'?p:100-p);hist[i]&&(hist[i].best=r[0].uci)}
+  const marks=hist.map((m,i)=>{const drop=m.color==='w'?W[i]-W[i+1]:W[i+1]-W[i];return drop>=30?'blun':drop>=20?'mist':drop>=10?'inacc':''});
+  let added=0;hist.forEach((m,i)=>{if((marks[i]==='mist'||marks[i]==='blun')&&m.best&&ST.puzzles.length<200){ST.puzzles.push({fen:fens[i],best:m.best,played:m.san,src:'game'});added++}});save();
+  const svg=document.getElementById('rvgraph');const Wd=svg.clientWidth||340,H=160;svg.setAttribute('viewBox',`0 0 ${Wd} ${H}`);const sx=i=>(i/(W.length-1||1))*Wd,sy=v=>H-(v/100)*H;
+  svg.innerHTML=`<path d="M0,${H} ${W.map((v,i)=>`L${sx(i)},${sy(v)}`).join(' ')} L${Wd},${H}Z" fill="#fff6e4" opacity=".85"/><line x1="0" x2="${Wd}" y1="${H/2}" y2="${H/2}" stroke="#d4a640" stroke-dasharray="4 4"/>${marks.map((k,i)=>k?`<circle cx="${sx(i+1)}" cy="${sy(W[i+1])}" r="5" fill="${k==='blun'?'#b3261e':k==='mist'?'#e07a1f':'#f2c230'}"/>`:'').join('')}`;
+  document.getElementById('rvmoves').innerHTML=hist.map((m,i)=>`<button class="${marks[i]}" data-i="${i}">${m.color==='w'?Math.ceil((i+1)/2)+'. ':''}${esc(m.san)}${marks[i]==='blun'?'??':marks[i]==='mist'?'?':marks[i]==='inacc'?'?!':''}</button>`).join('');
+  const cnt=k=>marks.filter(x=>x===k).length;st.textContent=`Done. ${bookUntil?`You followed known opening theory for ${Math.ceil(bookUntil/2)} moves (${ONAMES[hist.slice(0,bookUntil).map(m=>m.san).join(' ')]}). `:''}Inaccuracies ${cnt('inacc')}, mistakes ${cnt('mist')}, blunders ${cnt('blun')}. ${added} new puzzles saved. Tap a move to open it on the map.`;
+  document.getElementById('rvmoves').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;og=new Chess(fens[i]);setLM(null);osel=null;olast=null;drawMap();analysePos();document.getElementById('open').scrollIntoView({behavior:'smooth'})}};
+
+// --- learning profiles ---
+const PROF={adhd:['Short rounds: reviews stop after 6 moves, and every line ends with a reward.',{sound:true}],autism:['Calm mode: no chimes, no wiggling or pop-ups; the hint piece gets a steady green outline instead.',{sound:false,cls:'calm'}],dyslexia:['Easier reading is on: Lexend font with wider spacing.',{easy:true}],lowvision:['Big text and a high-contrast board are on.',{big:true,cls:'hc'}],motor:['Bigger buttons, and use Speak a move to play by voice.',{cls:'motor'}]};
+function applyProfile(p){document.body.classList.remove('p-adhd','calm','hc','motor');const n=document.getElementById('profNote');if(!p){n.textContent='';return}const [t,o]=PROF[p];n.textContent=t;document.body.classList.add('p-'+p);if(o.cls)document.body.classList.add(o.cls);
+  if('sound' in o){sndOn=o.sound;const b=document.getElementById('oSnd');b.textContent=sndOn?'Sound on':'Sound off';b.setAttribute('aria-pressed',sndOn)}
+  if(o.easy&&!document.body.classList.contains('easy'))document.getElementById('easy').click();if(o.big&&!document.body.classList.contains('big'))document.getElementById('big').click()}
+const prof=document.getElementById('profile');prof.value=LS.get('profile','');applyProfile(prof.value);prof.onchange=()=>{LS.set('profile',prof.value);applyProfile(prof.value)};
+
+// --- teacher codes ---
+document.getElementById('tcCopy').onclick=async e=>{const code='GDP1:'+btoa(unescape(encodeURIComponent(JSON.stringify({days:ST.days,learned:ST.learned,puzzles:ST.puzzles.slice(0,20),deck:{}}))));try{await navigator.clipboard.writeText(code);e.target.textContent='Copied'}catch(err){document.getElementById('tcIn').value=code;e.target.textContent='Code is in the box below — copy it'}setTimeout(()=>e.target.textContent='Copy my progress code',3000)};
+document.getElementById('tcAssign').onclick=()=>{const names=Object.keys(ST.deck);const out=document.getElementById('tcOut');if(!names.length){out.innerHTML='<p class="note">Your review deck is empty. Reach some named openings on the map first.</p>';return}document.getElementById('tcIn').value='GDA1:'+btoa(unescape(encodeURIComponent(JSON.stringify(Object.fromEntries(names.map(n=>[n,ST.deck[n].line]))))));out.innerHTML=`<p class="note">Assignment code for ${names.length} lines is in the box above. Send it to the learner.</p>`};
+document.getElementById('tcGo').onclick=()=>{const v=document.getElementById('tcIn').value.trim(),out=document.getElementById('tcOut');try{const j=JSON.parse(decodeURIComponent(escape(atob(v.slice(5)))));
+  if(v.startsWith('GDP1:')){renderReport({days:j.days||{},learned:j.learned||[],puzzles:j.puzzles||[]})}
+  else if(v.startsWith('GDA1:')){let n=0;for(const [k,l] of Object.entries(j)){if(Array.isArray(l)&&!ST.deck[k]){ST.deck[k]={line:l.map(String),box:0,due:today()};n++}}save();out.innerHTML=`<p class="note">${n} assigned lines added to your review deck and due today.</p>`}
+  else throw 0}catch(e){out.innerHTML='<p class="note">That code could not be read.</p>'}};
+
+// --- offline app ---
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname)){navigator.serviceWorker.register('sw.js').then(()=>{document.getElementById('pwaNote').textContent='Offline mode is ready on this device.'}).catch(()=>{})}else document.getElementById('pwaNote').textContent='Offline mode switches on when you open the published GitHub site.';
+renderReport();new ResizeObserver(()=>forecast()).observe(document.getElementById('fcgraph'));
+
+// ===== Reader: recorded voices =====
+const RS='header h1, header .title p, .doors a, section h2, section .wrap > p:not(.oname):not(.oidea), .mapw .note, .card h3, .card p, .pts li, .flow div, .steps li, .chap';
+const VOX=[['heart','Heart'],['michael','Michael'],['emma','Emma'],['george','George']];
+const blocks=[...document.querySelectorAll(RS)];
+let vi=0;try{vi=+localStorage.getItem('gd-voice')||0}catch(e){}
+const au=new Audio();let cur=-1,playing=false;
+const vb=document.getElementById('vVoice'),rb=document.getElementById('vRead'),sb=document.getElementById('vStop');
+const setV=()=>{vb.textContent='Voice: '+VOX[vi][1]};setV();
+vb.onclick=()=>{vi=(vi+1)%VOX.length;setV();try{localStorage.setItem('gd-voice',vi)}catch(e){};if(playing)play(cur)};
+function mark(){blocks.forEach((b,i)=>b.classList.toggle('reading',i===cur&&cur>=0))}
+function play(i){if(i<0||i>=blocks.length){stop();return}cur=i;au.src=`audio/${VOX[vi][0]}/${i}.mp3`;au.play().then(()=>{playing=true;rb.textContent='Pause'}).catch(()=>{});mark();const r=blocks[i].getBoundingClientRect();if(r.top<70||r.bottom>innerHeight)blocks[i].scrollIntoView({block:'center',behavior:'smooth'})}
+function pause(){au.pause();playing=false;rb.textContent='Read aloud'}
+function stop(){au.pause();playing=false;cur=-1;rb.textContent='Read aloud';mark()}
+au.onended=()=>play(cur+1);
+rb.onclick=()=>{if(playing)pause();else if(cur>=0&&au.src){au.play().then(()=>{playing=true;rb.textContent='Pause'}).catch(()=>{})}else play(0)};
+sb.onclick=stop;
+blocks.forEach((b,i)=>{b.classList.add('rd');
+  b.addEventListener('dblclick',e=>{e.preventDefault();play(i)});
+  let lt=0;b.addEventListener('touchend',e=>{const t=Date.now();if(t-lt<320){e.preventDefault();play(i)}lt=t});
+  b.addEventListener('click',e=>{if(playing&&e.detail===1)setTimeout(()=>{if(playing&&Date.now()-0)pause()},280)})});
+}
+</script>
+</body>
+</html>
