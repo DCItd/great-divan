@@ -96,7 +96,7 @@ const Engine={w:null,ready:false,dead:false,cur:null,q:[],
  flush(){this.q.forEach(j=>j.res(null));this.q=[];if(this.cur){this.cur.res(null);this.cur=null}},
  on(l){if(l==='readyok'&&!this.ready){this.ready=true;this.pump();return}const j=this.cur;if(!j)return;
   if(l.startsWith('info')&&l.includes(' pv ')&&!l.includes('bound')){const mp=+(l.match(/ multipv (\d+)/)||[0,1])[1],cp=l.match(/ score cp (-?\d+)/),mt=l.match(/ score mate (-?\d+)/),d=+(l.match(/ depth (\d+)/)||[0,0])[1],pv=l.split(' pv ')[1].trim().split(/\s+/);j.lines[mp-1]={uci:pv[0],pv,depth:d,cp:cp?+cp[1]:null,mate:mt?+mt[1]:null}}
-  else if(l.startsWith('bestmove')){this.cur=null;if(j.aborted){if(j.requeue)this.add(j);else j.res(null)}else{const out=j.lines.filter(Boolean);if(!out.length){const bm=l.split(' ')[1];if(bm&&bm!=='(none)')out.push({uci:bm,pv:[bm],depth:0,cp:0,mate:null})}j.res(out)}this.pump()}},
+  else if(l.startsWith('bestmove')){this.cur=null;if(j.aborted){if(j.requeue)this.add(j);else j.res(null)}else{const bm=l.split(' ')[1],seen={};for(const x of j.lines.filter(Boolean)){const o=seen[x.uci];if(!o||x.depth>o.depth)seen[x.uci]=x}const out=Object.values(seen).sort((a,b)=>cpOf(b)-cpOf(a)),i=out.findIndex(x=>x.uci===bm);if(i>0)out.unshift(out.splice(i,1)[0]);if(!out.length&&bm&&bm!=='(none)')out.push({uci:bm,pv:[bm],depth:0,cp:0,mate:null});j.res(out)}this.pump()}},
  add(j){j.aborted=false;j.lines=[];const i=this.q.findIndex(x=>x.pri<j.pri);if(i<0)this.q.push(j);else this.q.splice(i,0,j)},
  pump(){if(!this.ready||this.cur||!this.q.length)return;const j=this.cur=this.q.shift(),o=j.o,w=this.w;
   w.postMessage('setoption name MultiPV value '+(o.multipv||1));w.postMessage('setoption name Skill Level value '+(o.skill==null?20:o.skill));

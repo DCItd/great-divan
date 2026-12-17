@@ -5,6 +5,7 @@ R='/home/claude/gd'; SRC=R+'/src'; SITE=R+'/site'
 BUILD=time.strftime('%Y%m%d-%H%M%S')
 subprocess.run(['python3',R+'/content/hero_build.py'],check=True)
 subprocess.run(['python3',R+'/content/scenes_build.py'],check=True)
+subprocess.run(['python3',R+'/content/illus_build.py'],check=True)
 txt=json.load(open(R+'/content/say_ui.json'))
 n=800
 wav=b'RIFF'+struct.pack('<I',36+n)+b'WAVEfmt '+struct.pack('<IHHIIHH',16,1,1,8000,8000,1,8)+b'data'+struct.pack('<I',n)+bytes([128])*n
@@ -14,7 +15,7 @@ js="(function(){'use strict';\nconst TXT="+json.dumps(txt,ensure_ascii=False)+";
 os.makedirs(SITE+'/js',exist_ok=True); os.makedirs(SITE+'/css',exist_ok=True)
 open(SITE+'/js/app.js','w').write(js.replace('__BUILD__',BUILD))
 open(SITE+'/css/app.css','w').write(open(SRC+'/app.css').read())
-html=open(SRC+'/index.html').read().replace('<!--CHARS-->',open(SRC+'/chars.svg').read()).replace('<!--SCENES-->',open(SRC+'/scenes.svg').read()).replace('<!--HERO-->',open(SRC+'/hero.svg').read()).replace('__BUILD__',BUILD)
+html=open(SRC+'/index.html').read().replace('<!--CHARS-->',open(SRC+'/chars.svg').read()).replace('<!--SCENES-->',open(SRC+'/scenes.svg').read()+open(SRC+'/illus.svg').read()).replace('<!--HERO-->',open(SRC+'/hero.svg').read()).replace('__BUILD__',BUILD)
 open(SITE+'/index.html','w').write(html)
 # which narration clips exist, per voice (the page falls back to the first voice for any that are missing)
 h=lambda t: hashlib.md5(t.encode()).hexdigest()[:8]
@@ -34,7 +35,7 @@ for v in have:
     if not full[v]: have[v]={}
 json.dump({'have':have,'full':full,'hash':{k:h(t)[:6] for k,t in says.items()}},open(SITE+'/audio/have.json','w'),separators=(',',':'))
 pieces=[f'img/p/{c}{t}.svg' for c in 'wb' for t in 'KQRBNP']
-core=['./','css/app.css?v='+BUILD,'js/app.js?v='+BUILD,'js/chess.js','data/lessons.json?v='+BUILD,'audio/vocab.json?v='+BUILD,'audio/have.json?v='+BUILD,'icon-192.png','manifest.webmanifest','fonts/bangers.woff2','fonts/sourcesans3.woff2','fonts/lexend.woff2']+pieces
+core=['./','css/app.css?v='+BUILD,'js/app.js?v='+BUILD,'js/chess.js','data/lessons.json?v='+BUILD,'audio/vocab.json?v='+BUILD,'audio/have.json?v='+BUILD,'icon-192.png','manifest.webmanifest','fonts/bangers.woff2','fonts/sourcesans3.woff2','fonts/lexend.woff2','img/wood-l.jpg','img/wood-d.jpg']+pieces
 open(SITE+'/sw.js','w').write("""// offline support: the page itself is always fetched fresh when there is a connection
 const V='gd-%s',CORE=%s;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});

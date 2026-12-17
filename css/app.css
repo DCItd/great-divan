@@ -1,7 +1,7 @@
 @font-face{font-family:Bangers;src:url(../fonts/bangers.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Source Sans 3";src:url(../fonts/sourcesans3.woff2) format("woff2");font-weight:200 900;font-display:swap}
 @font-face{font-family:Lexend;src:url(../fonts/lexend.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--ink:#140c08;--paper:#f6ead0;--paper2:#ead9b4;--wood:#1b110b;--wood2:#2b1a10;--wood3:#3d2616;--brass:#e3aa3c;--brass2:#b9831f;--ox:#8f2b25;--felt:#1f5c44;--ivory:#f4ead5;--mute:#cdbb9e;--g:#2fbf71;--y:#f2b830;--r:#e2483d;--b:#3f98f5;--lsq:#f0d9b5;--dsq:#b58863;--fs:20px;--bs:320px}
+:root{--ink:#140c08;--paper:#f6ead0;--paper2:#ead9b4;--wood:#1b110b;--wood2:#2b1a10;--wood3:#3d2616;--brass:#e3aa3c;--brass2:#b9831f;--ox:#8f2b25;--felt:#1f5c44;--ivory:#f4ead5;--mute:#cdbb9e;--g:#2fbf71;--y:#f2b830;--r:#e2483d;--b:#3f98f5;--lsq:#d09a58;--dsq:#3a2518;--fs:20px;--bs:320px}
 *{box-sizing:border-box;min-width:0}
 html{height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--wood);color:var(--ivory);font:var(--fs)/1.45 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;background-image:radial-gradient(#0000002e 1px,transparent 1.4px);background-size:7px 7px}
@@ -266,3 +266,34 @@ details.ch .scn{display:block;width:100%;border:2.5px solid var(--ink);border-ra
 .card.has-scn h3{font-size:clamp(22px,calc(var(--bs)/9.6),50px)}.card h3.long{font-size:clamp(19px,calc(var(--bs)/12),40px)}
 .card.has-scn p{font-size:clamp(13px,calc(var(--bs)/22.5),20px);padding:.35em .55em;line-height:1.26}
 .card.has-scn .btn{min-height:40px}
+body.easy .card h3,body.easy .hero .ttl h1{-webkit-text-stroke:0;text-shadow:none}body.easy .bhead h2,body.easy h2.sec{text-shadow:none}
+/* the board is drawn after the original Simpson's-in-the-Strand board: honey and near-black worn wood */
+.sq{background-image:url(../img/wood-d.jpg);background-size:600% 600%;color:#d9b98a}.sq.l{background-image:url(../img/wood-l.jpg);color:#5a3a1c}
+body.hc .sq{background-image:none}
+.sq.tgt::after{background:rgba(255,246,224,.62);box-shadow:0 0 0 2px rgba(20,12,8,.55)}.sq.l.tgt::after{background:rgba(20,12,8,.36);box-shadow:none}
+.sq.cap::after{border-color:rgba(255,246,224,.72)}.sq.l.cap::after{border-color:rgba(20,12,8,.42)}
+.sq.last::before{background:rgba(255,206,60,.5)}
+.pc.bK,.pc.bQ,.pc.bR,.pc.bB,.pc.bN,.pc.bP{filter:drop-shadow(0 0 1.2px #f6ead0) drop-shadow(0 0 1px #f6ead0)}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:0 0 16px;align-items:start}
+.pan{margin:0;padding:8px 8px 10px}.pan svg{display:block;width:100%;border:2.5px solid var(--ink)}.pan figcaption{font-size:.8em;line-height:1.3;padding:8px 4px 0}
+.plqb{padding:15% 5%;border:2.5px solid var(--ink);background:conic-gradient(#3a2518 25%,#d09a58 0 50%,#3a2518 0 75%,#d09a58 0) 0 0/50% 100%}.plqb svg{border:0}
+.hero .pre{position:absolute;z-index:3;left:50%;top:50%;width:min(76%,calc(min(78dvh,680px)*.6));background:var(--paper);border:4px solid var(--ink);box-shadow:8px 8px 0 #000;padding:8px 8px 4px;transform:translate(-50%,-50%) scale(0);opacity:0;pointer-events:none;text-align:center}
+.hero .pre svg{display:block;width:100%;border:2.5px solid var(--ink)}.hero .pre .plqb svg{border:0}
+.hero .pre b{display:block;font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:.04em;font-size:clamp(17px,4.6vw,24px);color:var(--ink);padding:5px 0 2px}
+.hero.preroll .pre.a{animation:prea 2.3s cubic-bezier(.2,1.2,.4,1) both}.hero.preroll .pre.b{animation:prea 2.3s 2.3s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes prea{0%{transform:translate(-50%,-50%) scale(.3) rotate(-8deg);opacity:0}14%{transform:translate(-50%,-50%) scale(1.04) rotate(1.5deg);opacity:1}20%,84%{transform:translate(-50%,-50%) scale(1) rotate(-1deg);opacity:1}100%{transform:translate(-125%,-50%) scale(.9) rotate(-10deg);opacity:0}}
+/* the camera hops in, blinks, flashes and hands over a snapshot */
+.snap{position:fixed;inset:0;z-index:60;display:grid;place-items:center;pointer-events:none}
+.snap .fl{position:absolute;inset:0;background:#fff;opacity:0;animation:sflash 1.25s linear both}
+@keyframes sflash{0%,33%{opacity:0}37%{opacity:.95}58%,100%{opacity:0}}
+.snap .cam{position:relative;width:min(56vw,240px);animation:scam 1.25s cubic-bezier(.2,1.4,.4,1) both}
+.snap .cam svg{display:block;width:100%;position:relative}
+@keyframes scam{0%{transform:translateY(60vh) rotate(-25deg) scale(.4)}26%{transform:translateY(0) rotate(6deg) scale(1.05)}34%{transform:rotate(-3deg) scale(.96)}42%,84%{transform:rotate(0) scale(1);opacity:1}100%{transform:translateY(-8vh) scale(.9);opacity:0}}
+.snap .iris{transform-box:fill-box;transform-origin:center;animation:siris 1.25s linear both}
+@keyframes siris{0%,28%{transform:scale(0)}36%{transform:scale(1)}46%,100%{transform:scale(0)}}
+.snap .pola{position:absolute;left:27%;top:60%;width:46%;aspect-ratio:1/1.16;background:#fff;border:3px solid var(--ink);box-shadow:3px 3px 0 #000;padding:5% 5% 0;z-index:-1;animation:spola 1.25s cubic-bezier(.3,.8,.3,1) both}
+.snap .pola i{display:block;width:100%;aspect-ratio:1;border:2px solid var(--ink);background:conic-gradient(#3a2518 25%,#d09a58 0 50%,#3a2518 0 75%,#d09a58 0) 0 0/50% 50%}
+@keyframes spola{0%,44%{transform:translateY(-60%) scale(.8);opacity:0}50%{opacity:1}82%,100%{transform:translateY(38%) rotate(7deg);opacity:1}}
+.snap .clk{position:absolute;left:50%;top:20%;font:400 clamp(40px,14vw,84px)/1 Bangers,Impact,sans-serif;color:var(--y);-webkit-text-stroke:2px #000;text-shadow:4px 4px 0 #000;transform:translate(-50%,0) rotate(-10deg) scale(0);animation:sclk 1.25s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes sclk{0%,35%{transform:translate(-50%,0) rotate(-10deg) scale(0)}45%,84%{transform:translate(-50%,0) rotate(-10deg) scale(1);opacity:1}100%{transform:translate(-50%,-30%) rotate(-10deg) scale(1);opacity:0}}
+.top .tbtn{width:42px}

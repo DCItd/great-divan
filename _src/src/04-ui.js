@@ -20,7 +20,7 @@ const Sheet={opener:null,low:false,
 };
 const row=(icon,label,act,sub)=>`<li><button type="button" class="item" data-a="${act}">${ic(icon)}<span><b>${esc(label)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span></button></li>`;
 const UI={tab:'story',rv:null,
- init(){Sheet.init();$$('.tabs button').forEach(b=>{b.onclick=()=>{ac();this.goTab(b.dataset.tab)}});$('#btnMenu').onclick=()=>this.menu();$('#home').onclick=()=>this.goTab('story');$('#csay').onclick=()=>{ac();if(!S.sound){toast('Sound is off. Turn it on in the menu.');return}const k=!M?null:M===Modes.lesson?'o-'+M.id:M===Modes.plan?'p-'+M.id:M===Modes.ending?'e-'+M.id:M===Modes.hub?'ui-sec-'+M.k:M===Modes.explore&&!G.history().length?'ui-map':null,m=lastMove(),busy=M&&(M.phase==='play'||M.phase==='watch'||M.phase==='demo')&&m;if(k&&!busy&&Reader.has(k)){Voice.stop();Reader.one(k)}else if(m)Voice.say(moveKeys(m));else $('#coach').classList.toggle('open')};
+ init(){Sheet.init();$$('.tabs button').forEach(b=>{b.onclick=()=>{ac();this.goTab(b.dataset.tab)}});$('#btnMenu').onclick=()=>this.menu();$('#btnCam').onclick=()=>{ac();Sheet.close();Vision.snap()};$('#home').onclick=()=>this.goTab('story');$('#csay').onclick=()=>{ac();if(!S.sound){toast('Sound is off. Turn it on in the menu.');return}const k=!M?null:M===Modes.lesson?'o-'+M.id:M===Modes.plan?'p-'+M.id:M===Modes.ending?'e-'+M.id:M===Modes.hub?'ui-sec-'+M.k:M===Modes.explore&&!G.history().length?'ui-map':null,m=lastMove(),busy=M&&(M.phase==='play'||M.phase==='watch'||M.phase==='demo')&&m;if(k&&!busy&&Reader.has(k)){Voice.stop();Reader.one(k)}else if(m)Voice.say(moveKeys(m));else $('#coach').classList.toggle('open')};
   $('#ctext').onclick=()=>$('#coach').classList.toggle('open');$('#seat').onclick=()=>{ac();this.goTab('open')};$('#replay').onclick=()=>{ac();Hero.play(true)};$('#goNext').onclick=()=>{ac();const d=dueList();if(d.length)go('lesson',{id:d[0],review:true});else go('lesson',{id:nextId('o')})};$('#goDue').onclick=()=>{ac();const d=dueList();if(d.length)go('lesson',{id:d[0],review:true});else toast('Nothing is due today. New lines come back in 1, 3, 7 and 30 days.',4200)};
   window.addEventListener('resize',()=>this.layout());window.addEventListener('orientationchange',()=>setTimeout(()=>this.layout(),300));this.apply();this.story();this.layout()},
  apply(){const b=document.body;b.classList.toggle('easy',!!S.easy);b.classList.toggle('big',!!S.big);b.classList.toggle('calm',!S.story);b.classList.toggle('hc',S.profile==='low');this.layout()},
@@ -34,7 +34,7 @@ const UI={tab:'story',rv:null,
 
  // ---- the story page ----
  story(){const O=Object.keys(DATA.openings.items).length,P=Object.keys(DATA.plans.items).length,E=Object.keys(DATA.endings.items).length;
-  $('#hcap').textContent=TXT['ui-hero'];
+  $('#hcap').textContent=TXT['ui-hero'];$('#capSign').textContent=TXT['ui-sign'];$('#capPlaque').textContent=TXT['ui-plaque'];
   $('#books').innerHTML=[['open','o','Book one · Openings','Cannon Fever',O],['mid','m','Book two · Middlegame','The Forge',P],['end','e','Book three · Endgame',"The King's Walk",E]].map(b=>`<div class="panel book"><small>${b[2]}</small><h3>${b[3]}</h3><p data-say="ui-book-${b[1]}">${esc(TXT['ui-book-'+b[1]].replace(/^Book \w+\. [^.]+\. /,''))}</p><div class="t"><i id="bk-${b[0]}"></i></div><div class="row"><button type="button" class="btn" data-tab="${b[0]}">Open</button><span class="note" id="bn-${b[0]}"></span></div></div>`).join('');
   $('#books').onclick=e=>{const b=e.target.closest('button');if(b){ac();this.goTab(b.dataset.tab)}};
   $('#castp').textContent=TXT['ui-cast'];
@@ -97,11 +97,12 @@ const UI={tab:'story',rv:null,
   box.innerHTML=h;$$('[data-w]',box).forEach(i=>{i.style.width=i.dataset.w+'%'})},
 
  // ---- more: tools for the position on the board ----
- more(){const inBoard=!!M,ex=M===Modes.explore,h=`<ul class="list">${row('flip','Flip the board','flip')}${row('eye',XR?'X-ray: on':'X-ray: who controls each square','xray','Green squares are White\'s, red are Black\'s')}${row('note','Play it as a song','song','Each move is a note. Tunes stick.')}${row('mic','Speak a move','mic','Say "knight f3"')}${row('star',Tilt.on?'Tilt: on':'Tilt the board with the phone','tilt')}${ex?'':row('map','Explore from here','explore','Every move rated by the engine')}${M===Modes.play?'':row('clock','Play the computer from here','playhere')}${row('plus','Set up a position','setup')}${row('camera','Photo of a board','photo','Turn a picture into a position')}${row('book','Share this','share','A link or code for a student')}</ul>`;
+ more(){const inBoard=!!M,ex=M===Modes.explore,h=`<ul class="list">${row('lib','Lesson library','lib')}${row('flip','Flip the board','flip')}${row('eye',XR?'X-ray: on':'X-ray: who controls each square','xray','Green squares are White\'s, red are Black\'s')}${row('note','Play it as a song','song','Each move is a note. Tunes stick.')}${row('mic','Speak a move','mic','Say "knight f3"')}${row('star',Tilt.on?'Tilt: on':'Tilt the board with the phone','tilt')}${ex?'':row('map','Explore from here','explore','Every move rated by the engine')}${M===Modes.play?'':row('clock','Play the computer from here','playhere')}${row('plus','Set up a position','setup')}${row('camera','Photo of a board','photo','Turn a picture into a position')}${row('book','Share this','share','A link or code for a student')}</ul>`;
   Sheet.open('More',h,b=>{b.onclick=async e=>{const x=e.target.closest('[data-a]');if(!x)return;ac();const a=x.dataset.a,fen=G.fen();Sheet.close();
+   if(a==='lib'){this.library(M&&M.tab==='mid'?'p':M&&M.tab==='end'?'e':'o');return}
    if(a==='flip')Board.setFlip(!Board.flip);else if(a==='xray'){XR=!XR;if(XR)xray();else Board.heat(null)}else if(a==='song'){const h=M&&M.it&&M.it.m?M.it.m:G.history();if(!h.length)toast('Make some moves first, then play them as a song.');else song(h,M&&M.it&&M.it.m?null:(G.header().FEN||null))}
    else if(a==='mic')listen();else if(a==='tilt')Tilt.toggle();else if(a==='explore')go('explore',{fen});else if(a==='playhere'){if(new Chess(fen).game_over())toast('The game is already over here.');else{Modes.play.cfg.vs='cpu';go('play',{fen})}}
-   else if(a==='setup')go('setup',{fen});else if(a==='photo')Vision.open();else if(a==='share')this.teacher()}})},
+   else if(a==='setup')go('setup',{fen});else if(a==='photo')Vision.snap();else if(a==='share')this.teacher()}})},
 
  // ---- menu and settings ----
  menu(){const sw=(k,l)=>`<button type="button" class="sw" data-sw="${k}" aria-pressed="${!!S[k]}">${l}</button>`,PR=[['','Standard'],['focus','Short focus'],['dys','Dyslexia'],['calm','Calm'],['low','Low vision']];
@@ -118,7 +119,7 @@ const UI={tab:'story',rv:null,
     const a=x.dataset.a;if(!a)return;
     if(a==='read'){Sheet.close();setTimeout(()=>Reader.from(null),150)}else if(a==='voice'){S.voice=(S.voice+1)%VOX.length;saveS();x.textContent='Voice: '+VOX[S.voice][1];Voice.warm();Voice.say(['fb-well']);if(!Reader.full[VOX[S.voice][0]])toast(`${VOX[S.voice][1]} speaks the moves. The stories are read by Heart until ${VOX[S.voice][1]}'s recordings are finished.`,6000)}
     else if(a==='lichess'){if(S.ltok){S.ltok=null;saveS();this.menu()}else Lichess.connect()}
-    else if(a==='review'){this.review(ST.last?ST.last.pgn:null,ST.last?ST.last.me:null)}else if(a==='puzzles'){Sheet.close();this.puzzles()}else if(a==='photo'){Sheet.close();Vision.open()}else if(a==='setup'){Sheet.close();go('setup',{fen:M?G.fen():null})}
+    else if(a==='review'){this.review(ST.last?ST.last.pgn:null,ST.last?ST.last.me:null)}else if(a==='puzzles'){Sheet.close();this.puzzles()}else if(a==='photo'){Sheet.close();Vision.snap()}else if(a==='setup'){Sheet.close();go('setup',{fen:M?G.fen():null})}
     else if(a==='teacher')this.teacher();else if(a==='install')this.install();else if(a==='help')Sheet.open('How it works',`<p data-say="ui-help">${esc(TXT['ui-help'].replace(/^How it works\. /,''))}</p><p class="note">Everything you learn is saved on this device only. Nothing is sent anywhere.</p>`);
     else if(a==='intro'){Sheet.close();this.goTab('story');Hero.play(true)}else if(a==='credits')this.credits()};
    $('#hlvl',b).onchange=e=>{S.hlvl=e.target.value;saveS();Lichess.cache={}}})},

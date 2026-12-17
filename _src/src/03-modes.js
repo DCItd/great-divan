@@ -62,7 +62,7 @@ Modes.explore={tab:'open',top:null,cache:{},
  h:{canPick:(s,p)=>p.color===G.turn(),move:mv=>Modes.explore.move(mv),select:s=>Modes.explore.select(s),hover:s=>Modes.explore.hover(s)},
  enter(a,t){G=new Chess();if(a.fen)G.load(a.fen);if(a.moves)for(const s of a.moves){if(!G.move(s))break}this.free=!!a.fen;Board.game=G;Board.setFlip(!!a.flip);Board.last=lastMove();Board.render();this.name='';
   setHead(this.free?'Analysis board':'Opening map','');this.acts();coach(this.free?'Analysis board':'The opening map',TXT['ui-map'].replace(/^[^.]+\.\s*/,''),{piece:'b'});this.pos()},
- acts(){setActs([{icon:'undo',label:'Back',fn:()=>this.back()},{icon:'bulb',label:'Best',fn:()=>this.hint()},{icon:'tree',label:'Branches',pri:true,fn:()=>UI.map()},{icon:'lib',label:'Library',fn:()=>UI.library('o')},{icon:'more',label:'More',fn:()=>UI.more()}])},
+ acts(){setActs([{icon:'undo',label:'Back',fn:()=>this.back()},{icon:'bulb',label:'Best',fn:()=>this.hint()},{icon:'tree',label:'Branches',pri:true,fn:()=>UI.map()},{icon:'camera',label:'Photo',fn:()=>Vision.snap()},{icon:'more',label:'More',fn:()=>UI.more()}])},
  async pos(){const t=RUN,fen=G.fen();Board.arrows([]);this.top=null;this.tried=new Set();Engine.cancel('piece');Engine.cancel('tree');
   if(!this.free)loadNames().then(N=>{if(t!==RUN||fen!==G.fen())return;const h=G.history();let n='';for(let i=h.length;i>0;i--){if(N[h.slice(0,i).join(' ')]){n=N[h.slice(0,i).join(' ')];break}}this.name=n;setHead('Opening map',n)});
   if(G.game_over()){coach('Game over',G.in_checkmate()?'Checkmate.':'A draw.',{piece:'k'});UI.mapFill();return}
@@ -235,7 +235,7 @@ Modes.setup={tab:'open',
  enter(a,t){const fen=a.fen||G.fen();G=new Chess();if(a.empty)G.clear();else if(!G.load(fen))G.clear();this.turn=a.turn||'w';this.tool='wP';Board.game=G;Board.setFlip(false);Board.last=null;Board.render();Board.locked=true;setHead('Set up a position','');evalBar(null);
   $('#coach').hidden=true;const pal=$('#pal');pal.hidden=false;this.pal();
   pal.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t==='turn')this.turn=this.turn==='w'?'b':'w';else this.tool=b.dataset.t;this.pal()};
-  setActs([{icon:'x',label:'Clear',fn:()=>{G.clear();Board.render()}},{icon:'restart',label:'Start',fn:()=>{G.reset();Board.render()}},{icon:'camera',label:'Photo',fn:()=>Vision.open()},{icon:'flip',label:'Flip',fn:()=>Board.setFlip(!Board.flip)},{icon:'check',label:'Done',pri:true,fn:()=>this.done()}])},
+  setActs([{icon:'x',label:'Clear',fn:()=>{G.clear();Board.render()}},{icon:'restart',label:'Start',fn:()=>{G.reset();Board.render()}},{icon:'camera',label:'Photo',fn:()=>Vision.snap()},{icon:'flip',label:'Flip',fn:()=>Board.setFlip(!Board.flip)},{icon:'check',label:'Done',pri:true,fn:()=>this.done()}])},
  pal(){const row=c=>['K','Q','R','B','N','P'].map(t=>`<button type="button" data-t="${c+t}" aria-pressed="${this.tool===c+t}" aria-label="${sideName(c)} ${NAME[t.toLowerCase()]}"><span class="pc on ${c+t}"></span></button>`).join('');
   $('#pal').innerHTML=row('w')+`<button type="button" data-t="x" aria-pressed="${this.tool==='x'}" aria-label="Eraser">${ic('x')}</button>`+row('b')+`<button type="button" data-t="turn" aria-label="${sideName(this.turn)} to move. Tap to change."><span class="dot ${this.turn==='b'?'bk':''}"></span></button>`},
  put(s){const t=this.tool,cur=G.get(s);G.remove(s);if(t!=='x'&&!(cur&&cur.color+cur.type.toUpperCase()===t)){if(!G.put({type:t[1].toLowerCase(),color:t[0]},s)){if(cur)G.put(cur,s);toast('Only one king for each side.')}}Board.render();SFX.tick()},

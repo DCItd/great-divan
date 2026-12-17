@@ -63,12 +63,19 @@ def says():
             try: d[f]=json.load(open(p))
             except Exception as e: print('bad json',f,e,flush=True)
     return d
+OTHER='state.json'; REV=True
+def other():
+    try: return json.load(open(OTHER))
+    except Exception: return {}
 def next_job():
-    d=says()
+    d=says(); o=other()
     for name,vid,lang in VOICES:
-        for f in ('say_ui.json','say_lessons.json'):
-            for key,text in d.get(f,{}).items():
-                if st.get(f'{name}/{key}')!=h(text) or not os.path.exists(f'{SITE}/{name}/{key}.mp3'): return name,vid,lang,key,text
+        rev=REV and name=='emma'; files=('say_ui.json','say_lessons.json')
+        for f in (files[::-1] if rev else files):
+            items=list(d.get(f,{}).items())
+            for key,text in (items[::-1] if rev else items):
+                k=f'{name}/{key}'
+                if (st.get(k)!=h(text) and o.get(k)!=h(text)) or not os.path.exists(f'{SITE}/{name}/{key}.mp3'): return name,vid,lang,key,text
     return None
 n=0
 while True:

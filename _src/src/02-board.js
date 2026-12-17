@@ -11,7 +11,7 @@ const Board={wrap:null,el:null,sq:{},flip:false,game:null,sel:null,targets:[],la
   w.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&this.hov){this.hov=null;if(this.h.hover)this.h.hover(null)}});
   w.addEventListener('contextmenu',e=>e.preventDefault());
   w.addEventListener('dblclick',e=>e.preventDefault())},
- build(){this.el.innerHTML='';this.sq={};for(let y=0;y<8;y++)for(let x=0;x<8;x++){const f=this.flip?7-x:x,r=this.flip?y+1:8-y,s=FILES[f]+r;const b=document.createElement('button');b.type='button';b.className='sq'+((f+r)%2===0?' l':'');b.dataset.sq=s;b.tabIndex=(x===0&&y===7)?0:-1;
+ build(){this.el.innerHTML='';this.sq={};for(let y=0;y<8;y++)for(let x=0;x<8;x++){const f=this.flip?7-x:x,r=this.flip?y+1:8-y,s=FILES[f]+r;const b=document.createElement('button');b.type='button';b.className='sq'+((f+r)%2===0?' l':'');b.dataset.sq=s;{const i=y*8+x;b.style.backgroundPosition=`${(i*7%6)*20}% ${((i*5+3)%6)*20}%`}b.tabIndex=(x===0&&y===7)?0:-1;
    b.innerHTML='<span class="pc"><span class="eyes"><i></i><i></i></span></span>'+(y===7?`<span class="cf">${FILES[f]}</span>`:'')+(x===0?`<span class="cr">${r}</span>`:'');this.el.appendChild(b);this.sq[s]=b}},
  setFlip(f){f=!!f;if(f===this.flip)return;this.flip=f;this.build();this.render()},
  xy(s){let x=FILES.indexOf(s[0]),y=8-(+s[1]);if(this.flip){x=7-x;y=7-y}return [x,y]},
