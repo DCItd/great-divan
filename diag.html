@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Connection check</title><pre id="o">Running…</pre><script>
+const o=document.getElementById('o'),F='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',q='?variant=standard&speeds=blitz,rapid,classical&ratings=1400,1600&moves=4&topGames=0&recentGames=0&fen='+encodeURIComponent(F);
+async function t(name,url,opt){try{const r=await fetch(url,opt);let b='';try{b=(await r.text()).slice(0,70).replace(/\s+/g,' ')}catch(e){b='(unreadable)'}return name+' => HTTP '+r.status+' type='+r.type+' body='+b}catch(e){return name+' => BLOCKED ('+e.message+')'}}
+(async()=>{const out=[];for(const h of ['explorer.lichess.org','explorer.lichess.ovh']){out.push(await t(h+' + Bearer header','https://'+h+'/lichess'+q,{headers:{Authorization:'Bearer lio_diagnostic_dummy'}}));out.push(await t(h+' plain','https://'+h+'/lichess'+q));out.push(await t(h+' no-cors','https://'+h+'/lichess'+q,{mode:'no-cors'}))}
+out.push(await t('lichess.org/api/account + Bearer','https://lichess.org/api/account',{headers:{Authorization:'Bearer lio_diagnostic_dummy'}}));
+out.push(await t('lichess.org games export plain','https://lichess.org/api/games/user/thibault?max=1&moves=false',{headers:{Accept:'application/x-ndjson'}}));
+o.textContent='DONE\n'+out.join('\n')})()</script>
