@@ -38,7 +38,7 @@ button{font:inherit;cursor:pointer}
 <div class="bar"><div class="wrap"><b>♞ The Great Divan</b><a href="#lab" style="color:var(--ink);margin-right:6px">The Lab</a>
 <button id="easy" aria-pressed="false">Easier reading</button>
 <button id="big" aria-pressed="false">Bigger text</button>
-<button id="vRead">Read aloud</button><button id="vVoice">Voice: Heart</button><button id="vStop">Stop</button>
+<button id="lconTop">Connect Lichess</button><button id="vRead">Read aloud</button><button id="vVoice">Voice: Heart</button><button id="vStop">Stop</button>
 <button id="replay">Replay intro</button></div></div>
 
 <style>
@@ -970,6 +970,8 @@ document.getElementById('tcGo').onclick=()=>{const v=document.getElementById('tc
 // --- offline app ---
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname)){navigator.serviceWorker.register('sw.js').then(()=>{document.getElementById('pwaNote').textContent='Offline mode is ready on this device.'}).catch(()=>{})}else document.getElementById('pwaNote').textContent='Offline mode switches on when you open the published GitHub site.';
 renderReport();new ResizeObserver(()=>forecast()).observe(document.getElementById('fcgraph'));
+{const lb=document.getElementById('lconTop');const sync=()=>{const t=LS.get('ltok',null);lb.textContent=t?'Lichess connected':'Connect Lichess';lb.setAttribute('aria-pressed',!!t)};sync();lb.onclick=()=>{if(!LS.get('ltok',null))lichessLogin()};
+ if(location.hash==='#connect-lichess'&&!LS.get('ltok',null))lichessLogin();setInterval(sync,3000)}
 
 // ===== Reader: recorded voices =====
 const RS='header h1, header .title p, .doors a, section h2, section .wrap > p:not(.oname):not(.oidea), .mapw .note, .card h3, .card p, .pts li, .flow div, .steps li, .chap';
