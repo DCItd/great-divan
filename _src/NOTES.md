@@ -3,9 +3,27 @@
 Live site: https://dcitd.github.io/great-divan/ (GitHub Pages, repo root). Source for every deployed build is in `_src/`.
 The live build stamp is the first line of `sw.js` (`gd-YYYYMMDD-HHMMSS`).
 
+## Work order of 2026-12-17 19:37 MST (P-0, he closed the laptop; only interaction allowed is a tap at the end)
+
+His words, in short: build all 10 add-ons; Lichess is connected; 20 more mockups; a walk-through of the app (quick, concise, all features, best way to use it to win games) presented by chess masters as talking heads, with a song, pictures, animation, researched to look real; memory cartoons tied to each lesson NAME (his example: "purple pennies falling from heaven", a guillotine for a "slaughter by the queen"), far-fetched storyline, props; test and polish for laptop and phone (Apple and others), some lessons he clicked into got stuck mid run; at the end he wants only a tap on the iPhone to choose which new mockups to build.
+
+Decisions made (do not re-ask):
+- No photos of real people are downloaded or embedded. Masters are drawn portraits in the app's comic style; a credit line says their lines were written for the app.
+- "Indian" defences use the elephant (the old Indian chess piece), never stereotype imagery.
+- A Friend at the Table ships as play-by-link (each move makes a link to send), which needs no server. Live play needs a relay service and is offered as a new mockup instead.
+- The cloud browser is not used (a call was declined on 17 Dec). Live build stamp is checked with WebFetch on sw.js.
+
+Progress (update as each item ships):
+- [x] A. stuck-mid-run audit and fix (GD-008, shipped)
+- [ ] B. memory cartoons (props, scenes, lines, narration)
+- [ ] C. ten add-ons: cool head, table mode, describe, champions, cards, blindfold, palace, leaks, regulars, friend
+- [ ] D. walk-through with masters and song
+- [ ] E. 20 new mockups on the canvas, tap box
+- [ ] F. tests at phone and laptop sizes, both engines; deploy; NOTES; memory
+
 ## Start here next time
 
-1. Travis is choosing which of the ten candidate add-ons to build (list at the bottom). None is built yet.
+1. See the work order above first. The ten add-ons are being built.
 2. Real-player odds have never been confirmed with a real Lichess token. The token lives only on his device. The app reports its own state at Menu › Add-ons (last line) and `#connect-lichess` connects.
 3. Nothing has been run on a real iPhone by the builder. All checks are sandbox Chrome, plus WebKitGTK for lessons, engine and arrows.
 
@@ -17,6 +35,8 @@ The live build stamp is the first line of `sw.js` (`gd-YYYYMMDD-HHMMSS`).
   - `test/flows.py` voice, review, puzzles, setup, play, hash links, drawers
   - `test/web.py` My web end to end, add-ons list, dashed weak arrows
   - `test/sw.py` offline cache across two builds (engine fetched once)
+  - `test/soak.py opeg` every lesson through story, Watch and play at phone size; `AUDIO=dead|fail` and `ENGINE=dead|fail` inject failures; `LIMIT=n` shortens it
+  - `xvfb-run -a python3 test/wk.py` is how the Safari-engine test must be started
   - `test/wk.py` Safari engine (WebKitGTK) smoke test, `test/vision.py` photo reading, `test/perf.py` timings
 - `mock/gen.py` regenerates the ten add-on mockup screens (Design canvas artboards); `mock/preview.py` renders them locally.
 
@@ -31,6 +51,7 @@ The live build stamp is the first line of `sw.js` (`gd-YYYYMMDD-HHMMSS`).
 | GD-005 | 2026-12-17 | No place to keep your own lines | Shipped in b8eca36: My web (`src/04b-web.js`), save, reopen, update, rename, practise, share by link, two-tap delete. `test/web.py` passes |
 | GD-006 | 2026-12-17 | No usage data existed, because the site sends nothing anywhere | Shipped in b8eca36: counters kept on the device (`gd-stats2`.use), shown at Menu › Add-ons |
 | GD-007 | 2026-12-18 | Every new build threw away the whole offline cache, so the phone fetched the 5.5 MB engine and the voice sprite again after each deploy | Fixed: engine and recorded voices live in a separate cache (`gd-keep-1`) that survives builds; the sprite address carries a content hash; entries are carried over from the old cache. `test/sw.py`: engine fetched once across two builds |
+| GD-008 | 2026-12-18 | Lessons got stuck mid run on his phone. Cause found by `test/soak.py`: the Watch demo waited for the 785 KB spoken-word file with no time limit, so a slow or stalled download froze every opening lesson before its first move; endings and games waited for the engine the same way; start-up waited for three downloads with no limit | Fixed: speech never holds a lesson (silent with the same timing until the file arrives); engine has a watchdog, restarts itself, and gives a quick move when a lesson cannot go on without one; downloads time out and fall back to the copy already on the phone; a failed step shows a message. Proof: with the voice file hanging 4 of 4 lessons froze before, 0 after; with the engine unreachable endings and a game against the computer keep going |
 
 ## The fifteen add-ons: where they live and what they cost
 

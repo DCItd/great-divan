@@ -150,7 +150,8 @@ Modes.ending={tab:'end',
   this.practice(t)},
  acts(done){setActs([{icon:'undo',label:'Undo',fn:()=>this.undo()},{icon:'bulb',label:'Hint',fn:()=>this.hint()},{icon:'lib',label:'Endings',fn:()=>UI.library('e')},done?{icon:'next',label:'Next',pri:true,fn:()=>go('ending',{id:nextId('e',this.id)})}:{icon:'restart',label:'Restart',fn:()=>go('ending',{id:this.id,quiet:true})},{icon:'more',label:'More',fn:()=>UI.more()}])},
  async demo(t){const it=this.it;this.phase='watch';coach('Watch first','The engine shows how the first moves go.',{piece:'k',color:it.s});Voice.say(['fb-watch']);
-  const r=await Engine.run(it.fen,{ms:1500,depth:24,group:'end',pri:2});if(t!==RUN)return;let prev=null;
+  const r=await Engine.run(it.fen,{ms:1500,depth:24,group:'end',pri:2,fb:true,wait:9000});if(t!==RUN)return;let prev=null;
+  if(r&&r[0]&&r[0].fb){coach('Engine still loading','Try it yourself first. The engine will show the way once it is ready.',{piece:'k',color:it.s});await sleep(2200);return}
   for(const u of (r&&r[0]?r[0].pv.slice(0,8):[])){const fen=G.fen(),m=G.move(mvU(u));if(!m)break;Board.show(m,{ms:380});const d=await told(fen,m,prev,{talk:true});await sleep(Math.max(1150,d*1000+380));if(t!==RUN)return;prev=m;if(G.game_over())break}
   await sleep(700)},
  practice(t){const it=this.it;this.phase='play';G.load(it.fen);Board.last=null;Board.arrows([]);Board.render();this.n=0;this.slips=0;this.base=null;this.hinted=null;
@@ -163,11 +164,11 @@ Modes.ending={tab:'end',
   if(G.game_over()){if(it.goal==='draw')this.win(true);else this.slip(G.in_stalemate()?'Stalemate! The king has no move and is not in check, so it is only a draw.':'That is only a draw now.',m,t);return}
   if(it.goal==='win'&&it.how!=='mate'&&this.bare()){day().good++;this.win(false);return}
   this.reply(t,m,before,isBest)},
- async reply(t,m,before,isBest){const it=this.it;Board.locked=true;const fen=G.fen(),r=await Engine.run(fen,{ms:650,depth:20,group:'end',pri:3});if(t!==RUN||fen!==G.fen())return;let l=r&&r[0];if(!l){Board.locked=false;return}
+ async reply(t,m,before,isBest){const it=this.it;Board.locked=true;const fen=G.fen(),r=await Engine.run(fen,{ms:650,depth:20,group:'end',pri:3,fb:true});if(t!==RUN||fen!==G.fen())return;let l=r&&r[0];if(!l){Board.locked=false;return}
   if(m){let mine=-cpOf(l),bad;
    // a slip is only called when a second, longer look agrees; the engine's own first choice is never called a slip
    if(it.goal==='win')bad=it.how==='mate'?(!!G.get(l.uci.slice(2,4))&&mine<150):(mine<150&&(before==null||before>=300));else bad=mine<=-350&&(before==null||before-mine>=250);
-   if(bad&&isBest)bad=false;
+   if(bad&&(isBest||l.fb))bad=false;
    if(bad){const r2=await Engine.run(fen,{ms:1300,depth:26,group:'end',pri:3});if(t!==RUN||fen!==G.fen())return;if(r2&&r2[0]){l=r2[0];mine=-cpOf(l);bad=it.goal==='win'?mine<150:mine<=-350}}
    if(bad){this.slip(it.goal==='win'?(it.how==='mate'?'That loses a piece, and the checkmate with it.':'After that move the win is gone.'):'After that move the game is lost.',m,t);return}
    if(it.goal==='win'&&it.how==='promote'&&m.promotion&&mine>=400){day().good++;this.win(false);return}
@@ -209,7 +210,7 @@ Modes.play={tab:'play',cfg:Object.assign({vs:'cpu',level:1,colour:'w',clock:0},L
  after(fen,m,prev,mine){if(this.time&&this.inc)this.time[m.color==='w'?0:1]+=this.inc;told(fen,m,prev,{brief:mine,queue:!mine});if(XR)xray();this.save();if(this.end())return;if(this.cfg.vs==='cpu'&&G.turn()!==this.me)this.cpu(RUN)},
  async cpu(t){Board.locked=true;const L=LEVELS[this.cfg.level],fen=G.fen();await sleep(420);if(t!==RUN||fen!==G.fen())return;let u=null;
   if(Math.random()<L[3]){const ms=G.moves({verbose:true});u=uci(ms[Math.floor(Math.random()*ms.length)])}
-  else{const r=await Engine.run(fen,{skill:L[1],depth:L[2]||0,ms:L[2]?1500:1200,group:'play',pri:3});if(t!==RUN||fen!==G.fen())return;u=r&&r[0]&&r[0].uci}
+  else{const r=await Engine.run(fen,{skill:L[1],depth:L[2]||0,ms:L[2]?1500:1200,group:'play',pri:3,fb:true});if(t!==RUN||fen!==G.fen())return;u=r&&r[0]&&r[0].uci}
   Board.locked=false;if(!u)return;const prev=lastMove(),m=G.move(mvU(u));if(!m)return;Board.show(m);this.after(fen,m,prev,false)},
  end(){let msg=null,key=null;if(G.in_checkmate()){const w=G.turn()==='b';msg=sideName(w?'w':'b')+' wins by checkmate.';key=w?'fb-wwin':'fb-bwin'}else if(G.in_stalemate()){msg='Stalemate. The game is a draw.';key='fb-stale'}else if(G.in_draw()||G.in_threefold_repetition()){msg='The game is a draw.';key='fb-draw'}
   if(!msg)return false;this.finish(msg,key);return true},
@@ -225,7 +226,7 @@ Modes.puzzle={tab:'play',
   setActs([{icon:'prev',label:'Back',fn:()=>go('puzzle',{k:this.k-1})},{icon:'bulb',label:'Hint',fn:()=>{Voice.say(['fb-hint']);wiggleHint(mvU(p.best),this.errs>1);this.errs++}},{icon:'next',label:'Next',fn:()=>go('puzzle',{k:this.k+1})},{icon:'more',label:'More',fn:()=>UI.more()}]);
   coach('From your own game',`${sideName(G.turn())} to move. You played ${p.played} here. Find the better move.`,{piece:'k',color:G.turn()});Voice.say([G.turn()==='w'?'fb-wmove':'fb-bmove'])},
  async move(mv){const p=this.p,t=RUN,fen=G.fen(),m=G.move(mv);if(!m)return;Board.show(m);let ok=uci(m)===p.best;
-  if(!ok){Board.locked=true;const r=await Engine.run(G.fen(),{ms:500,depth:14,group:'play',pri:3});if(t!==RUN)return;Board.locked=false;ok=!!(r&&r[0])&&-cpOf(r[0])>=p.cp-40}
+  if(!ok){Board.locked=true;const r=await Engine.run(G.fen(),{ms:500,depth:14,group:'play',pri:3,fb:true,wait:5000});if(t!==RUN)return;Board.locked=false;ok=!!(r&&r[0])&&!r[0].fb&&-cpOf(r[0])>=p.cp-40}
   if(ok){Board.locked=true;p.ok=(p.ok||0)+1;saveST();SFX.win();Board.burst('SOLVED!',null,'green');Voice.say(['fb-solved'],true);coach('Solved',`${m.san} is the move. Tap Next.`,{piece:m.piece,color:m.color})}
   else{await sleep(500);if(t!==RUN)return;G.undo();Board.last=null;Board.render();SFX.bad();this.errs++;coach('Not that one','There is something better. Try again.',{piece:'k',color:G.turn()});Voice.say(['fb-better']);if(this.errs>=2)wiggleHint(mvU(p.best),this.errs>=3)}}
 };

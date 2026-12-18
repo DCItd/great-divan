@@ -7,6 +7,7 @@ LOG='/tmp/http.log'
 def hits(pat): return len(re.findall(r'"GET [^"]*'+pat, open(LOG).read()))
 LIST="""async()=>{const o={};for(const k of await caches.keys()){o[k]=(await (await caches.open(k)).keys()).map(r=>{const u=new URL(r.url);return u.pathname.split('/').slice(-2).join('/')+u.search})}return o}"""
 def board(pg):
+    pg.wait_for_function('window.__gd&&__gd.DATA',timeout=30000)
     pg.evaluate("__gd.go('explore')")
     pg.wait_for_function("document.querySelectorAll('#arrows line, #arrows path').length>0",timeout=60000)
 ok=True
