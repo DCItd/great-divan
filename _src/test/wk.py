@@ -49,6 +49,13 @@ try:
     js("__gd.go('blind',{})"); time.sleep(2.6); print('blind',js("return [__gd.M===__gd.Modes.blind,!!document.querySelector('.card')]"))
     js("__gd.go('table',{id:Object.keys(__gd.DATA.openings.items)[0]})"); time.sleep(2.2); d.save_screenshot('/tmp/wk9.png'); print('table',js("return [!document.querySelector('#big').hidden,document.querySelector('#big b')?document.querySelector('#big b').textContent:'']"))
     js("__gd.go('hub',{k:'open'})"); time.sleep(1)
+    # the twenty newer add-ons open in the Safari engine
+    opened=[]
+    for s in range(4):
+        for i in range(5):
+            js("__gd.UI.screen('story','story');__gd.AD3[arguments[0]][2][arguments[1]][4]()",s,i); time.sleep(1.2); opened.append(js("return __gd.Sheet.isOpen()||!!document.querySelector('#scr-board.on')")); js("__gd.Sheet.isOpen()&&__gd.Sheet.close()"); time.sleep(.3)
+    print('twenty open',sum(1 for x in opened if x),'of',len(opened))
+    js("__gd.Mates.q=null;__gd.Mates.next()"); time.sleep(1.5); js("const D=__gd.Modes.drill,g=new Chess(D.it.fen),m=g.move(D.it.ans[0],{sloppy:true});D.move({from:m.from,to:m.to,promotion:m.promotion})"); time.sleep(1.5); print('mate drill solved',js("return __gd.Modes.drill.solved")); d.save_screenshot('/tmp/wk10.png')
     print('errors',js("return __errs"))
 finally:
     d.quit()

@@ -10,6 +10,7 @@ A graphic-novel chess academy that runs in the browser: <https://dcitd.github.io
 - **A picture for every name**: each of the 198 lessons opens with a far-fetched cartoon tied to its name (a knight belly-flopping into a frying pan for the Fried Liver, a jester's guillotine for Fool's Mate) and one vivid sentence, read aloud. The picture also sits beside the lesson's name in the library.
 - **The walk-through**: five masters who played at Simpson's Divan (Staunton, Anderssen, Morphy, Steinitz and Lasker, drawn as cartoons) explain every room in three minutes and finish with a four-line song. Open it from the Story page or at `#tour`.
 - **Twelve newer rooms**: the Champions' Table, My Leaks, the Regulars, Table Mode, the Memory Palace, Cool Head, the Blindfold Ladder, Describe the Board, a friend by link and Pocket Cards. They are listed on the Story page under "New at the Divan".
+- **Twenty more rooms** (Story page › Twenty more): Woodpecker Loop, the Three Looks, the Mate Gallery (30 named mates), Loose Piece Radar, Missed Shots, Draw Your Own, Comic Strip, Teach It Back, Pawn Skeletons, Night Watch, Game Plan Card, Win the Won Game, Hold the Fort, Clock Coach, Scout the Rival, the Daily Ten, the Sunday Letter, Three Questions, Scoresheet and the Live Table (moves pass through the public relay ntfy.sh).
 - **Photo to position**: the camera button turns a picture of a diagram or a board into a position on the map.
 - **Private**: progress is stored on your device only. No accounts, adverts or tracking.
 

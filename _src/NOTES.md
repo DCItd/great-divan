@@ -21,12 +21,17 @@ Progress (update as each item ships):
 - [x] E. 20 new mockups on their own canvas (https://claude.ai/artifact/NwApaRpVU3wQyZkZ6D857D), four sets of five; tap question asked at the end
 - [x] F. tests at 320, 360, 390, 820 and 1366 wide, Bigger text on, Chrome and the Safari engine; deployed; NOTES; memory
 
+## Work order of 2026-12-17 21:29 MST: build all 20 new mockups (his tap: "All 20") — DONE
+
+Built, tested and shipped (GD-012). Code: `src/04h-sharpen.js` (drill board, Woodpecker, Mate Gallery, Missed Shots, Three Looks, Loose Piece Radar), `src/04i-stick.js` (Draw Your Own, Comic Strip, Teach It Back, Pawn Skeletons, Night Watch), `src/04j-win.js` (Game Plan Card, After-the-game questions, Win the Won / Hold the Fort, Clock Coach, Scout the Rival, hooks into Play), `src/04k-keep.js` (Daily Ten, Sunday Letter, Scoresheet, Live Table), `src/04l-wire2.js` (Story-page "Twenty more" sets, Menu switches, More rows, links such as `#live=CODE.w`). Data: `content/more_src.py` → `content/more.json` (30 verified mates, 12 skeletons, 6 won + 6 hold positions checked by Stockfish, the letter sentence bank). Letter voices: `tts/letter.py` → `site/audio/letter/<master>/`.
+Decisions: Live Table uses the free public relay ntfy.sh (only moves and a 6-letter code travel; the screen says anyone guessing the code could watch). Night Watch has no alarm: the card appears on the Story page after 9:30 pm. The Sunday Letter is built only from fixed recorded sentences so it can be read aloud in the master's own voice.
+Test: `python3 test/more20.py` (all 20, mocked Lichess and relay) ALL PASS; `xvfb-run -a python3 test/wk.py` 20 of 20 open in the Safari engine.
+
 ## Start here next time
 
-1. The 19:37 work order is finished and live. The one open decision is his: **which of the 20 new mockups to build** (sets A to D below). If he has answered, build those; if not, ask once, by tap.
-2. Never confirmed on a real device: nothing has been run on a real iPhone by the builder. Real-player odds, My Leaks and the Regulars' human moves were tested only against a mocked Lichess answer (his token lives on his phone). Table Mode listening and screen-on, the share sheet for a friend link, and printing Pocket Cards need a phone.
-3. Live check without any browser: `gh api "repos/DCItd/great-divan/deployments?per_page=2"`, then `gh api repos/DCItd/great-divan/deployments/<id>/statuses`; `success` on the newest commit means it is live. WebFetch cannot read `sw.js` (address not allowed) and the cloud browser is not used.
-4. Known limits: the walk-through's sound streams, so it needs a connection (the words still show offline). Recorded audio is now 79 MB in the repo; every clip is fetched only when played.
+1. Everything he has asked for is live. No open decision.
+2. Never confirmed on a real device: anything on a real iPhone; Lichess-based parts (My Leaks, Missed Shots, Scout, the Regulars' human moves) were tested with mocked answers only; Live Table was tested with a mocked relay, never two real phones; recording your own voice and the share sheet need a phone.
+3. Live check without any browser: `gh api "repos/DCItd/great-divan/deployments?per_page=2"`, then `.../deployments/<id>/statuses`; `success` on the newest commit means it is live.
 
 ## How to build, test and ship
 
@@ -55,6 +60,7 @@ Progress (update as each item ships):
 | GD-005 | 2026-12-17 | No place to keep your own lines | Shipped in b8eca36: My web (`src/04b-web.js`), save, reopen, update, rename, practise, share by link, two-tap delete. `test/web.py` passes |
 | GD-006 | 2026-12-17 | No usage data existed, because the site sends nothing anywhere | Shipped in b8eca36: counters kept on the device (`gd-stats2`.use), shown at Menu › Add-ons |
 | GD-007 | 2026-12-18 | Every new build threw away the whole offline cache, so the phone fetched the 5.5 MB engine and the voice sprite again after each deploy | Fixed: engine and recorded voices live in a separate cache (`gd-keep-1`) that survives builds; the sprite address carries a content hash; entries are carried over from the old cache. `test/sw.py`: engine fetched once across two builds |
+| GD-012 | 2026-12-18 | Twenty more add-ons requested (all 20) | Shipped; `test/more20.py` all pass, WebKit 20 of 20 |
 | GD-008 | 2026-12-18 | Lessons got stuck mid run on his phone. Cause found by `test/soak.py`: the Watch demo waited for the 785 KB spoken-word file with no time limit, so a slow or stalled download froze every opening lesson before its first move; endings and games waited for the engine the same way; start-up waited for three downloads with no limit | Fixed: speech never holds a lesson (silent with the same timing until the file arrives); engine has a watchdog, restarts itself, and gives a quick move when a lesson cannot go on without one; downloads time out and fall back to the copy already on the phone; a failed step shows a message. Proof: with the voice file hanging 4 of 4 lessons froze before, 0 after; with the engine unreachable endings and a game against the computer keep going |
 
 ## The fifteen add-ons: where they live and what they cost
