@@ -11,7 +11,9 @@ n=800
 wav=b'RIFF'+struct.pack('<I',36+n)+b'WAVEfmt '+struct.pack('<IHHIIHH',16,1,1,8000,8000,1,8)+b'data'+struct.pack('<I',n)+bytes([128])*n
 SIL='data:audio/wav;base64,'+base64.b64encode(wav).decode()
 parts=sorted(glob.glob(SRC+'/0*.js'))
-js="(function(){'use strict';\nconst TXT="+json.dumps(txt,ensure_ascii=False)+";\nconst SIL='"+SIL+"';\n"+'\n'.join(open(p).read() for p in parts)+"\n})();\n"
+import hashlib,glob as _g
+VH={os.path.basename(os.path.dirname(f)):hashlib.md5(open(f,'rb').read()).hexdigest()[:8] for f in sorted(_g.glob(SITE+'/audio/*/vocab.mp3'))}
+js="(function(){'use strict';\nconst TXT="+json.dumps(txt,ensure_ascii=False)+";\nconst SIL='"+SIL+"';\nconst VH="+json.dumps(VH)+";\n"+'\n'.join(open(p).read() for p in parts)+"\n})();\n"
 os.makedirs(SITE+'/js',exist_ok=True); os.makedirs(SITE+'/css',exist_ok=True)
 open(SITE+'/js/app.js','w').write(js.replace('__BUILD__',BUILD))
 open(SITE+'/css/app.css','w').write(open(SRC+'/app.css').read())
@@ -36,13 +38,20 @@ for v in have:
 json.dump({'have':have,'full':full,'hash':{k:h(t)[:6] for k,t in says.items()}},open(SITE+'/audio/have.json','w'),separators=(',',':'))
 pieces=[f'img/p/{c}{t}.svg' for c in 'wb' for t in 'KQRBNP']
 core=['./','css/app.css?v='+BUILD,'js/app.js?v='+BUILD,'js/chess.js','data/lessons.json?v='+BUILD,'audio/vocab.json?v='+BUILD,'audio/have.json?v='+BUILD,'icon-192.png','manifest.webmanifest','fonts/bangers.woff2','fonts/sourcesans3.woff2','fonts/lexend.woff2','img/wood-l.jpg','img/wood-d.jpg']+pieces
-open(SITE+'/sw.js','w').write("""// offline support: the page itself is always fetched fresh when there is a connection
-const V='gd-%s',CORE=%s;
+open(SITE+'/sw.js','w').write("""// offline support: the page itself is always fetched fresh when there is a connection.
+// The engine and the recorded voices are big and rarely change, so they live in their own cache: a new build does not make the phone fetch them again.
+const V='gd-%s',KEEP='gd-keep-1',CORE=%s;
+const big=u=>/\\/sf\\/|\\/audio\\/.+\\.mp3$/.test(u.pathname);
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('activate',e=>{e.waitUntil((async()=>{const keep=await caches.open(KEEP);
+ for(const k of await caches.keys()){if(k===V||k===KEEP)continue;
+  try{const c=await caches.open(k);for(const q of await c.keys()){const u=new URL(q.url);if(big(u)&&!/[?&]v=/.test(u.search)){const r=await c.match(q);if(r)await keep.put(q,r)}}}catch(_){}
+  await caches.delete(k)}
+ await self.clients.claim()})())});
 self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);if(q.method!=='GET'||u.origin!==location.origin||q.headers.get('range'))return;
  if(q.mode==='navigate'){e.respondWith(fetch(q).then(r=>{const cp=r.clone();caches.open(V).then(c=>c.put('./',cp));return r}).catch(()=>caches.match('./')));return}
- e.respondWith(caches.match(q).then(r=>r||fetch(q).then(n=>{if(n.ok&&n.status===200){const cp=n.clone();caches.open(V).then(c=>c.put(q,cp))}return n})))});
+ const name=big(u)?KEEP:V;
+ e.respondWith(caches.match(q).then(r=>r||fetch(q).then(n=>{if(n.ok&&n.status===200){const cp=n.clone();caches.open(name).then(c=>c.put(q,cp))}return n})))});
 """%(BUILD,json.dumps(core)))
 json.dump({"name":"The Great Divan","short_name":"Great Divan","description":"A graphic-novel chess academy.","start_url":"./","scope":"./","display":"standalone","orientation":"any","background_color":"#1b110b","theme_color":"#2b1a10","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]},open(SITE+'/manifest.webmanifest','w'),indent=1)
 for f in ('icon-192.png','icon-512.png'):

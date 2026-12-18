@@ -39,3 +39,7 @@ On the map, **My web** saves the moves on the board under a name. Saved lines ca
 - **Fonts** — Bangers, Source Sans 3 and Lexend — SIL Open Font License.
 
 Because it includes Stockfish and the cburnett pieces, the site as a whole is offered under the GPL v3.
+
+## Project record
+
+Findings, fixes, test commands and the list of candidate add-ons are kept in [`_src/NOTES.md`](_src/NOTES.md).

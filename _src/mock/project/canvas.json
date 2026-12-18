@@ -1,0 +1,186 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-17T23:30:00Z"
+ },
+ "title": "Great Divan: 10 new add-on ideas",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "1 The Champions' Table"
+  },
+  "Leaks.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "2 My Leaks"
+  },
+  "Regulars.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "3 The Regulars"
+  },
+  "TableMode.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "4 Table Mode"
+  },
+  "Palace.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "5 Memory Palace"
+  },
+  "CoolHead.dc.html": {
+   "x": 0,
+   "y": 1340,
+   "w": 390,
+   "h": 844,
+   "title": "6 Cool Head"
+  },
+  "Blindfold.dc.html": {
+   "x": 470,
+   "y": 1340,
+   "w": 390,
+   "h": 844,
+   "title": "7 Blindfold Ladder"
+  },
+  "Describe.dc.html": {
+   "x": 940,
+   "y": 1340,
+   "w": 390,
+   "h": 844,
+   "title": "8 Describe the Board"
+  },
+  "Friend.dc.html": {
+   "x": 1410,
+   "y": 1340,
+   "w": 390,
+   "h": 844,
+   "title": "9 A Friend at the Table"
+  },
+  "Cards.dc.html": {
+   "x": 1880,
+   "y": 1340,
+   "w": 390,
+   "h": 844,
+   "title": "10 Pocket Cards"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Leaks.dc.html",
+  "Regulars.dc.html",
+  "TableMode.dc.html",
+  "Palace.dc.html",
+  "CoolHead.dc.html",
+  "Blindfold.dc.html",
+  "Describe.dc.html",
+  "Friend.dc.html",
+  "Cards.dc.html"
+ ],
+ "notes": {
+  "n1": {
+   "x": 0,
+   "y": 880,
+   "w": 390,
+   "text": "Guess each move of the famous games tied to Simpson's Divan, on the board the app is drawn from. Why: recalling a move yourself fixes it in memory far better than watching it. Build: small.",
+   "fill": "green",
+   "size": 22
+  },
+  "n2": {
+   "x": 470,
+   "y": 880,
+   "w": 390,
+   "text": "Reads your own public Lichess games, finds the openings and moves where you lose most, and turns each one into a drill. Why: serious study aimed at your own weak spots is the strongest known predictor of chess skill. Build: medium.",
+   "fill": "blue",
+   "size": 22
+  },
+  "n3": {
+   "x": 940,
+   "y": 880,
+   "w": 390,
+   "text": "Opponents with characters who choose the moves real players choose at 1100, 1500 and 1900, mistakes included. Why: engines trained on human games predict human moves far better than Stockfish does. Build: medium.",
+   "fill": "blue",
+   "size": 22
+  },
+  "n4": {
+   "x": 1410,
+   "y": 880,
+   "w": 390,
+   "text": "The phone lies beside a real board and gives each move in huge type and by voice. You say next, back or again. Why: hands on real pieces, eyes off the screen. Build: small, the voices and listening already exist.",
+   "fill": "green",
+   "size": 22
+  },
+  "n5": {
+   "x": 1880,
+   "y": 880,
+   "w": 390,
+   "text": "Each chapter becomes a room of the Divan and each opening an object in it. Walking the rooms is the review. Why: the method of loci took beginners close to memory-athlete recall after six weeks. Build: medium, needs room drawings.",
+   "fill": "blue",
+   "size": 22
+  },
+  "n6": {
+   "x": 0,
+   "y": 2220,
+   "w": 390,
+   "text": "After two slips in a row the game offers a thirty-second breathing pause and a feelings check. Why: two minutes of slow breathing with long out-breaths before a decision task held stress down and raised correct answers. Build: small.",
+   "fill": "green",
+   "size": 22
+  },
+  "n7": {
+   "x": 470,
+   "y": 2220,
+   "w": 390,
+   "text": "Eight steps that hide more of the board each time, from one knight's path to a whole opening played unseen. Why: trains the mental board that every calculation runs on. Build: medium.",
+   "fill": "blue",
+   "size": 22
+  },
+  "n8": {
+   "x": 940,
+   "y": 2220,
+   "w": 390,
+   "text": "One tap, or a spoken question, reads the position aloud piece by piece. Why: makes every board usable without sight, the way Lichess blind mode does. Build: small, the spoken piece and square words already exist.",
+   "fill": "green",
+   "size": 22
+  },
+  "n9": {
+   "x": 1410,
+   "y": 2220,
+   "w": 390,
+   "text": "Play a friend anywhere from one link, with no accounts. Why: a learner keeps going when someone is across the table. Build: large. It needs a small relay service to pass the moves, the only idea here that adds a moving part.",
+   "fill": "orange",
+   "size": 22
+  },
+  "n10": {
+   "x": 1880,
+   "y": 2220,
+   "w": 390,
+   "text": "Prints your due lines and My web lines as cut-out flash cards, question on the front and answer on the back. Why: self-testing beats re-reading, and paper works with the phone off. Build: small.",
+   "fill": "green",
+   "size": 22
+  },
+  "t": {
+   "x": 0,
+   "y": -300,
+   "text": "Ten new add-ons for The Great Divan",
+   "kind": "title1",
+   "maxW": 2270
+  }
+ },
+ "designSystems": []
+}

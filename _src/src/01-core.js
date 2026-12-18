@@ -53,7 +53,7 @@ const Voice={meta:{},bufs:{},pend:{},srcs:[],tEnd:0,
  async init(){try{this.meta=await (await fetch('audio/vocab.json?v='+BUILD)).json()}catch(e){this.meta={}}},
  name(){const v=VOX[S.voice][0];return this.meta[v]?v:(this.meta.heart?'heart':null)},
  load(v){if(this.bufs[v])return Promise.resolve(this.bufs[v]);if(this.pend[v])return this.pend[v];const a=ac();if(!a)return Promise.resolve(null);
-  return this.pend[v]=fetch(`audio/${v}/vocab.mp3?v=${BUILD}`).then(r=>r.arrayBuffer()).then(b=>new Promise((res,rej)=>a.decodeAudioData(b,res,rej))).then(buf=>(this.bufs[v]=buf)).catch(()=>{delete this.pend[v];return null})},
+  return this.pend[v]=fetch(`audio/${v}/vocab.mp3?h=${VH[v]||BUILD}`).then(r=>r.arrayBuffer()).then(b=>new Promise((res,rej)=>a.decodeAudioData(b,res,rej))).then(buf=>(this.bufs[v]=buf)).catch(()=>{delete this.pend[v];return null})},
  warm(){const v=this.name();if(v&&S.sound&&S.speak)this.load(v)},
  stop(){this.srcs.forEach(s=>{try{s.stop()}catch(e){}});this.srcs=[];this.tEnd=0},
  async say(keys,queue){if(!S.sound||!S.speak||!keys||!keys.length)return 0;const v=this.name();if(!v)return 0;const buf=await this.load(v),a=ac();if(!buf||!a)return 0;
