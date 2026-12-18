@@ -29,12 +29,16 @@ const Story={fin:null,seen:{},
   if(o.fx&&S.story&&!calm()){Board.setAlive(false);SFX.rumble();hap([70,40,70,40,140]);await Board.fx('rumble',620);if(t!==RUN)return null;
    SFX.whoosh();later(()=>{if(t===RUN){Board.setAlive(true);SFX.pop()}},500);await Board.fx('twist',960);if(t!==RUN)return null}
   else Board.setAlive(S.story);
-  const card=Board.card(`${o.scene?`<svg class="scn" viewBox="0 0 240 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#sc-${o.scene}"/></svg>`:''}<small>${esc(o.kicker)}</small><h3${o.title.length>15?' class="long"':''}>${esc(o.title)}</h3><p${o.say?` data-say="${o.say}"`:''}>${esc(o.plot)}</p><div class="row">${o.btns.map((b,i)=>`<button type="button" class="btn${i?' plain':''}" data-k="${b[0]}">${esc(b[1])}</button>`).join('')}</div>`);
-  if(o.scene){card.classList.add('has-scn');if(card.scrollHeight>card.clientHeight+2){card.classList.remove('has-scn');card.firstChild.remove()}}
-  SFX.thud();announce(o.title+'. '+o.plot);
+  const mn=o.mn?Mn.get(o.mn):null;
+  const card=Board.card(`${mn?Mn.html(o.mn):(o.scene?`<svg class="scn" viewBox="0 0 240 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#sc-${o.scene}"/></svg>`:'')}<small>${esc(o.kicker)}</small><h3${o.title.length>15?' class="long"':''}>${esc(o.title)}</h3>${mn?`<p class="mline" data-say="mn-${o.mn}">${esc(mn.l)}</p>`:''}<p class="plot"${o.say?` data-say="${o.say}"`:''}>${esc(o.plot)}</p><div class="row">${o.btns.map((b,i)=>`<button type="button" class="btn${i?' plain':''}" data-k="${b[0]}">${esc(b[1])}</button>`).join('')}</div>`);
+  const over=()=>card.scrollHeight>card.clientHeight+2;
+  if(mn){card.classList.add('has-scn','has-mn');if(over())card.classList.add('tight');if(over())card.classList.add('tighter')}
+  else if(o.scene){card.classList.add('has-scn');if(over()){card.classList.remove('has-scn');card.firstChild.remove()}}
+  SFX.thud();announce(o.title+'. '+(mn?mn.l+' ':'')+o.plot);
   return new Promise(res=>{let done=false;const fin=k=>{if(done)return;done=true;this.fin=null;Reader.stop();Board.uncard();res(t===RUN?k:null)};this.fin=fin;
    card.onclick=e=>{const b=e.target.closest('button');if(b){ac();fin(b.dataset.k)}};
-   if(o.say&&S.sound&&S.speak&&Reader.has(o.say))Reader.one(o.say).then(ok=>{if(ok&&o.auto&&!done)later(()=>fin(o.btns[0][0]),450)})})}
+   const says=[mn?'mn-'+o.mn:null,o.say].filter(k=>k&&Reader.has(k));
+   if(says.length&&S.sound&&S.speak)Reader.seq(says).then(ok=>{if(ok&&o.auto&&!done)later(()=>fin(o.btns[0][0]),450)})})}
 };
 
 // ---- section hubs: what each bottom tab opens on ----
@@ -89,7 +93,7 @@ Modes.lesson={tab:'open',
  h:{canPick:(s,p)=>p.color===Modes.lesson.it.s&&p.color===G.turn(),move:mv=>Modes.lesson.move(mv)},
  async enter(a,t){const cu=this.custom=a.custom||null,it=this.it=cu?{t:cu.name,f:'mine',s:cu.s||'w',m:cu.moves,idea:'Your own line from My 🕸️. Play it from memory.',plot:'You spun this thread yourself. Watch it once, then walk it from memory.'}:DATA.openings.items[a.id];this.id=cu?null:a.id;const ch=DATA.openings.chapters.find(c=>c.id===it.f)||{title:'My 🕸️'};this.phase='intro';this.hinted=-1;
   G=new Chess();Board.game=G;Board.setFlip(it.s==='b');Board.last=null;Board.render();Board.locked=true;evalBar(null);setHead(it.t,ch.title);this.acts();coach(it.t,it.idea,{piece:'k',color:it.s});if(this.id)LS.set('last-o',a.id);
-  let pick='try';if(!a.review&&!a.quiet){pick=await Story.open({kicker:ch.title,title:it.t,plot:it.plot,say:this.id?'o-'+a.id:null,scene:it.f,btns:[['watch','Watch'],['try','My turn']],fx:true,auto:true},t);if(pick==null)return}
+  let pick='try';if(!a.review&&!a.quiet){pick=await Story.open({kicker:ch.title,title:it.t,plot:it.plot,say:this.id?'o-'+a.id:null,mn:this.id?'o-'+a.id:null,scene:it.f,btns:[['watch','Watch'],['try','My turn']],fx:true,auto:true},t);if(pick==null)return}
   if(pick==='watch'){await this.watch(t);if(t!==RUN)return}
   this.practice(t)},
  acts(done){const cu=this.custom;setActs([{icon:'restart',label:'Replay',fn:()=>go('lesson',cu?{custom:cu}:{id:this.id})},{icon:'bulb',label:'Hint',fn:()=>this.hint()},cu?{emo:'🕸️',label:'My web',pri:!!done,fn:()=>UI.web()}:{icon:'lib',label:'Library',fn:()=>UI.library('o')},cu?{icon:'map',label:'Map',fn:()=>Web.open(cu)}:{icon:'next',label:'Next',pri:!!done,fn:()=>go('lesson',{id:nextId('o',this.id)})},{icon:'more',label:'More',fn:()=>UI.more()}])},
@@ -102,8 +106,8 @@ Modes.lesson={tab:'open',
  auto(t){const it=this.it;if(this.i>=it.m.length){this.finish();return}if((this.i%2===0)===(it.s==='w')){Board.locked=false;return}
   Board.locked=true;later(()=>{if(t!==RUN)return;const fen=G.fen(),prev=lastMove(),m=G.move(it.m[this.i]);this.i++;if(m){Board.show(m);told(fen,m,prev,{brief:true,queue:true})}this.auto(t)},this.i?800:1200)},
  move(mv){const it=this.it,w=this.want(),fen=G.fen(),prev=lastMove(),m=G.move(mv);if(!m)return;day().moves++;
-  if(w&&uci(m)===uci(w)){day().good++;saveST();this.i++;this.errs=0;Board.arrows([]);Board.show(m);told(fen,m,prev,{brief:true});this.auto(RUN)}
-  else{G.undo();Board.render();SFX.bad();hap([30,40,30]);this.errs++;this.clean=false;saveST();coach('Not that one',this.errs>=2&&w?`Hint: it is a ${NAME[w.piece]} move.`:'Try again. Remember the story.',{piece:'k',color:it.s});Voice.say(['fb-try']);if(this.errs>=2)wiggleHint(w,this.errs>=3)}},
+  if(w&&uci(m)===uci(w)){Cool.good();day().good++;saveST();this.i++;this.errs=0;Board.arrows([]);Board.show(m);told(fen,m,prev,{brief:true});this.auto(RUN)}
+  else{G.undo();Board.render();SFX.bad();hap([30,40,30]);this.errs++;this.clean=false;Cool.slip(.5);saveST();coach('Not that one',this.errs>=2&&w?`Hint: it is a ${NAME[w.piece]} move.`:'Try again. Remember the story.',{piece:'k',color:it.s});Voice.say(['fb-try']);if(this.errs>=2)wiggleHint(w,this.errs>=3)}},
  hint(){if(this.phase!=='play'||Board.locked)return;const w=this.want();if(!w)return;this.clean=false;Voice.say(['fb-hint']);wiggleHint(w,this.hinted===this.i);this.hinted=this.i},
  finish(){Board.locked=true;this.phase='done';if(this.custom){const w=Web.get(this.custom.id);if(w){w.ok=(w.ok||0)+1;Web.store()}day().reviews++;saveST();hap([40,60,40,60,140]);later(()=>{SFX.win();Board.burst('LEARNED!',null,'green');Voice.say(['fb-learned'],true)},650);coach('Your line is learned',`${this.clean?'A clean run. ':''}Tap My web to practise another, or Map to change this one.`,{piece:'k',color:this.it.s});this.acts(true);return}markDone('o',this.id,this.clean);const d=ST.deck[this.id],n=[1,3,7,30][d.n-1];hap([40,60,40,60,140]);later(()=>{SFX.win();Board.burst('LEARNED!',null,'green');Voice.say(['fb-learned'],true)},650);
   coach('Line learned',`${this.clean?'A clean run. ':''}It comes back for review in ${n} day${n>1?'s':''}. Tap Next for the next story.`,{piece:'k',color:this.it.s});this.acts(true)}
@@ -114,7 +118,7 @@ Modes.plan={tab:'mid',
  h:{canPick:(s,p)=>p.color===G.turn()&&p.color===Modes.plan.it.s,move:mv=>Modes.plan.move(mv)},
  async enter(a,t){const it=this.it=DATA.plans.items[a.id];this.id=a.id;const gr=DATA.plans.groups.find(g=>g.id===it.g),shot=!!it.line;this.i=0;this.errs=0;this.phase='intro';this.hinted=-1;
   G=new Chess(it.fen);Board.game=G;Board.setFlip(it.s==='b');Board.last=null;Board.render();Board.locked=true;evalBar(null);setHead(it.t,gr.title);this.acts();coach(it.t,it.idea,{piece:'k',color:it.s});
-  let pick='try';if(!a.quiet){pick=await Story.open({kicker:'The Forge · '+gr.title,title:it.t,plot:it.idea,say:'p-'+a.id,scene:it.g,btns:shot?[['try','Find it']]:[['watch','Show the plan'],['try','My move']],fx:true,auto:true},t);if(pick==null)return}
+  let pick='try';if(!a.quiet){pick=await Story.open({kicker:'The Forge · '+gr.title,title:it.t,plot:it.idea,say:'p-'+a.id,mn:'p-'+a.id,scene:it.g,btns:shot?[['try','Find it']]:[['watch','Show the plan'],['try','My move']],fx:true,auto:true},t);if(pick==null)return}
   if(pick==='watch'&&!shot){await this.demo(t);if(t!==RUN)return}
   this.phase='play';Board.locked=false;coach('Your move',`${sideName(it.s)} to play. ${shot?'Find the knock-out.':'Make the move that starts the plan.'}`,{piece:'k',color:it.s});Voice.say([it.s==='w'?'fb-wmove':'fb-bmove'])},
  acts(done){const shot=this.it&&this.it.line;setActs([{icon:'restart',label:'Replay',fn:()=>go('plan',{id:this.id})},{icon:'bulb',label:'Hint',fn:()=>this.hint()},{icon:'lib',label:'Plans',fn:()=>UI.library('p')},{icon:'next',label:'Next',pri:!!done,fn:()=>go('plan',{id:nextId('p',this.id)})},{icon:'more',label:'More',fn:()=>UI.more()}])},
@@ -145,7 +149,7 @@ Modes.ending={tab:'end',
  h:{canPick:(s,p)=>p.color===G.turn()&&p.color===Modes.ending.it.s,move:mv=>Modes.ending.move(mv)},
  async enter(a,t){const it=this.it=DATA.endings.items[a.id];this.id=a.id;const gr=DATA.endings.groups.find(g=>g.id===it.g);this.phase='intro';
   G=new Chess(it.fen);Board.game=G;Board.setFlip(it.s==='b');Board.last=null;Board.render();Board.locked=true;evalBar(50);setHead(it.t,gr.title);this.acts();coach(it.t,it.idea,{piece:'k',color:it.s});
-  let pick='try';if(!a.quiet){pick=await Story.open({kicker:"The King's Walk · "+gr.title,title:it.t,plot:it.plot,say:'e-'+a.id,scene:it.g==='queens'?'queens-e':it.g,btns:[['watch','Watch'],['try','My turn']],fx:true,auto:true},t);if(pick==null)return}
+  let pick='try';if(!a.quiet){pick=await Story.open({kicker:"The King's Walk · "+gr.title,title:it.t,plot:it.plot,say:'e-'+a.id,mn:'e-'+a.id,scene:it.g==='queens'?'queens-e':it.g,btns:[['watch','Watch'],['try','My turn']],fx:true,auto:true},t);if(pick==null)return}
   if(pick==='watch'){await this.demo(t);if(t!==RUN)return}
   this.practice(t)},
  acts(done){setActs([{icon:'undo',label:'Undo',fn:()=>this.undo()},{icon:'bulb',label:'Hint',fn:()=>this.hint()},{icon:'lib',label:'Endings',fn:()=>UI.library('e')},done?{icon:'next',label:'Next',pri:true,fn:()=>go('ending',{id:nextId('e',this.id)})}:{icon:'restart',label:'Restart',fn:()=>go('ending',{id:this.id,quiet:true})},{icon:'more',label:'More',fn:()=>UI.more()}])},
@@ -172,14 +176,14 @@ Modes.ending={tab:'end',
    if(bad){const r2=await Engine.run(fen,{ms:1300,depth:26,group:'end',pri:3});if(t!==RUN||fen!==G.fen())return;if(r2&&r2[0]){l=r2[0];mine=-cpOf(l);bad=it.goal==='win'?mine<150:mine<=-350}}
    if(bad){this.slip(it.goal==='win'?(it.how==='mate'?'That loses a piece, and the checkmate with it.':'After that move the win is gone.'):'After that move the game is lost.',m,t);return}
    if(it.goal==='win'&&it.how==='promote'&&m.promotion&&mine>=400){day().good++;this.win(false);return}
-   day().good++;this.n++;saveST();if(it.goal==='draw'&&this.n>=(it.n||8)){this.win(true);return}
+   Cool.good();day().good++;this.n++;saveST();if(it.goal==='draw'&&this.n>=(it.n||8)){this.win(true);return}
    await sleep(380);if(t!==RUN)return}
   const rm=G.move(mvU(l.uci));if(!rm){Board.locked=false;return}Board.show(rm);told(fen,rm,m,{brief:true,queue:true});
   if(G.in_checkmate()){this.lose('Checkmate. Start again and try a different way.');return}
   if(G.game_over()){if(it.goal==='draw')this.win(true);else this.lose('It ended in a draw. Start again.');return}
   if(it.goal==='win'&&!Object.values(A.grid(G)).some(p=>p.color===it.s&&p.type!=='k')){this.lose('Your last piece is gone. Start again.');return}
   Board.locked=false;this.prep(t)},
- async slip(msg,m,t){const it=this.it;this.slips++;SFX.bad();hap([30,40,30]);Board.burst('SLIP!',m.to,'red');coach('That lets it slip',msg+' Taking it back. Try another move.',{piece:'k',color:it.s});Voice.say([it.goal==='win'?'fb-slip':'fb-try'],true);await sleep(1700);if(t!==RUN)return;G.undo();Board.last=lastMove();Board.render();Board.locked=false;this.prep(t)},
+ async slip(msg,m,t){const it=this.it;this.slips++;Cool.slip();SFX.bad();hap([30,40,30]);Board.burst('SLIP!',m.to,'red');coach('That lets it slip',msg+' Taking it back. Try another move.',{piece:'k',color:it.s});Voice.say([it.goal==='win'?'fb-slip':'fb-try'],true);await sleep(1700);if(t!==RUN)return;G.undo();Board.last=lastMove();Board.render();Board.locked=false;this.prep(t)},
  win(held){const it=this.it;Board.locked=true;this.phase='done';markDone('e',this.id,!this.slips);hap([40,60,40,60,140]);later(()=>{SFX.win();Board.burst(held?'HELD!':'WON!',null,'green');Voice.say([held?'fb-held':'fb-won'],true)},700);coach(held?'You held the draw':'You won it',it.idea+' Tap Next.',{piece:'k',color:it.s});this.acts(true)},
  lose(msg){Board.locked=true;this.phase='lost';SFX.bad();coach('Not this time',msg,{piece:'k',color:this.it.s})},
  undo(){if(this.phase!=='play'||Board.locked)return;const h=G.history().length;if(h<2)return;G.undo();G.undo();Board.last=lastMove();Board.render();SFX.tick();this.prep(RUN)},
@@ -193,28 +197,31 @@ let clockT=0;
 const fmtT=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+pad2(s%60)};
 Modes.play={tab:'play',cfg:Object.assign({vs:'cpu',level:1,colour:'w',clock:0},LS.get('play',{})),on:false,
  h:{canPick:(s,p)=>{const P=Modes.play;return P.on&&p.color===G.turn()&&(P.cfg.vs==='friend'||p.color===P.me)},move:mv=>Modes.play.move(mv)},
- enter(a,t){const c=this.cfg,sv=a.resume?LS.get('game',null):null;G=new Chess();
-  if(sv){G.load_pgn(sv.pgn);this.me=sv.me;c.vs=sv.vs;c.level=sv.level;this.time=sv.time;this.inc=sv.inc||0}
+ enter(a,t){const c=this.cfg,sv=a.resume?LS.get('game',null):null;G=new Chess();this.lcp=null;this.reg=a.reg?REG.find(x=>x.k===a.reg)||null:null;
+  if(sv){G.load_pgn(sv.pgn);this.me=sv.me;c.vs=sv.vs;c.level=sv.level;this.time=sv.time;this.inc=sv.inc||0;this.reg=REG.find(x=>x.k===sv.reg)||null}
   else{if(a.fen)G.load(a.fen);this.me=c.vs==='friend'?'w':(a.fen?G.turn():(c.colour==='r'?(Math.random()<.5?'w':'b'):c.colour));this.time=c.clock?[c.clock*60,c.clock*60]:null;this.inc=c.clock===15?10:0;LS.set('play',c)}
   Board.game=G;Board.setFlip(this.me==='b');Board.last=lastMove();Board.render();this.on=true;evalBar(null);
-  setHead('The Table',c.vs==='cpu'?`Level ${c.level+1} · ${LEVELS[c.level][0]}`:'Two players');this.acts();this.clock();
-  coach('Game on',c.vs==='cpu'?`You are ${sideName(this.me)}. Good luck.`:'White moves first. Pass the screen after each move.',{piece:'k',color:this.me});Voice.say([G.turn()==='w'?'fb-wmove':'fb-bmove']);
+  const R=c.vs==='cpu'?this.reg:null;setHead('The Table',R?`${R.n} · about ${R.elo}`:c.vs==='cpu'?`Level ${c.level+1} · ${LEVELS[c.level][0]}`:'Two players');this.acts();this.clock();
+  if(R)coach(R.n,`“${R.q}” You are ${sideName(this.me)}.`,{piece:R.pc,color:this.me==='w'?'b':'w'});else coach('Game on',c.vs==='cpu'?`You are ${sideName(this.me)}. Good luck.`:'White moves first. Pass the screen after each move.',{piece:'k',color:this.me});Voice.say([G.turn()==='w'?'fb-wmove':'fb-bmove']);
   if(!this.end()&&c.vs==='cpu'&&G.turn()!==this.me)this.cpu(t)},
  leave(){clearInterval(clockT);$('#clocks').classList.remove('on');$('#bsub').hidden=false;this.save()},
- save(){if(this.on&&G.history().length)LS.set('game',{pgn:G.pgn(),me:this.me,vs:this.cfg.vs,level:this.cfg.level,time:this.time,inc:this.inc});else if(!this.on)LS.set('game',null)},
+ save(){if(this.on&&G.history().length)LS.set('game',{pgn:G.pgn(),me:this.me,vs:this.cfg.vs,level:this.cfg.level,time:this.time,inc:this.inc,reg:this.reg?this.reg.k:null});else if(!this.on)LS.set('game',null)},
  acts(){setActs([{icon:'plus',label:'New',fn:()=>UI.newGame()},{icon:'undo',label:'Undo',fn:()=>this.undo()},{icon:'bulb',label:'Hint',fn:()=>this.hint()},{icon:'chart',label:'Review',pri:!this.on,fn:()=>UI.review(G.pgn(),this.cfg.vs==='cpu'?this.me:null)},{icon:'more',label:'More',fn:()=>UI.more()}])},
  clock(){clearInterval(clockT);const box=$('#clocks');if(!this.time){box.classList.remove('on');$('#bsub').hidden=false;return}box.classList.add('on');$('#bsub').hidden=true;let last=Date.now();
   const draw=()=>{const top=this.me==='w'?1:0;$('#ck0').textContent=fmtT(this.time[top]);$('#ck1').textContent=fmtT(this.time[1-top]);const tw=G.turn()==='w'?0:1;$('#ck0').classList.toggle('act',this.on&&tw===top);$('#ck1').classList.toggle('act',this.on&&tw!==top)};draw();
-  clockT=setInterval(()=>{const now=Date.now(),dt=(now-last)/1000;last=now;if(!this.on||!G.history().length)return;const i=G.turn()==='w'?0:1;this.time[i]-=dt;if(this.time[i]<=0){this.time[i]=0;draw();this.finish(`${sideName(i?'w':'b')} wins on time.`,i?'fb-wwin':'fb-bwin');return}draw()},250)},
+  clockT=setInterval(()=>{const now=Date.now(),dt=(now-last)/1000;last=now;if(!this.on||!G.history().length||Cool.on)return;const i=G.turn()==='w'?0:1;this.time[i]-=dt;if(this.time[i]<=0){this.time[i]=0;draw();this.finish(`${sideName(i?'w':'b')} wins on time.`,i?'fb-wwin':'fb-bwin');return}draw()},250)},
  move(mv){const fen=G.fen(),prev=lastMove(),m=G.move(mv);if(!m)return;Board.arrows([]);Board.show(m);this.after(fen,m,prev,true)},
  after(fen,m,prev,mine){if(this.time&&this.inc)this.time[m.color==='w'?0:1]+=this.inc;told(fen,m,prev,{brief:mine,queue:!mine});if(XR)xray();this.save();if(this.end())return;if(this.cfg.vs==='cpu'&&G.turn()!==this.me)this.cpu(RUN)},
  async cpu(t){Board.locked=true;const L=LEVELS[this.cfg.level],fen=G.fen();await sleep(420);if(t!==RUN||fen!==G.fen())return;let u=null;
-  if(Math.random()<L[3]){const ms=G.moves({verbose:true});u=uci(ms[Math.floor(Math.random()*ms.length)])}
-  else{const r=await Engine.run(fen,{skill:L[1],depth:L[2]||0,ms:L[2]?1500:1200,group:'play',pri:3,fb:true});if(t!==RUN||fen!==G.fen())return;u=r&&r[0]&&r[0].uci}
+  if(this.reg){u=await Regulars.pick(fen,this.reg);if(t!==RUN||fen!==G.fen())return}
+  else if(Math.random()<L[3]){const ms=G.moves({verbose:true});u=uci(ms[Math.floor(Math.random()*ms.length)])}
+  else{const r=await Engine.run(fen,{skill:L[1],depth:L[2]||0,ms:L[2]?1500:1200,group:'play',pri:3,fb:true});if(t!==RUN||fen!==G.fen())return;u=r&&r[0]&&r[0].uci;
+   // a big swing in the computer's favour right after your move is a slip; two in a row offer a Cool Head pause
+   const cp=r&&r[0]&&!r[0].fb?cpOf(r[0]):null;if(cp!=null&&this.lcp!=null){if(cp-this.lcp>=250&&this.lcp<600)Cool.slip();else Cool.good()}this.lcp=cp}
   Board.locked=false;if(!u)return;const prev=lastMove(),m=G.move(mvU(u));if(!m)return;Board.show(m);this.after(fen,m,prev,false)},
  end(){let msg=null,key=null;if(G.in_checkmate()){const w=G.turn()==='b';msg=sideName(w?'w':'b')+' wins by checkmate.';key=w?'fb-wwin':'fb-bwin'}else if(G.in_stalemate()){msg='Stalemate. The game is a draw.';key='fb-stale'}else if(G.in_draw()||G.in_threefold_repetition()){msg='The game is a draw.';key='fb-draw'}
   if(!msg)return false;this.finish(msg,key);return true},
- finish(msg,key){this.on=false;Board.locked=true;clearInterval(clockT);ST.last={pgn:G.pgn(),me:this.cfg.vs==='cpu'?this.me:null,d:today()};saveST();LS.set('game',null);later(()=>{SFX.win();Voice.say([key],true)},800);coach('Game over',msg+' Tap Review to see where it turned.',{piece:'k',color:this.me});this.acts()},
+ finish(msg,key){this.on=false;Board.locked=true;clearInterval(clockT);if(this.reg){const w=/White wins/.test(msg)?'w':/Black wins/.test(msg)?'b':null,rg=ST.reg=ST.reg||{},r=rg[this.reg.k]||(rg[this.reg.k]={w:0,l:0,d:0});if(!w)r.d++;else if(w===this.me)r.w++;else r.l++}ST.last={pgn:G.pgn(),me:this.cfg.vs==='cpu'?this.me:null,d:today()};saveST();LS.set('game',null);later(()=>{SFX.win();Voice.say([key],true)},800);coach('Game over',msg+' Tap Review to see where it turned.',{piece:'k',color:this.me});this.acts()},
  undo(){if(!this.on||Board.locked)return;const n=this.cfg.vs==='cpu'?2:1;if(G.history().length<n)return;for(let i=0;i<n;i++)G.undo();Board.last=lastMove();Board.render();SFX.tick();this.save()},
  async hint(){if(!this.on||Board.locked)return;const fen=G.fen(),r=await Engine.run(fen,{ms:600,depth:16,group:'play',pri:2});if(fen!==G.fen()||!r||!r[0])return;Voice.say(['fb-hint']);wiggleHint(mvU(r[0].uci),true)}
 };
@@ -228,7 +235,7 @@ Modes.puzzle={tab:'play',
  async move(mv){const p=this.p,t=RUN,fen=G.fen(),m=G.move(mv);if(!m)return;Board.show(m);let ok=uci(m)===p.best;
   if(!ok){Board.locked=true;const r=await Engine.run(G.fen(),{ms:500,depth:14,group:'play',pri:3,fb:true,wait:5000});if(t!==RUN)return;Board.locked=false;ok=!!(r&&r[0])&&!r[0].fb&&-cpOf(r[0])>=p.cp-40}
   if(ok){Board.locked=true;p.ok=(p.ok||0)+1;saveST();SFX.win();Board.burst('SOLVED!',null,'green');Voice.say(['fb-solved'],true);coach('Solved',`${m.san} is the move. Tap Next.`,{piece:m.piece,color:m.color})}
-  else{await sleep(500);if(t!==RUN)return;G.undo();Board.last=null;Board.render();SFX.bad();this.errs++;coach('Not that one','There is something better. Try again.',{piece:'k',color:G.turn()});Voice.say(['fb-better']);if(this.errs>=2)wiggleHint(mvU(p.best),this.errs>=3)}}
+  else{await sleep(500);if(t!==RUN)return;G.undo();Board.last=null;Board.render();SFX.bad();this.errs++;Cool.slip(.5);coach('Not that one','There is something better. Try again.',{piece:'k',color:G.turn()});Voice.say(['fb-better']);if(this.errs>=2)wiggleHint(mvU(p.best),this.errs>=3)}}
 };
 
 // ---- set up any position (also where a photo lands) ----

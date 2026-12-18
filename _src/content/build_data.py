@@ -34,6 +34,16 @@ for e in E:
     out['endings']['items'][e['id']]=it
     goal='Your task: win.' if e['goal']=='win' else 'Your task: hold the draw.'
     say['e-'+e['id']]=f"{e['name']}. {EP[e['id']]} {e['idea']}"
+from mnemo_src import MN
+mnsay={}; miss=[]
+for k,grp in (('o','openings'),('p','plans'),('e','endings')):
+    for i,it in out[grp]['items'].items():
+        m=MN.get(k+'-'+i)
+        if not m: miss.append(k+'-'+i); continue
+        it['mn']={'l':m[0],'p':m[1].split(),'a':m[2].split(),'x':m[3],'n':m[4]}; mnsay['mn-'+k+'-'+i]=m[0]
+extra=[k for k in MN if 'mn-'+k not in mnsay]
+assert not miss and not extra,(miss,extra)
+json.dump(mnsay,open('say_mnemo.json','w'),indent=0,ensure_ascii=False)
 json.dump(out,open('../site/data/lessons.json','w'),separators=(',',':'),ensure_ascii=False)
 json.dump(say,open('say_lessons.json','w'),indent=0,ensure_ascii=False)
 w=sum(len(v.split()) for v in say.values())

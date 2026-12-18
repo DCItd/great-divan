@@ -57,7 +57,7 @@ def do_vocab():
         print(f'vocab {name} {len(V)} clips {pos/sr:.0f}s in {time.time()-t0:.0f}s',flush=True)
 def says():
     d={}
-    for f in ('say_ui.json','say_lessons.json'):
+    for f in ('say_ui.json','say_lessons.json','say_mnemo.json'):
         p=f'{CONTENT}/{f}'
         if os.path.exists(p):
             try: d[f]=json.load(open(p))
@@ -70,7 +70,7 @@ def other():
 def next_job():
     d=says(); o=other()
     for name,vid,lang in VOICES:
-        rev=REV and name=='emma'; files=('say_ui.json','say_lessons.json')
+        rev=REV and name=='emma'; files=('say_ui.json','say_lessons.json','say_mnemo.json')
         for f in (files[::-1] if rev else files):
             items=list(d.get(f,{}).items())
             for key,text in (items[::-1] if rev else items):

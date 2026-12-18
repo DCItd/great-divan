@@ -32,6 +32,23 @@ try:
     print('arrows',js("return document.querySelectorAll('#arrows g.a').length"))
     print('voice',js("return [Object.keys(__gd.Voice.meta).length,Object.keys(__gd.Reader.have.heart||{}).length]"))
     print('layout',js("const b=document.querySelector('#bw').getBoundingClientRect(),a=document.querySelector('#acts').getBoundingClientRect(),t=document.querySelector('.tabs').getBoundingClientRect();return [Math.round(b.width),Math.round(b.height),Math.round(a.bottom),Math.round(t.top)]"))
+    # the new work in the Safari engine: memory picture, walk-through, add-on sheets, blindfold, table mode
+    js("__gd.go('lesson',{id:'fried-liver'})"); time.sleep(4.8); d.save_screenshot('/tmp/wk6.png')
+    print('memory picture',js("const m=document.querySelector('.card .mn');return m?[Math.round(m.getBoundingClientRect().height),document.querySelectorAll('.card .mn .mp').length,!!document.querySelector('.card .mline'),getComputedStyle(document.querySelector('.card .mn .mp')).animationName]:null"))
+    js("__gd.Story.drop()"); time.sleep(.5)
+    js("__gd.Tour.open()"); time.sleep(2.2); d.save_screenshot('/tmp/wk7.png')
+    print('tour',js("const h=document.querySelector('#tour .th.act'),r=h&&h.getBoundingClientRect();return [r?Math.round(r.width):0,document.querySelector('#tsay').textContent.slice(0,21),!!__gd.Tour.au,getComputedStyle(document.querySelector('#tour .teyes')).animationName]"))
+    js("__gd.Tour.show(7)"); time.sleep(2.5); d.save_screenshot('/tmp/wk8.png')
+    print('song',js("return [document.querySelectorAll('#tour .tchoir .th').length,document.querySelector('#tgo').offsetParent===null,document.querySelectorAll('#tsay span').length]")); js("__gd.Tour.close()")
+    opened=[]
+    for k in ['palace','regulars','cool','champ','cards','leaks','tables','describe']:
+        js("__gd.Wire.routes[arguments[0]]()",k); time.sleep(1.1); opened.append(js("return __gd.Sheet.isOpen()"))
+        if k in('palace','cool'): d.save_screenshot('/tmp/wk_%s.png'%k)
+        js("__gd.Sheet.close()"); time.sleep(.4)
+    print('sheets open',opened)
+    js("__gd.go('blind',{})"); time.sleep(2.6); print('blind',js("return [__gd.M===__gd.Modes.blind,!!document.querySelector('.card')]"))
+    js("__gd.go('table',{id:Object.keys(__gd.DATA.openings.items)[0]})"); time.sleep(2.2); d.save_screenshot('/tmp/wk9.png'); print('table',js("return [!document.querySelector('#big').hidden,document.querySelector('#big b')?document.querySelector('#big b').textContent:'']"))
+    js("__gd.go('hub',{k:'open'})"); time.sleep(1)
     print('errors',js("return __errs"))
 finally:
     d.quit()

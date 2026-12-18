@@ -13,7 +13,7 @@ SIL='data:audio/wav;base64,'+base64.b64encode(wav).decode()
 parts=sorted(glob.glob(SRC+'/0*.js'))
 import hashlib,glob as _g
 VH={os.path.basename(os.path.dirname(f)):hashlib.md5(open(f,'rb').read()).hexdigest()[:8] for f in sorted(_g.glob(SITE+'/audio/*/vocab.mp3'))}
-js="(function(){'use strict';\nconst TXT="+json.dumps(txt,ensure_ascii=False)+";\nconst SIL='"+SIL+"';\nconst VH="+json.dumps(VH)+";\n"+'\n'.join(open(p).read() for p in parts)+"\n})();\n"
+js="(function(){'use strict';\nconst TXT="+json.dumps(txt,ensure_ascii=False)+";\nconst SIL='"+SIL+"';\nconst VH="+json.dumps(VH)+";\nconst TOUR="+json.dumps(json.load(open(R+'/content/tour.json')),ensure_ascii=False)+";\nconst TOURH="+json.dumps({os.path.basename(f)[:-4]:hashlib.md5(open(f,'rb').read()).hexdigest()[:8] for f in sorted(_g.glob(SITE+'/audio/tour/*.mp3'))})+";\n"+'\n'.join(open(p).read() for p in parts)+"\n})();\n"
 os.makedirs(SITE+'/js',exist_ok=True); os.makedirs(SITE+'/css',exist_ok=True)
 open(SITE+'/js/app.js','w').write(js.replace('__BUILD__',BUILD))
 open(SITE+'/css/app.css','w').write(open(SRC+'/app.css').read())
@@ -22,7 +22,7 @@ open(SITE+'/index.html','w').write(html)
 # which narration clips exist, per voice (the page falls back to the first voice for any that are missing)
 h=lambda t: hashlib.md5(t.encode()).hexdigest()[:8]
 says={}
-for f in ('say_ui.json','say_lessons.json'):
+for f in ('say_ui.json','say_lessons.json','say_mnemo.json'):
     p=R+'/content/'+f
     if os.path.exists(p): says.update(json.load(open(p)))
 st={}
@@ -32,7 +32,7 @@ for f in sorted(glob.glob(R+'/tts/state*.json')):
 have={}
 for v in ('heart','michael','emma','george'):
     have[v]={k:1 for k,t in says.items() if st.get(f'{v}/{k}')==h(t) and os.path.exists(f'{SITE}/audio/{v}/{k}.mp3')}
-full={v:len(k)==len(says) for v,k in have.items()}
+full={v:all(x in k for x in says if not x.startswith('mn-')) for v,k in have.items()}
 for v in have:
     if not full[v]: have[v]={}
 json.dump({'have':have,'full':full,'hash':{k:h(t)[:6] for k,t in says.items()}},open(SITE+'/audio/have.json','w'),separators=(',',':'))

@@ -15,9 +15,9 @@ Decisions made (do not re-ask):
 
 Progress (update as each item ships):
 - [x] A. stuck-mid-run audit and fix (GD-008, shipped)
-- [ ] B. memory cartoons (props, scenes, lines, narration)
-- [ ] C. ten add-ons: cool head, table mode, describe, champions, cards, blindfold, palace, leaks, regulars, friend
-- [ ] D. walk-through with masters and song
+- [x] B. memory cartoons: 198 pictures and sentences, read in all four voices (GD-009, shipped)
+- [x] C. ten add-ons built and wired (GD-010, shipped): cool head, table mode, describe, champions, cards, blindfold, palace, leaks, regulars, friend by link
+- [x] D. walk-through with five masters and the Divan song (GD-011, shipped), `#tour`
 - [ ] E. 20 new mockups on the canvas, tap box
 - [ ] F. tests at phone and laptop sizes, both engines; deploy; NOTES; memory
 
