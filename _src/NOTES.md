@@ -18,14 +18,15 @@ Progress (update as each item ships):
 - [x] B. memory cartoons: 198 pictures and sentences, read in all four voices (GD-009, shipped)
 - [x] C. ten add-ons built and wired (GD-010, shipped): cool head, table mode, describe, champions, cards, blindfold, palace, leaks, regulars, friend by link
 - [x] D. walk-through with five masters and the Divan song (GD-011, shipped), `#tour`
-- [ ] E. 20 new mockups on the canvas, tap box
-- [ ] F. tests at phone and laptop sizes, both engines; deploy; NOTES; memory
+- [x] E. 20 new mockups on their own canvas (https://claude.ai/artifact/NwApaRpVU3wQyZkZ6D857D), four sets of five; tap question asked at the end
+- [x] F. tests at 320, 360, 390, 820 and 1366 wide, Bigger text on, Chrome and the Safari engine; deployed; NOTES; memory
 
 ## Start here next time
 
-1. See the work order above first. The ten add-ons are being built.
-2. Real-player odds have never been confirmed with a real Lichess token. The token lives only on his device. The app reports its own state at Menu › Add-ons (last line) and `#connect-lichess` connects.
-3. Nothing has been run on a real iPhone by the builder. All checks are sandbox Chrome, plus WebKitGTK for lessons, engine and arrows.
+1. The 19:37 work order is finished and live. The one open decision is his: **which of the 20 new mockups to build** (sets A to D below). If he has answered, build those; if not, ask once, by tap.
+2. Never confirmed on a real device: nothing has been run on a real iPhone by the builder. Real-player odds, My Leaks and the Regulars' human moves were tested only against a mocked Lichess answer (his token lives on his phone). Table Mode listening and screen-on, the share sheet for a friend link, and printing Pocket Cards need a phone.
+3. Live check without any browser: `gh api "repos/DCItd/great-divan/deployments?per_page=2"`, then `gh api repos/DCItd/great-divan/deployments/<id>/statuses`; `success` on the newest commit means it is live. WebFetch cannot read `sw.js` (address not allowed) and the cloud browser is not used.
+4. Known limits: the walk-through's sound streams, so it needs a connection (the words still show offline). Recorded audio is now 79 MB in the repo; every clip is fetched only when played.
 
 ## How to build, test and ship
 
@@ -38,7 +39,10 @@ Progress (update as each item ships):
   - `test/soak.py opeg` every lesson through story, Watch and play at phone size; `AUDIO=dead|fail` and `ENGINE=dead|fail` inject failures; `LIMIT=n` shortens it
   - `xvfb-run -a python3 test/wk.py` is how the Safari-engine test must be started
   - `test/wk.py` Safari engine (WebKitGTK) smoke test, `test/vision.py` photo reading, `test/perf.py` timings
-- `mock/gen.py` regenerates the ten add-on mockup screens (Design canvas artboards); `mock/preview.py` renders them locally.
+  - `test/addons.py` the ten add-ons, the walk-through and the Bigger text frame check (mocked Lichess, two phones for the friend link)
+  - `test/sizes.sh WxH out.png [big]` ten key screens at one size, then `test/sheet.py out 10 5 378` pastes them in rows; `test/look.py` is the screenshot helper
+- `mock/gen.py` regenerates the first ten mockup screens, `mock/gen2.py` the twenty new ones (`mock/kit.py` holds the shared parts); `PROJ=project2 python3 mock/preview.py` renders them locally and reports overflow (`FALLBACK=1` for a wider font).
+- `python3 content/build_data.py` rebuilds lessons and memory pictures from `content/*_src.py`; `bash tts/run_voices.sh <seconds>` records any missing clips; `python3 tts/tour.py` records the walk-through.
 
 ## Register
 

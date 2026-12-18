@@ -426,3 +426,4 @@ body.hc .sq{background-image:none}
 @media (max-width:389px){body.big .brand .bang{font-size:18px}}
 .trow .btn{padding-inline:6px;min-width:0;white-space:nowrap}
 @media (max-width:359px){body.big .trow .btn svg{display:none}body.big .trow{gap:6px}}
+.item .mbadge{font-size:1.2em;width:1.45em;height:1.45em}.item>span:not(.dot):not(.st):not(.mbadge){min-width:0}

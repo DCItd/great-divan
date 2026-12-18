@@ -7,6 +7,9 @@ A graphic-novel chess academy that runs in the browser: <https://dcitd.github.io
 - **A real engine** (Stockfish 18, running on your own device) rates every move, defends the endgames and plays at eight levels.
 - **Built for different learners**: four recorded voices, spoken moves, easier-reading and bigger-text switches, learning profiles, full keyboard control.
 - **The board is the Simpson's board**: its squares, the brass "Simpson's Divan Tavern" sign and the champions' plaque are drawn from photographs taken at Simpson's-in-the-Strand, London, where the original board has been in use since 1826.
+- **A picture for every name**: each of the 198 lessons opens with a far-fetched cartoon tied to its name (a knight belly-flopping into a frying pan for the Fried Liver, a jester's guillotine for Fool's Mate) and one vivid sentence, read aloud. The picture also sits beside the lesson's name in the library.
+- **The walk-through**: five masters who played at Simpson's Divan (Staunton, Anderssen, Morphy, Steinitz and Lasker, drawn as cartoons) explain every room in three minutes and finish with a four-line song. Open it from the Story page or at `#tour`.
+- **Twelve newer rooms**: the Champions' Table, My Leaks, the Regulars, Table Mode, the Memory Palace, Cool Head, the Blindfold Ladder, Describe the Board, a friend by link and Pocket Cards. They are listed on the Story page under "New at the Divan".
 - **Photo to position**: the camera button turns a picture of a diagram or a board into a position on the map.
 - **Private**: progress is stored on your device only. No accounts, adverts or tracking.
 
@@ -27,7 +30,7 @@ Plain HTML, CSS and JavaScript, no framework and no build step on the server. Ev
 
 ## My 🕸️
 
-On the map, **My web** saves the moves on the board under a name. Saved lines can be reopened, changed, practised, shared by link and deleted. They are stored on the device only. Menu › Add-ons lists all fifteen add-ons with on-device usage counts.
+On the map, **My web** saves the moves on the board under a name. Saved lines can be reopened, changed, practised, shared by link and deleted. They are stored on the device only. Menu › Add-ons lists every add-on with on-device usage counts.
 
 ## Credits and licences
 
@@ -36,6 +39,7 @@ On the map, **My web** saves the moves on the board under a name. Saved lines ca
 - **cburnett pieces** — by Colin M.L. Burnett — GPL v2+ / CC BY-SA 3.0.
 - **Opening names** — the Lichess openings list — CC0. Real-player statistics come from the Lichess opening explorer when you connect a (free) Lichess account.
 - **Voices** — recorded with Kokoro (Apache 2.0).
+- **The masters** in the walk-through are cartoons drawn for this app from written descriptions of the men. No photographs are used, and every line they speak was written for the app.
 - **Fonts** — Bangers, Source Sans 3 and Lexend — SIL Open Font License.
 
 Because it includes Stockfish and the cburnett pieces, the site as a whole is offered under the GPL v3.
