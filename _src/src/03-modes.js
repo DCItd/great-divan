@@ -122,13 +122,17 @@ Modes.plan={tab:'mid',
   if(pick==='watch'&&!shot){await this.demo(t);if(t!==RUN)return}
   this.phase='play';Board.locked=false;coach('Your move',`${sideName(it.s)} to play. ${shot?'Find the knock-out.':'Make the move that starts the plan.'}`,{piece:'k',color:it.s});Voice.say([it.s==='w'?'fb-wmove':'fb-bmove'])},
  acts(done){const shot=this.it&&this.it.line;setActs([{icon:'restart',label:'Replay',fn:()=>go('plan',{id:this.id})},{icon:'bulb',label:'Hint',fn:()=>this.hint()},{icon:'lib',label:'Plans',fn:()=>UI.library('p')},{icon:'next',label:'Next',pri:!!done,fn:()=>go('plan',{id:nextId('p',this.id)})},{icon:'more',label:'More',fn:()=>UI.more()}])},
- async demo(t){const it=this.it,B=it.beats.length,N=it.ghost.length,virt={},arr=[];this.phase='demo';
+ nap(ms){return new Promise(r=>{const e=Date.now()+ms,k=()=>this.skip||Date.now()>=e?r():setTimeout(k,60);k()})},
+ async demo(t){const it=this.it,B=it.beats.length,N=it.ghost.length,virt={},arr=[];this.phase='demo';this.skip=false;
+  // the demo never holds the board: Skip (or a tap on the board) jumps straight to your move
+  setActs([{icon:'next',label:'Skip',pri:true,fn:()=>{this.skip=true}},{icon:'lib',label:'Plans',fn:()=>UI.library('p')},{icon:'more',label:'More',fn:()=>UI.more()}]);
+  const tap=()=>{if(this.phase==='demo')this.skip=true};Board.wrap.addEventListener('pointerdown',tap);
   for(let j=0;j<B;j++){let lead={piece:'k',color:it.s};const mine=it.ghost.map((u,i)=>[u,i]).filter(x=>Math.min(B-1,Math.floor(x[1]*B/Math.max(N,B)))===j);
    if(mine.length){const p=virt[mine[0][0].slice(0,2)]||G.get(mine[0][0].slice(0,2));if(p)lead={piece:p.type,color:p.color}}
    coach(`The plan · ${j+1} of ${B}`,it.beats[j],lead);
-   for(const [u] of mine){const from=u.slice(0,2),to=u.slice(2,4),p=virt[from]||G.get(from);if(!p)continue;virt[to]=p;arr.push({from,to,kind:'b',w:11,o:.8});Board.arrows(arr);Board.ghost(p.color+p.type.toUpperCase(),from,to);SFX.whoosh();hap(15);await sleep(1100);if(t!==RUN)return}
-   await sleep(1700);if(t!==RUN)return}
-  Board.clearGhosts();Board.arrows([])},
+   for(const [u] of mine){const from=u.slice(0,2),to=u.slice(2,4),p=virt[from]||G.get(from);if(!p)continue;virt[to]=p;arr.push({from,to,kind:'b',w:11,o:.8});Board.arrows(arr);Board.ghost(p.color+p.type.toUpperCase(),from,to);SFX.whoosh();hap(15);await this.nap(850);if(t!==RUN||this.skip)break}
+   if(this.skip)break;await this.nap(1200);if(t!==RUN||this.skip)break}
+  Board.wrap.removeEventListener('pointerdown',tap);this.acts();Board.clearGhosts();Board.arrows([])},
  want(){const it=this.it,w=strip(it.line?it.line[this.i]:it.accept[0]);return G.moves({verbose:true}).find(x=>strip(x.san)===w)},
  move(mv){const it=this.it,fen=G.fen(),prev=lastMove(),m=G.move(mv);if(!m)return;day().moves++;
   if(it.line){const want=it.line[this.i];if(!(strip(m.san)===strip(want)||(want.includes('#')&&m.san.includes('#')))){this.wrong(false);return}

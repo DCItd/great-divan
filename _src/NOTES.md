@@ -33,6 +33,9 @@ He picked "Mix of all three" from the canvas Great Divan: story on the board (mo
 ## Story on the board, round 2 (GD-014, 22 Dec 2026 16:27)
 His feedback: main pieces should turn into the story; no sound words; no close-up; help remember the moves — "preparing for battle". Now (src/04m-scene.js): the memory picture's first actor (mn.a) becomes its character on the board holding the story prop and keeps it as it moves; the second actor is the target, ringed red (a piece that never moves: the one nearest where the hero ends up). Every move leaves a numbered marker (battle map). Under the board, a battle-order strip: hero → target, then the line in phases Deploy / Strike / Finish (split at first and last capture/check). In practice your moves show as ? until played; the first time through, a faint map shows where your pieces go; after a lesson is done, from memory. Plans: numbered ghost steps + Step strip. POW/BAM/CRACK/WHAM capture words removed everywhere (CHECK!/MATE! stay). Removed: dropped props, sound words, comic close-up, cape.
 
+## Middle freeze + story clean-up (GD-015, 23 Dec 2026)
+He reported the Middle plans freezing. Cause found: the effects layer used class `.scn`, the same class as the story card's picture, so the card picture was forced over the board and the plan effects were written into it (blanked, nothing showed). Layer renamed `.sfx`. Plan demo is also faster (850 ms a step, 1.2 s a beat) and never holds the board: a Skip button, or a tap on the board, jumps straight to your move. Sound words removed from the story-card pictures too. Checked: all 50 Middle lessons tapped through to the end in Chrome (76 runs: Show the plan / My move / Find it), the Safari engine runs the Middle flow, stuck test 101 + 50 clean. A real iPhone is still unchecked.
+
 ## Start here next time
 
 1. Everything he has asked for is live. No open decision.
@@ -66,6 +69,7 @@ His feedback: main pieces should turn into the story; no sound words; no close-u
 | GD-005 | 2026-12-17 | No place to keep your own lines | Shipped in b8eca36: My web (`src/04b-web.js`), save, reopen, update, rename, practise, share by link, two-tap delete. `test/web.py` passes |
 | GD-006 | 2026-12-17 | No usage data existed, because the site sends nothing anywhere | Shipped in b8eca36: counters kept on the device (`gd-stats2`.use), shown at Menu › Add-ons |
 | GD-007 | 2026-12-18 | Every new build threw away the whole offline cache, so the phone fetched the 5.5 MB engine and the voice sprite again after each deploy | Fixed: engine and recorded voices live in a separate cache (`gd-keep-1`) that survives builds; the sprite address carries a content hash; entries are carried over from the old cache. `test/sw.py`: engine fetched once across two builds |
+| GD-015 | 2026-12-23 | Middle plans froze; effects layer clashed with the story card picture; demo skippable; card sound words removed | Shipped |
 | GD-014 | 2026-12-22 | Round 2: pieces become the story, battle map, battle order, recall; no sound words, no close-up | Shipped; films checked (Fried Liver, Minority Attack, Queen mate) |
 | GD-013 | 2026-12-22 | Story played on the old board, mix of wizard chess + enchanted board + stage | Shipped; films checked (Fried Liver, Minority Attack) |
 | GD-012 | 2026-12-18 | Twenty more add-ons requested (all 20) | Shipped; `test/more20.py` all pass, WebKit 20 of 20 |

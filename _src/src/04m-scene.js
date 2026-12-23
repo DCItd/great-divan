@@ -10,12 +10,12 @@ const Scene={n:0,
  key(){return M===Modes.lesson&&M.id?'o-'+M.id:M===Modes.plan?'p-'+M.id:M===Modes.ending?'e-'+M.id:null},
  lay(c){let l=$('.'+c,Board.wrap);if(!l){l=document.createElement('div');l.className=c;l.setAttribute('aria-hidden','true');Board.wrap.appendChild(l)}return l},
  pct(s){const [x,y]=Board.xy(s);return [x*12.5,y*12.5]},
- clear(){const l=$('.scn',Board.wrap);if(l)l.innerHTML=''},
+ clear(){const l=$('.sfx',Board.wrap);if(l)l.innerHTML=''},
  path(m){const f=FILES.indexOf(m.from[0]),r=+m.from[1],F=FILES.indexOf(m.to[0]),R=+m.to[1],out=[m.from];
   if(m.piece==='n'){out.push(Math.abs(F-f)===2?FILES[F]+r:FILES[f]+R)}else{const df=Math.sign(F-f),dr=Math.sign(R-r);let x=f+df,y=r+dr,k=0;while((x!==F||y!==R)&&k++<8){out.push(FILES[x]+y);x+=df;y+=dr}}out.push(m.to);return out},
  hits(m){const gr=A.grid(G);return A.from(gr,m.to).filter(s=>gr[s]&&gr[s].color!==m.color&&gr[s].type!=='p').slice(0,3)},
  // the move itself: glowing path, captured piece knocked off, beams to what it now attacks
- play(m){if(!this.on())return;const id=++this.n,l=this.lay('scn');l.innerHTML='';
+ play(m){if(!this.on())return;const id=++this.n,l=this.lay('sfx');l.innerHTML='';
   this.path(m).forEach((s,i)=>{const [x,y]=this.pct(s);setTimeout(()=>{if(id===this.n)l.insertAdjacentHTML('beforeend',`<div class="trl" style="left:${x}%;top:${y}%"></div>`)},i*70)});
   if(m.captured){const [x,y]=this.pct(m.flags.includes('e')?m.to[0]+m.from[1]:m.to),c=(m.color==='w'?'b':'w')+m.captured.toUpperCase();l.insertAdjacentHTML('beforeend',`<div class="pc on ${c} vic" style="left:${x}%;top:${y}%;--dx:${x>50?-1:1}"></div>`)}
   const hit=this.hits(m);if(hit.length){const [a,b]=this.pct(m.to);l.insertAdjacentHTML('beforeend',`<svg class="beams" viewBox="0 0 100 100" preserveAspectRatio="none">${hit.map(s=>{const [c,d]=this.pct(s);return `<line x1="${a+6.25}" y1="${b+6.25}" x2="${c+6.25}" y2="${d+6.25}"/>`}).join('')}</svg>`+hit.map(s=>{const [c,d]=this.pct(s);return `<b class="bang" style="left:${c+9}%;top:${d-1}%">!</b>`}).join(''))}

@@ -19,7 +19,7 @@ const Mn={
  html(key,o){const m=this.get(key);if(!m)return '';o=o||{};const P=m.p||[],A=m.a||[],slots=[[P.length>1?36:50,52,1],[76,44,.74],[15,26,.5]];let h='',n=0;for(const c of key)n=(n*31+c.charCodeAt(0))%997;
   P.forEach((t,i)=>{const s=slots[i]||slots[2];h+=this.prop(t,i?'mn-b'+i:'mn-'+(m.n||'drop'),`left:${s[0]}%;top:${s[1]}%;--z:${s[2]}`)});
   A.forEach((a,i)=>{h+=`<svg class="mact ${a[0]}" style="left:${A.length>1?(i?90:10):(P.length>1?57:16)}%" viewBox="0 0 100 100" aria-hidden="true"><use href="#c-${a[1].toLowerCase()}"/></svg>`});
-  return `<div class="mn bg${n%5}${o.cls?' '+o.cls:''}" role="img" aria-label="Memory picture. ${esc(m.l)}"><i class="mray"></i>${h}${m.x&&!o.nofx?`<b class="mfx">${esc(m.x)}</b>`:''}</div>`},
+  return `<div class="mn bg${n%5}${o.cls?' '+o.cls:''}" role="img" aria-label="Memory picture. ${esc(m.l)}"><i class="mray"></i>${h}</div>`},
  // a small round badge (the star prop only) for lists and cards
  badge(key){const m=this.get(key);if(!m||!m.p||!m.p.length)return '';const t=m.p[0];return `<span class="mbadge" aria-hidden="true">${t[0]===':'?`<svg viewBox="0 0 100 100"><use href="#pp-${t.slice(1)}"/></svg>`:t}</span>`},
  init(){if(!$('#ppx'))document.body.insertAdjacentHTML('beforeend',PPX)}
